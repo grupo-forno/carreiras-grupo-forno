@@ -25,7 +25,6 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "Carreiras Grupo Forno",
   description: "Sistema de recrutamento e seleção",
-  icons: { icon: "/assets/grupo-forno-icone.jpg" },
 };
 
 export const dynamic = "force-dynamic";
