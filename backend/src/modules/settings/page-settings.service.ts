@@ -13,14 +13,14 @@ export function normalizeOrigin(origin: string): string {
   return origin.trim().replace(/\/$/, "");
 }
 
-/** OpenATS's own web app. Its careers page is never an "other website". */
+/** the Carreiras Grupo Forno own web app. Its careers page is never an "other website". */
 export function frontendOrigin(): string {
   return normalizeOrigin(process.env.FRONTEND_URL ?? "http://localhost:3000");
 }
 
 /**
  * Whether a request from this origin may use the public API. An empty list means no
- * restriction. Otherwise the origin has to be on the list, or be OpenATS's own frontend: a
+ * restriction. Otherwise the origin has to be on the list, or be the Carreiras Grupo Forno own frontend: a
  * company that lists only its website must not lock applicants out of the built-in careers page.
  */
 export function isOriginAllowed(origin: string, allowedOrigins: string[]): boolean {

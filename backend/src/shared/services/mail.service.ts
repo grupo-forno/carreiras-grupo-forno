@@ -51,7 +51,7 @@ function getTransport(): Transporter {
 }
 
 function sender() {
-  return { name: process.env.MAIL_FROM_NAME || "OpenATS", address: process.env.MAIL_FROM ?? "" };
+  return { name: process.env.MAIL_FROM_NAME || "Carreiras Grupo Forno", address: process.env.MAIL_FROM ?? "" };
 }
 
 /** Codes Nodemailer gives a connection that failed or timed out, which a second try may get past. */

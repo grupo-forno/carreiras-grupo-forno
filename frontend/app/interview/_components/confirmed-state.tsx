@@ -26,7 +26,7 @@ export default function ConfirmedState({ jobTitle }: Props) {
           está confirmada. Enviamos um e-mail de confirmação com os detalhes.
         </p>
         <p className="mt-8 text-xs text-slate-400 dark:text-neutral-500">
-          Desenvolvido com OpenATS
+          Carreiras Grupo Forno
         </p>
       </div>
     </div>

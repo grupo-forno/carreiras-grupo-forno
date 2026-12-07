@@ -123,7 +123,7 @@ function ResetPasswordForm() {
   return (
     <AuthShell
       title="Defina sua senha"
-      description="Escolha a senha que você vai usar para entrar no OpenATS."
+      description="Escolha a senha que você vai usar para entrar no Carreiras Grupo Forno."
     >
       <form onSubmit={handleSubmit}>
         <FieldGroup>

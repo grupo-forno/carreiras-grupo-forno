@@ -46,7 +46,7 @@ export function ProfileView({
               Meu perfil
             </h1>
             <p className="mt-2 text-sm text-slate-500 dark:text-neutral-400">
-              Seus dados e como você entra no OpenATS.
+              Seus dados e como você entra no Carreiras Grupo Forno.
             </p>
           </header>
 

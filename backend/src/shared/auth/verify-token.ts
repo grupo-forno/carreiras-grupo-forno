@@ -48,7 +48,7 @@ function parseUserId(sub: string | undefined): number | null {
 }
 
 /**
- * Verifies an OpenATS-issued JWT and resolves it to a local user.
+ * Verifies an Carreiras Grupo Forno-issued JWT and resolves it to a local user.
  *
  * The token only identifies the user. Role, active and banned state are read
  * from the row on every call, so a change applies on the next request

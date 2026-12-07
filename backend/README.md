@@ -1,6 +1,6 @@
-# OpenATS backend
+# Carreiras Grupo Forno backend
 
-The OpenATS API and background worker. The API holds the business rules and all data access, and sends live updates over Socket.IO. The worker runs the slow jobs: reading CV text, deleting the files of removed candidates, and writing AI notes.
+The Carreiras Grupo Forno API and background worker. The API holds the business rules and all data access, and sends live updates over Socket.IO. The worker runs the slow jobs: reading CV text, deleting the files of removed candidates, and writing AI notes.
 
 Both are built from this one package and share its code and database. This guide is for developers working on the backend. To set up the whole project, see [CONTRIBUTING.md](../CONTRIBUTING.md).
 

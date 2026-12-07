@@ -234,7 +234,7 @@ export default function SlotPicker({ data, token, apiBase }: Props) {
         </div>
 
         <p className="text-center text-xs text-slate-400 dark:text-neutral-500 mt-8">
-          {data.candidateName} · Desenvolvido com OpenATS
+          {data.candidateName} · Carreiras Grupo Forno
         </p>
       </div>
     </div>

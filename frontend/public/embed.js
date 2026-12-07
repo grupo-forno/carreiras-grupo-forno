@@ -5,7 +5,7 @@
   var base = (scr.getAttribute("data-instance") || "").replace(/\/$/, "");
   if (!base) {
     root.innerHTML =
-      "<p>OpenATS embed: set <code>data-instance</code> to your app URL.</p>";
+      "<p>Carreiras Grupo Forno embed: set <code>data-instance</code> to your app URL.</p>";
     return;
   }
   root.innerHTML = "<p>Loading jobs…</p>";

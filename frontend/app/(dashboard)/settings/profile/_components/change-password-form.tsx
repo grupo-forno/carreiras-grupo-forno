@@ -120,7 +120,7 @@ export function ChangePasswordForm() {
           <p className="mt-0.5 text-sm text-slate-500 dark:text-neutral-400">
             {open
               ? "Você continua conectado aqui. Todos os outros dispositivos serão desconectados."
-              : "A senha que você usa para entrar no OpenATS."}
+              : "A senha que você usa para entrar no Carreiras Grupo Forno."}
           </p>
         </div>
         {!open && (

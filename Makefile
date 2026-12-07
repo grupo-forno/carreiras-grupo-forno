@@ -1,4 +1,4 @@
-# OpenATS quickstart
+# Carreiras Grupo Forno quickstart
 #
 #   make setup       install everything, start infra, migrate + seed DB, create the first admin
 #   make dev          start infra + backend + frontend together
@@ -36,7 +36,7 @@ setup:
 	@echo ""
 	@$(MAKE) admin
 	@echo ""
-	@echo "🎉 Setup complete. Run 'make dev' to start OpenATS and sign in with the admin you just created."
+	@echo "🎉 Setup complete. Run 'make dev' to start Carreiras Grupo Forno and sign in with the admin you just created."
 
 encryption-key:
 	@command -v openssl >/dev/null 2>&1 || { echo "⚠️  openssl not found, skipping ENCRYPTION_KEY generation. Set it manually."; exit 0; }

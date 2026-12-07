@@ -1,4 +1,4 @@
-# The OpenATS website: the dashboard, sign-in, the careers pages and the candidate pages.
+# The Carreiras Grupo Forno website: the dashboard, sign-in, the careers pages and the candidate pages.
 # Every address and secret is read when the container starts, none when it is built, so one image
 # works anywhere. Also holds scripts/create-admin.cjs for the setup step.
 # Build from the repository root: docker build -f docker/web.Dockerfile .

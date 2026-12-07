@@ -75,7 +75,7 @@ function emailCard(opts: {
     opts.bodyHtml,
     "</div>",
     "</div>",
-    '<p style="text-align:center;font-size:12px;color:#94a3b8;margin:16px 0 0">Desenvolvido com OpenATS</p>',
+    '<p style="text-align:center;font-size:12px;color:#94a3b8;margin:16px 0 0">Carreiras Grupo Forno</p>',
     "</div>",
   ].join("");
 }
@@ -166,7 +166,7 @@ function getTransport(): Transporter {
 
 async function sendThroughSmtp(message: { to: string; subject: string; html: string }): Promise<void> {
   await getTransport().sendMail({
-    from: { name: process.env.MAIL_FROM_NAME || "OpenATS", address: process.env.MAIL_FROM ?? "" },
+    from: { name: process.env.MAIL_FROM_NAME || "Carreiras Grupo Forno", address: process.env.MAIL_FROM ?? "" },
     to: message.to,
     subject: message.subject,
     html: message.html,

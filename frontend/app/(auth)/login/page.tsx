@@ -65,7 +65,7 @@ export default function LoginPage() {
   return (
     <AuthShell
       title="Entrar"
-      description="Use sua conta do OpenATS para continuar."
+      description="Use sua conta do Carreiras Grupo Forno para continuar."
     >
       <div className="flex flex-col gap-6">
         <form onSubmit={handleSubmit} noValidate>

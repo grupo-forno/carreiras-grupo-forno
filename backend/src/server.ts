@@ -135,6 +135,6 @@ server.listen(PORT, () => {
   void expireOverdueAssignments();
   void expireInterviewSlotLinks();
   void mailService.verify();
-  logger.info(`OpenATS Backend running on port ${PORT}`);
+  logger.info(`Carreiras Grupo Forno Backend running on port ${PORT}`);
   logger.info(`Socket.io initialized and listening on the same port.`);
 });

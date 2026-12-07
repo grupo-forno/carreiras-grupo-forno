@@ -101,7 +101,7 @@ export function renderEmailLayout({ companyName, heading, subtitle, bodyHtml }: 
     "</td></tr>",
     `<tr><td style="padding:20px 4px 0;font-size:12px;line-height:1.6;color:${MUTED}">`,
     `Este e-mail foi enviado por ${company} sobre a sua candidatura.<br>`,
-    `<span style="color:#9ca3af">Enviado com <a href="https://openats.dev" style="color:#9ca3af;text-decoration:underline">OpenATS</a></span>`,
+    `<span style="color:#9ca3af">Enviado por Carreiras Grupo Forno</span>`,
     "</td></tr>",
     "</table>",
     "</div>",

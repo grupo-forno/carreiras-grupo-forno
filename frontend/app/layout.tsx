@@ -23,7 +23,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Recrutamento · Forno Paulista",
+  title: "Carreiras Grupo Forno",
   description: "Sistema de recrutamento e seleção",
   icons: { icon: "/assets/grupo-forno-icone.jpg" },
 };

@@ -38,5 +38,5 @@ export const SAMPLE: Record<string, string> = {
   employment_type: "Tempo integral",
   reporting_manager: "Juliana Ribeiro",
   benefits: "Vale-refeição, vale-transporte, plano de saúde",
-  offer_review_url: "https://app.openats.dev/offers/preview-token",
+  offer_review_url: "https://vagas.grupoforno.com.br/offer/preview-token",
 };

@@ -501,7 +501,7 @@ export const reportService = {
     const report = await this.getAnalytics(period, departmentId, teamUserId);
 
     if (format === "json") {
-      const fileName = `openats-report-${period}.json`;
+      const fileName = `carreiras-grupo-forno-relatorio-${period}.json`;
       return {
         format,
         fileName,
@@ -510,7 +510,7 @@ export const reportService = {
       };
     }
 
-    const fileName = `openats-report-${period}.csv`;
+    const fileName = `carreiras-grupo-forno-relatorio-${period}.csv`;
     return {
       format: "csv" as const,
       fileName,

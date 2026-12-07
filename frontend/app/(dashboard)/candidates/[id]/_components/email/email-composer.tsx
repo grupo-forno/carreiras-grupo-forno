@@ -130,7 +130,7 @@ export function EmailComposer({ candidate }: { candidate: CandidateDetail }) {
                 label="Enviar respostas para"
                 htmlFor="email-reply-to"
                 error={showErrors ? errors.replyTo : null}
-                hint="Deixe em branco para usar seu próprio endereço. As respostas não aparecem no OpenATS."
+                hint="Deixe em branco para usar seu próprio endereço. As respostas não aparecem no Carreiras Grupo Forno."
               >
                 <div className="flex gap-2">
                   <Input
@@ -160,7 +160,7 @@ export function EmailComposer({ candidate }: { candidate: CandidateDetail }) {
                 <span className="font-medium text-slate-700 dark:text-neutral-300">
                   {effectiveReply}
                 </span>
-                . Elas não aparecem no OpenATS.{" "}
+                . Elas não aparecem no Carreiras Grupo Forno.{" "}
                 <button
                   type="button"
                   onClick={() => setEditingReply(true)}

@@ -31,7 +31,7 @@ export function AutomaticEmailsList() {
   return (
     <div className="px-6 py-5">
       <p className="max-w-2xl text-sm text-slate-600 dark:text-neutral-400">
-        O OpenATS envia estes e-mails aos candidatos automaticamente. Você pode alterar o assunto e a mensagem de cada um.
+        O Carreiras Grupo Forno envia estes e-mails aos candidatos automaticamente. Você pode alterar o assunto e a mensagem de cada um.
         Detalhes como datas e botões como “Escolher um horário” são sempre adicionados para você.
       </p>
 

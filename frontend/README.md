@@ -1,6 +1,6 @@
-# OpenATS frontend
+# Carreiras Grupo Forno frontend
 
-The OpenATS web app: the hiring team's dashboard, the public careers page, and the pages candidates
+The Carreiras Grupo Forno web app: the hiring team's dashboard, the public careers page, and the pages candidates
 open from their emails (assessments, interview booking, offers). It also handles sign-in, using
 Better Auth inside Next.js.
 

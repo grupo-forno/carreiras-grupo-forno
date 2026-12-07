@@ -1,17 +1,17 @@
 openapi: 3.1.0
 info:
-  title: OpenATS API
+  title: Carreiras Grupo Forno API
   description: |
-    Comprehensive API documentation for the OpenATS Applicant Tracking System.
+    Comprehensive API documentation for the Carreiras Grupo Forno Applicant Tracking System.
     This API handles everything from job creation and candidate management to technical assessments and offer generation.
 
     Protected routes (`/api/*`) take an `Authorization: Bearer <token>` header. The token is an
-    OpenATS-issued JWT: a short-lived token signed by the OpenATS frontend (`GET /api/auth/token`
+    Carreiras Grupo Forno-issued JWT: a short-lived token signed by the Carreiras Grupo Forno frontend (`GET /api/auth/token`
     on the frontend origin) and verified here against its JWKS. Users are created through user
     management in the app, not through this API.
   version: 1.0.0
   contact:
-    name: OpenATS Repo
+    name: Carreiras Grupo Forno Repo
     url: https://github.com/chamals3n4/OpenATS
 servers:
   - url: http://localhost:8080/api
@@ -1306,7 +1306,7 @@ components:
       scheme: bearer
       bearerFormat: JWT
       description: |
-        OpenATS-issued JWT. Short-lived (15 minutes), signed with EdDSA by the OpenATS frontend.
+        Carreiras Grupo Forno-issued JWT. Short-lived (15 minutes), signed with EdDSA by the Carreiras Grupo Forno frontend.
         `sub` is the user id; role and account status are read from the database on every request.
   schemas:
     # ── Job Schemas ──────────────────────────────────────────────────────────

@@ -49,7 +49,7 @@ export default function AlreadyScheduled({ timeSlots }: Props) {
               : "Esta entrevista já foi agendada."}
         </p>
         <p className="mt-8 text-xs text-slate-400 dark:text-neutral-500">
-          Desenvolvido com OpenATS
+          Carreiras Grupo Forno
         </p>
       </div>
     </div>

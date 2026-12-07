@@ -31,7 +31,7 @@ export default function OfferPortalPage({ params }: { params: Promise<{ token: s
         />
 
         <p className="text-center text-xs text-slate-400 dark:text-neutral-500 mt-12">
-          Desenvolvido com OpenATS
+          Carreiras Grupo Forno
         </p>
       </div>
 

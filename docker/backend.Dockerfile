@@ -1,4 +1,4 @@
-# The OpenATS API, background worker and database setup: one image, three commands.
+# The Carreiras Grupo Forno API, background worker and database setup: one image, three commands.
 #   API:     node dist/src/server.js   (the default)
 #   Worker:  node dist/src/worker.js
 #   Setup:   node dist/src/db/setup.js (migrations, then the default stages if there are none)

@@ -21,7 +21,7 @@ export default function ErrorState({ message }: { message: string }) {
           {message || "Este link é inválido ou expirou."}
         </p>
         <p className="mt-8 text-xs text-slate-400 dark:text-neutral-500">
-          Desenvolvido com OpenATS
+          Carreiras Grupo Forno
         </p>
       </div>
     </div>

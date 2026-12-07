@@ -8,7 +8,7 @@ import { pipelineStageTemplates } from "./schema";
 import { DEFAULT_STAGES } from "./default-stages";
 
 /**
- * Gets a database ready to run OpenATS: applies any migrations not applied yet, then writes the
+ * Gets a database ready to run Carreiras Grupo Forno: applies any migrations not applied yet, then writes the
  * default pipeline stages if there are none. Safe to run on every start, which is what the Docker
  * setup step does: nothing that is already there is changed.
  *
