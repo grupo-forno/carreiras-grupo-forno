@@ -55,7 +55,7 @@ export function EditDialog({
       <DialogContent className="max-w-lg rounded-md border-slate-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 shadow-xl">
         <DialogHeader>
           <DialogTitle className="text-base font-semibold text-slate-900 dark:text-neutral-100">
-            Edit Interview
+            Editar entrevista
           </DialogTitle>
           {target && (
             <p className="text-sm text-slate-500 dark:text-neutral-400 mt-0.5">
@@ -67,18 +67,18 @@ export function EditDialog({
         <div className="space-y-4 mt-1">
           <div>
             <Label className="text-sm font-medium text-slate-600 dark:text-neutral-400 mb-1.5 block">
-              Event name
+              Nome do evento
             </Label>
             <Input
               value={eventName}
               onChange={(e) => onEventNameChange(e.target.value)}
-              placeholder="e.g. Technical Interview"
+              placeholder="Ex.: Entrevista técnica"
               className="h-8 rounded-md border-slate-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 shadow-none text-sm focus-visible:ring-1 focus-visible:ring-[var(--theme-color)] focus-visible:border-[var(--theme-color)]"
             />
           </div>
           <div>
             <Label className="text-sm font-medium text-slate-600 dark:text-neutral-400 mb-1.5 block">
-              Meeting URL
+              Link da reunião
             </Label>
             <Input
               value={meetingUrl}
@@ -90,41 +90,41 @@ export function EditDialog({
           <div className="grid grid-cols-2 gap-4">
             <div>
               <Label className="text-sm font-medium text-slate-600 dark:text-neutral-400 mb-1.5 block">
-                Status
+                Situação
               </Label>
               <Select
                 value={status}
                 onValueChange={(v) => onStatusChange(v || "")}
               >
                 <SelectTrigger className="h-8 w-full rounded-md border-slate-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 shadow-none text-sm focus:ring-0 focus-visible:ring-0">
-                  <SelectValue placeholder="Select status" />
+                  <SelectValue placeholder="Selecione a situação" />
                 </SelectTrigger>
                 <SelectContent className="rounded-md border-slate-200 dark:border-neutral-800 bg-white dark:bg-neutral-900">
                   <SelectItem value="pending_schedule">
-                    Awaiting Slot
+                    Aguardando horário
                   </SelectItem>
-                  <SelectItem value="scheduled">Confirmed</SelectItem>
-                  <SelectItem value="completed">Completed</SelectItem>
-                  <SelectItem value="cancelled">Cancelled</SelectItem>
-                  {status === "expired" && <SelectItem value="expired">No time picked</SelectItem>}
+                  <SelectItem value="scheduled">Confirmada</SelectItem>
+                  <SelectItem value="completed">Concluída</SelectItem>
+                  <SelectItem value="cancelled">Cancelada</SelectItem>
+                  {status === "expired" && <SelectItem value="expired">Sem horário escolhido</SelectItem>}
                 </SelectContent>
               </Select>
             </div>
             <div>
               <Label className="text-sm font-medium text-slate-600 dark:text-neutral-400 mb-1.5 block">
-                Outcome
+                Resultado
               </Label>
               <Select
                 value={outcome}
                 onValueChange={(v) => onOutcomeChange(v || "pending")}
               >
                 <SelectTrigger className="h-8 w-full rounded-md border-slate-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 shadow-none text-sm focus:ring-0 focus-visible:ring-0">
-                  <SelectValue placeholder="Select outcome" />
+                  <SelectValue placeholder="Selecione o resultado" />
                 </SelectTrigger>
                 <SelectContent className="rounded-md border-slate-200 dark:border-neutral-800 bg-white dark:bg-neutral-900">
-                  <SelectItem value="pending">Pending</SelectItem>
-                  <SelectItem value="pass">Passed</SelectItem>
-                  <SelectItem value="fail">Failed</SelectItem>
+                  <SelectItem value="pending">Pendente</SelectItem>
+                  <SelectItem value="pass">Aprovado</SelectItem>
+                  <SelectItem value="fail">Reprovado</SelectItem>
                 </SelectContent>
               </Select>
             </div>
@@ -137,7 +137,7 @@ export function EditDialog({
             onClick={() => onOpenChange(false)}
             className="h-8 px-4 text-sm"
           >
-            Cancel
+            Cancelar
           </Button>
           <button
             onClick={async () => {
@@ -160,17 +160,17 @@ export function EditDialog({
                     | "fail"
                     | undefined,
                 });
-                toast.success("Interview updated");
+                toast.success("Entrevista atualizada");
                 onOpenChange(false);
               } catch {
-                toast.error("Failed to update interview");
+                toast.error("Não foi possível atualizar a entrevista");
               }
             }}
             disabled={updateInterviewMutation.isPending}
             className="h-8 rounded-md border-none px-4 text-sm font-semibold leading-none text-white shadow-none cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
             style={{ backgroundColor: "var(--theme-color)" }}
           >
-            {updateInterviewMutation.isPending ? "Saving…" : "Save Changes"}
+            {updateInterviewMutation.isPending ? "Salvando…" : "Salvar alterações"}
           </button>
         </DialogFooter>
       </DialogContent>

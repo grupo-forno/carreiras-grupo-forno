@@ -24,11 +24,11 @@ export function OfferDeleteDialog({
   return (
     <ConfirmDeleteDialog
       open={isOpen}
-      title="Delete this offer?"
+      title="Excluir esta proposta?"
       description={
         <>
-          The offer for <ConfirmDeleteName>{candidateName}</ConfirmDeleteName>{" "}
-          will be permanently deleted. This cannot be undone.
+          A proposta de <ConfirmDeleteName>{candidateName}</ConfirmDeleteName>{" "}
+          será excluída permanentemente. Esta ação não pode ser desfeita.
         </>
       }
       isPending={isPending}

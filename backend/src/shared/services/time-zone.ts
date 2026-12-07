@@ -16,9 +16,9 @@ export function isTimeZone(value: string): boolean {
   }
 }
 
-/** "Monday, October 12, 2026", on the calendar of the given zone. */
+/** "segunda-feira, 12 de outubro de 2026", on the calendar of the given zone. */
 export function formatEmailDate(date: Date, timeZone: string = DEFAULT_TIME_ZONE): string {
-  return date.toLocaleDateString("en-US", {
+  return date.toLocaleDateString("pt-BR", {
     weekday: "long",
     month: "long",
     day: "numeric",
@@ -28,12 +28,12 @@ export function formatEmailDate(date: Date, timeZone: string = DEFAULT_TIME_ZONE
 }
 
 /**
- * "3:00 PM GMT+5:30 (Asia/Colombo)". The offset and the zone's name are both given, so the time
+ * "15:00 BRT (America/Sao Paulo)". The offset and the zone's name are both given, so the time
  * cannot be misread by someone who is somewhere else.
  */
 export function formatEmailTime(date: Date, timeZone: string = DEFAULT_TIME_ZONE): string {
-  const time = date.toLocaleTimeString("en-US", {
-    hour: "numeric",
+  const time = date.toLocaleTimeString("pt-BR", {
+    hour: "2-digit",
     minute: "2-digit",
     timeZoneName: "short",
     timeZone,

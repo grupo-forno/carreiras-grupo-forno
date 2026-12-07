@@ -21,17 +21,17 @@ export function DeleteQuestionDialog({
   return (
     <ConfirmDeleteDialog
       open={question !== null}
-      title={`Delete question ${number}?`}
+      title={`Excluir a pergunta ${number}?`}
       description={
         <>
           {title ? (
             <>
-              <ConfirmDeleteName>{title}</ConfirmDeleteName> and its answers
+              <ConfirmDeleteName>{title}</ConfirmDeleteName> e suas respostas
             </>
           ) : (
-            "This question and its answers"
+            "Esta pergunta e suas respostas"
           )}{" "}
-          will be removed from the assessment. Nothing is deleted for good until you save.
+          serão removidas da avaliação. Nada é excluído de forma definitiva até você salvar.
         </>
       }
       onClose={onCancel}

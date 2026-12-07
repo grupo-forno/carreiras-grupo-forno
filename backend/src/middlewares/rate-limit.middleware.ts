@@ -22,7 +22,7 @@ const shared = {
 export const apiLimiter = rateLimit({
   ...shared,
   limit: Number(process.env.RATE_LIMIT_API ?? 1000),
-  message: { error: "Too many requests. Please slow down and try again." },
+  message: { error: "Muitas requisições. Vá com calma e tente novamente." },
 });
 
 // For requests that cost storage or an external provider call.
@@ -30,6 +30,6 @@ export const expensiveLimiter = rateLimit({
   ...shared,
   limit: Number(process.env.RATE_LIMIT_EXPENSIVE ?? 60),
   message: {
-    error: "Too many requests for this operation. Please try again later.",
+    error: "Muitas requisições para esta operação. Tente novamente mais tarde.",
   },
 });

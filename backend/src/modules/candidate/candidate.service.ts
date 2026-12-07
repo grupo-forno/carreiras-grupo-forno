@@ -56,7 +56,7 @@ export class BulkDeleteCountChangedError extends Error {
 /** The CV named in an application is not an upload that is still waiting to be used. */
 export class InvalidResumeUploadError extends Error {
   constructor() {
-    super("Your CV upload has expired. Please upload it again.");
+    super("O envio do seu currículo expirou. Envie o arquivo novamente.");
     this.name = "InvalidResumeUploadError";
   }
 }
@@ -381,7 +381,7 @@ export const candidateService = {
           .limit(1);
 
         if (!firstStage) {
-          throw new Error("No pipeline stages defined for this job");
+          throw new Error("Esta vaga não tem etapas no funil de seleção");
         }
 
         // The applicant never names a file, only their own upload. An id that is unknown, expired
@@ -404,7 +404,7 @@ export const candidateService = {
           .returning();
 
         if (!candidate) {
-          throw new Error("Failed to create candidate");
+          throw new Error("Não foi possível criar o candidato");
         }
 
         await tx.insert(candidateStageHistory).values({
@@ -439,7 +439,27 @@ export const candidateService = {
         }
 
         // Questions score and knockout flag, from the options they picked.
-        return (await scoringService.recompute(candidate.id, tx)) ?? candidate;
+        const scored = (await scoringService.recompute(candidate.id, tx)) ?? candidate;
+
+        // A knockout answer sends the applicant straight to the screening reject stage (no email).
+        if (scored.knockedOut) {
+          const [discard] = await tx
+            .select({ id: jobPipelineStages.id })
+            .from(jobPipelineStages)
+            .where(
+              and(
+                eq(jobPipelineStages.jobId, jobId),
+                inArray(jobPipelineStages.name, ["Reprovado na triagem", "Screening Disqualified"]),
+              ),
+            )
+            .limit(1);
+          if (discard) {
+            await tx.update(candidates).set({ currentStageId: discard.id }).where(eq(candidates.id, candidate.id));
+            await tx.insert(candidateStageHistory).values({ candidateId: candidate.id, stageId: discard.id });
+            return { ...scored, currentStageId: discard.id };
+          }
+        }
+        return scored;
       }).then((candidate) => {
         socketService.notifyCandidateApplied(jobId);
         void sendApplicationConfirmationEmail(candidate, jobId);
@@ -743,7 +763,7 @@ export const candidateService = {
         .from(candidates)
         .where(eq(candidates.id, candidateId));
 
-      if (!candidate) throw new Error("Candidate not found");
+      if (!candidate) throw new Error("Candidato não encontrado");
 
       const [stage] = await tx
         .select()
@@ -755,7 +775,7 @@ export const candidateService = {
           ),
         );
 
-      if (!stage) throw new Error("Invalid stage for this job");
+      if (!stage) throw new Error("Etapa inválida para esta vaga");
 
       // Already in this stage: no history entry and no automations, but a requested
       // position still reorders the column.
@@ -783,7 +803,7 @@ export const candidateService = {
         .where(eq(candidates.id, candidateId))
         .returning();
 
-      if (!updated) throw new Error("Failed to update candidate");
+      if (!updated) throw new Error("Não foi possível atualizar o candidato");
 
       await placeInStage(tx, candidateId, newStageId, position);
 
@@ -907,7 +927,7 @@ export const candidateService = {
         if (res.stageAutomation.assignmentInvite === "failed") result.assignmentInvitesFailed += 1;
       } catch (error) {
         logger.error(`Bulk stage move failed for candidate ${id}: ${getErrorMessage(error)}`);
-        result.failed.push({ id, error: safeErrorMessage(error, "Failed to move candidate") });
+        result.failed.push({ id, error: safeErrorMessage(error, "Não foi possível mover o candidato") });
       }
     }
     result.moved.reverse();

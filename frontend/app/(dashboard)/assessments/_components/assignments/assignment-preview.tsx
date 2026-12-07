@@ -19,11 +19,11 @@ export function AssignmentPreview({ title, description, resources, submissionFie
         title={title}
         description={description}
         resources={resources}
-        deadline={`You have ${days} ${days === 1 ? "day" : "days"} to hand in, counted from when it is sent`}
+        deadline={`Você tem ${days} ${days === 1 ? "dia" : "dias"} para entregar, contando a partir do envio`}
       />
 
       <div className="mt-8 border-t border-slate-200 pt-6 dark:border-neutral-800">
-        <h3 className="mb-3 text-sm font-semibold text-slate-900 dark:text-neutral-100">Hand in your work</h3>
+        <h3 className="mb-3 text-sm font-semibold text-slate-900 dark:text-neutral-100">Entregue o seu trabalho</h3>
         <SubmissionFields fields={submissionFields} values={{}} disabled />
       </div>
     </div>

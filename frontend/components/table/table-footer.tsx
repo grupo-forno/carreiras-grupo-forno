@@ -39,15 +39,15 @@ export function TableFooter({
     <div className="flex items-center justify-between px-6 py-2.5 border-t border-slate-300 dark:border-neutral-700 bg-white dark:bg-neutral-900">
       <span className="text-sm text-slate-400 dark:text-neutral-500">
         {isLoading ? (
-          "Loading..."
+          "Carregando..."
         ) : total === 0 ? (
-          `No ${plural} found`
+          "Nenhum resultado encontrado"
         ) : pagination ? (
           <>
             <span className="font-medium text-slate-600 dark:text-neutral-300">
               {rangeStart}–{rangeEnd}
             </span>{" "}
-            <span className="text-slate-300 dark:text-neutral-600">of</span>{" "}
+            <span className="text-slate-300 dark:text-neutral-600">de</span>{" "}
             <span className="font-medium text-slate-600 dark:text-neutral-300">
               {total}
             </span>{" "}
@@ -68,10 +68,10 @@ export function TableFooter({
           <PaginationButton
             onClick={() => onPageChange(pagination.page - 1)}
             disabled={pagination.page === 1}
-            aria-label="Previous page"
+            aria-label="Página anterior"
           >
             <ChevronLeft className="h-3.5 w-3.5" />
-            <span className="text-xs">Prev</span>
+            <span className="text-xs">Anterior</span>
           </PaginationButton>
 
           <PageNumbers
@@ -83,9 +83,9 @@ export function TableFooter({
           <PaginationButton
             onClick={() => onPageChange(pagination.page + 1)}
             disabled={pagination.page === pagination.totalPages}
-            aria-label="Next page"
+            aria-label="Próxima página"
           >
-            <span className="text-xs">Next</span>
+            <span className="text-xs">Próxima</span>
             <ChevronRight className="h-3.5 w-3.5" />
           </PaginationButton>
         </div>

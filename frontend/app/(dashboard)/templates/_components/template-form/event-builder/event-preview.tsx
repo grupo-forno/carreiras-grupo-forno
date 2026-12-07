@@ -30,22 +30,22 @@ export function EventPreviewPanel({
     eventType === "onsite"
       ? location.trim()
       : autoGenerateMeet
-        ? "Google Meet link, added when the interview is scheduled"
+        ? "Link do Google Meet, adicionado quando a entrevista for agendada"
         : meetingUrl.trim();
 
   return (
-    <PreviewPane note={`This is what a candidate sees. "${SAMPLE.job_title}" stands in for the job.`}>
+    <PreviewPane note={`É isso que o candidato vê. "${SAMPLE.job_title}" representa a vaga.`}>
       <div className="px-6 py-6">
-        <p className="text-[13px] font-medium text-slate-500 dark:text-neutral-400">Interview Scheduling</p>
+        <p className="text-[13px] font-medium text-slate-500 dark:text-neutral-400">Agendamento de entrevista</p>
         <p
           className={`mt-2 text-2xl font-semibold leading-tight ${
             eventName.trim() ? "text-slate-900 dark:text-neutral-100" : "text-slate-400 dark:text-neutral-500"
           }`}
         >
-          {eventName.trim() || "Event name"}
+          {eventName.trim() || "Nome do evento"}
         </p>
         <p className="mt-1.5 text-sm text-slate-500 dark:text-neutral-400">
-          {SAMPLE.job_title} · {eventType === "virtual" ? "Virtual" : "On-site"} · {formatDuration(durationMinutes)}
+          {SAMPLE.job_title} · {eventType === "virtual" ? "Virtual" : "Presencial"} · {formatDuration(durationMinutes)}
         </p>
 
         {message.trim() && (
@@ -64,9 +64,9 @@ export function EventPreviewPanel({
           </div>
         )}
 
-        <p className="mt-7 text-base font-semibold text-slate-900 dark:text-neutral-100">Pick a time</p>
+        <p className="mt-7 text-base font-semibold text-slate-900 dark:text-neutral-100">Escolha um horário</p>
         <p className="mt-3 rounded-lg border border-dashed border-slate-300 px-4 py-6 text-center text-sm text-slate-500 dark:border-neutral-700 dark:text-neutral-400">
-          The times you offer when scheduling appear here.
+          Os horários que você oferecer ao agendar aparecem aqui.
         </p>
       </div>
     </PreviewPane>

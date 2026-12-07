@@ -1,23 +1,23 @@
 import type { Job } from "@/types";
 
 export const EMPLOYMENT_TYPE_LABELS: Record<Job["employmentType"], string> = {
-  full_time: "Full Time",
-  part_time: "Part Time",
-  contract: "Contract",
-  internship: "Internship",
+  full_time: "Tempo integral",
+  part_time: "Meio período",
+  contract: "Contrato",
+  internship: "Estágio",
   freelance: "Freelance",
 };
 
 export const STATUS_LABELS: Record<Job["status"], string> = {
-  draft: "Draft",
-  inactive: "Inactive",
-  published: "Published",
-  closed: "Closed",
-  archived: "Archived",
+  draft: "Rascunho",
+  inactive: "Inativa",
+  published: "Publicada",
+  closed: "Encerrada",
+  archived: "Arquivada",
 };
 
 export const PAY_FREQUENCY_LABELS: Record<string, string> = {
-  hourly: "Hourly",
-  monthly: "Monthly",
-  yearly: "Yearly",
+  hourly: "Por hora",
+  monthly: "Mensal",
+  yearly: "Anual",
 };

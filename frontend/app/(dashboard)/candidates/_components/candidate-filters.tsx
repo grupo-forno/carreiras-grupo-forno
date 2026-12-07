@@ -57,8 +57,8 @@ interface CandidateFiltersProps {
 const STATUS_OPTIONS: CandidateStatusFilter[] = ["all", "active", "rejected"];
 
 const SORT_LABELS: Record<CandidateSort, string> = {
-  newest: "Newest first",
-  score: "Highest score",
+  newest: "Mais recentes",
+  score: "Maior pontuação",
 };
 
 const triggerCls =
@@ -85,30 +85,30 @@ function PositionPicker({
           <Button
             type="button"
             variant="cancel"
-            aria-label="Choose a position"
+            aria-label="Escolher uma vaga"
             className={`${barButtonCls} ${jobId ? "border-theme bg-theme/10" : ""}`}
           />
         }
       >
         <HugeiconsIcon icon={Briefcase01Icon} className="size-4" strokeWidth={1.75} />
-        Position
+        Vaga
         <HugeiconsIcon icon={ArrowDown01Icon} className="size-3.5 opacity-60" strokeWidth={2} />
       </PopoverTrigger>
       <PopoverContent className="w-72 p-0" align="start">
         <Command>
-          <CommandInput placeholder="Search positions..." />
+          <CommandInput placeholder="Buscar vagas..." />
           <CommandList>
-            <CommandEmpty>No positions found.</CommandEmpty>
+            <CommandEmpty>Nenhuma vaga encontrada.</CommandEmpty>
             <CommandGroup>
               <CommandItem
-                value="All positions"
+                value="Todas as vagas"
                 data-checked={jobId === undefined}
                 onSelect={() => {
                   onSelect(undefined);
                   setOpen(false);
                 }}
               >
-                All positions
+                Todas as vagas
               </CommandItem>
               {jobs.map((job) => (
                 <CommandItem
@@ -200,13 +200,13 @@ function FiltersMenu({
           <Button
             type="button"
             variant="cancel"
-            aria-label={count > 0 ? `Filters, ${count} on` : "Filters"}
+            aria-label={count > 0 ? `Filtros, ${count} ativo(s)` : "Filtros"}
             className={`${barButtonCls} ${count > 0 ? "border-theme bg-theme/10" : ""}`}
           />
         }
       >
         <HugeiconsIcon icon={FilterHorizontalIcon} className="size-4" strokeWidth={1.75} />
-        Filters
+        Filtros
         {count > 0 && (
           <span className="rounded-full bg-theme px-1.5 text-[11px] font-semibold leading-5 text-white">{count}</span>
         )}
@@ -232,9 +232,9 @@ function FiltersMenu({
         </div>
 
         <div>
-          {label("Flags")}
+          {label("Alertas")}
           <Select value={value.flag} onValueChange={(v) => onChange({ ...value, flag: v as FlagChoice })}>
-            <SelectTrigger aria-label="Filter by flag" className={`${triggerCls} w-full`}>
+            <SelectTrigger aria-label="Filtrar por alerta" className={`${triggerCls} w-full`}>
               <SelectValue>{FLAG_LABELS[value.flag]}</SelectValue>
             </SelectTrigger>
             <SelectContent>
@@ -251,12 +251,12 @@ function FiltersMenu({
           <>
             <div>
               <label htmlFor="filter-min-score" className="mb-1.5 block text-xs font-medium text-slate-600 dark:text-neutral-400">
-                Minimum score
+                Pontuação mínima
               </label>
               <MinNumberField
                 id="filter-min-score"
                 max={100}
-                placeholder="e.g. 70"
+                placeholder="ex.: 70"
                 value={value.minScore}
                 onChange={(minScore) => onChange({ ...value, minScore })}
               />
@@ -268,24 +268,24 @@ function FiltersMenu({
                 checked={value.fullyScored}
                 onCheckedChange={(checked) => onChange({ ...value, fullyScored: !!checked })}
               />
-              All parts scored
+              Todas as partes pontuadas
             </label>
           </>
         )}
 
         <div>
           <label htmlFor="filter-min-experience" className="mb-1.5 block text-xs font-medium text-slate-600 dark:text-neutral-400">
-            Minimum years of experience
+            Mínimo de anos de experiência
           </label>
           <MinNumberField
             id="filter-min-experience"
             max={60}
-            placeholder="e.g. 3"
+            placeholder="ex.: 3"
             value={value.minExperience}
             onChange={(minExperience) => onChange({ ...value, minExperience })}
           />
           <p className="mt-1.5 text-xs text-slate-500 dark:text-neutral-400">
-            Estimated from the dates in each CV. Candidates whose CV gives no dates are left out.
+            Estimado a partir das datas de cada currículo. Candidatos cujo currículo não informa datas ficam de fora.
           </p>
         </div>
       </PopoverContent>
@@ -315,7 +315,7 @@ export function CandidateFilters({
             className="pointer-events-none absolute left-3 top-1/2 z-10 size-3.5 -translate-y-1/2 text-slate-400 dark:text-neutral-500"
           />
           <Input
-            placeholder="Search name, email or CV"
+            placeholder="Buscar nome, e-mail ou currículo"
             value={search}
             onChange={(e) => onSearchChange(e.target.value)}
             className="pl-9 h-8! bg-gray-100 dark:bg-neutral-800 border border-slate-300 dark:border-neutral-600 shadow-none rounded-md text-sm placeholder:text-slate-400 dark:placeholder:text-neutral-500 focus-visible:ring-0"
@@ -326,7 +326,7 @@ export function CandidateFilters({
         <FiltersMenu value={value} onChange={onChange} hideScoreFilters={hideScoreFilters} />
 
         <Select value={value.sort} onValueChange={(v) => onChange({ ...value, sort: v as CandidateSort })}>
-          <SelectTrigger aria-label="Sort candidates" className={`${triggerCls} w-40`}>
+          <SelectTrigger aria-label="Ordenar candidatos" className={`${triggerCls} w-40`}>
             <SelectValue>{SORT_LABELS[value.sort]}</SelectValue>
           </SelectTrigger>
           <SelectContent>
@@ -340,7 +340,7 @@ export function CandidateFilters({
       </div>
 
       {chips.length > 0 && (
-        <div className="flex flex-wrap items-center gap-2" aria-label="Active filters">
+        <div className="flex flex-wrap items-center gap-2" aria-label="Filtros ativos">
           {chips.map((chip) => (
             <span
               key={chip.key}
@@ -349,7 +349,7 @@ export function CandidateFilters({
               <span className="truncate">{chip.label}</span>
               <button
                 type="button"
-                aria-label={`Remove filter: ${chip.label}`}
+                aria-label={`Remover filtro: ${chip.label}`}
                 onClick={() => onChange(clearFilter(value, chip.key))}
                 className="flex size-5 cursor-pointer items-center justify-center rounded-full text-slate-600 hover:bg-theme/20 dark:text-neutral-300"
               >
@@ -363,7 +363,7 @@ export function CandidateFilters({
             onClick={onClear}
             className="h-6 px-2 text-xs font-medium text-slate-600 hover:bg-transparent hover:text-slate-900 dark:text-neutral-400 dark:hover:text-neutral-100"
           >
-            Clear all
+            Limpar tudo
           </Button>
         </div>
       )}

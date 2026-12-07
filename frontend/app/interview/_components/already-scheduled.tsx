@@ -8,14 +8,14 @@ import { useViewerTimeZone, zoneLabel } from "../_lib/viewer-time-zone";
 function fmtDateTime(dt: string) {
   const d = new Date(dt);
   return (
-    d.toLocaleDateString("en-US", {
+    d.toLocaleDateString("pt-BR", {
       weekday: "long",
       month: "long",
       day: "numeric",
       year: "numeric",
     }) +
-    " at " +
-    d.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" })
+    " às " +
+    d.toLocaleTimeString("pt-BR", { hour: "numeric", minute: "2-digit" })
   );
 }
 
@@ -39,17 +39,17 @@ export default function AlreadyScheduled({ timeSlots }: Props) {
           />
         </div>
         <h1 className="text-2xl font-semibold text-slate-900 dark:text-neutral-100">
-          Already scheduled
+          Entrevista já agendada
         </h1>
         <p className="mt-2 text-sm leading-relaxed text-slate-500 dark:text-neutral-400">
           {picked && timeZone
-            ? `Your interview is confirmed for ${fmtDateTime(picked.datetime)} (${zoneLabel(timeZone, new Date(picked.datetime))}).`
+            ? `Sua entrevista está confirmada para ${fmtDateTime(picked.datetime)} (${zoneLabel(timeZone, new Date(picked.datetime))}).`
             : picked
-              ? "Your interview is confirmed."
-              : "This interview has already been scheduled."}
+              ? "Sua entrevista está confirmada."
+              : "Esta entrevista já foi agendada."}
         </p>
         <p className="mt-8 text-xs text-slate-400 dark:text-neutral-500">
-          Powered by OpenATS
+          Desenvolvido com OpenATS
         </p>
       </div>
     </div>

@@ -8,10 +8,10 @@ export type AuthClientError = {
 
 export const PASSWORD_MIN_LENGTH = 8;
 export const PASSWORD_MAX_LENGTH = 128;
-export const PASSWORD_RULE = `Use ${PASSWORD_MIN_LENGTH} to ${PASSWORD_MAX_LENGTH} characters.`;
+export const PASSWORD_RULE = `Use de ${PASSWORD_MIN_LENGTH} a ${PASSWORD_MAX_LENGTH} caracteres.`;
 
-const TOO_MANY_ATTEMPTS = "Too many attempts. Please wait a moment and try again.";
-const GENERIC = "Something went wrong. Please try again.";
+const TOO_MANY_ATTEMPTS = "Muitas tentativas. Aguarde um instante e tente novamente.";
+const GENERIC = "Algo deu errado. Tente novamente.";
 
 export function isRateLimited(error: AuthClientError) {
   return error?.status === 429;
@@ -22,12 +22,12 @@ export function signInErrorMessage(error: AuthClientError): string {
   if (isRateLimited(error)) return TOO_MANY_ATTEMPTS;
 
   if (error.code === "ACCOUNT_DEACTIVATED" || error.code === "BANNED_USER") {
-    return "This account has been deactivated. Contact your administrator.";
+    return "Esta conta foi desativada. Fale com o administrador.";
   }
 
   // Don't say which one was wrong
   if (error.status === 401 || error.code === "INVALID_EMAIL_OR_PASSWORD") {
-    return "Invalid email or password.";
+    return "E-mail ou senha inválidos.";
   }
 
   return GENERIC;
@@ -44,14 +44,14 @@ export function validateSignIn(values: {
   const email = values.email.trim();
 
   if (!email) {
-    errors.email = "Enter your email.";
+    errors.email = "Informe seu e-mail.";
   } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-    errors.email = "Enter a valid email address.";
+    errors.email = "Informe um endereço de e-mail válido.";
   }
 
   // No length rules on sign in
   if (!values.password) {
-    errors.password = "Enter your password.";
+    errors.password = "Informe sua senha.";
   }
 
   return errors;
@@ -80,7 +80,7 @@ export function changePasswordErrorMessage(error: AuthClientError): string {
   if (isRateLimited(error)) return TOO_MANY_ATTEMPTS;
 
   if (error.code === "INVALID_PASSWORD") {
-    return "Your current password is incorrect.";
+    return "Sua senha atual está incorreta.";
   }
   if (
     error.code === "PASSWORD_TOO_SHORT" ||
@@ -103,6 +103,6 @@ export function validateNewPassword(
   ) {
     return PASSWORD_RULE;
   }
-  if (password !== confirmation) return "The passwords do not match.";
+  if (password !== confirmation) return "As senhas não coincidem.";
   return null;
 }

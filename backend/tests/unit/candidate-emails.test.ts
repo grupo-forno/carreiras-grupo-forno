@@ -62,7 +62,7 @@ describe("built-in emails", () => {
     expect(html).toContain('href="https://ats.example/interview/abc"');
     expect(html).toContain("12 Park Street");
     expect(html).toContain("See you soon.<br>Bring ID.");
-    expect(html).toContain("On-site");
+    expect(html).toContain("Presencial");
   });
 
   it("show the join button only when there is a meeting link", () => {
@@ -76,9 +76,9 @@ describe("built-in emails", () => {
       location: null,
     };
     expect(interviewConfirmedEmail({ ...base, meetingUrl: "https://meet.example/x" }).html).toContain(
-      "Join the meeting",
+      "Entrar na reunião",
     );
-    expect(interviewConfirmedEmail({ ...base, meetingUrl: null }).html).not.toContain("Join the meeting");
+    expect(interviewConfirmedEmail({ ...base, meetingUrl: null }).html).not.toContain("Entrar na reunião");
   });
 
   it("link the offer email to the review page", () => {

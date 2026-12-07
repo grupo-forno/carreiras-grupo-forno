@@ -72,9 +72,9 @@ export function OfferSection({
       {
         onSuccess: () => {
           refreshCandidate();
-          toast.success("Offer draft created");
+          toast.success("Rascunho de proposta criado");
         },
-        onError: () => toast.error("Failed to create the offer"),
+        onError: () => toast.error("Falha ao criar a proposta"),
       },
     );
 
@@ -84,10 +84,10 @@ export function OfferSection({
       { offerId: offer.id, data: formValuesToPayload(values) },
       {
         onSuccess: () => {
-          toast.success("Offer saved");
+          toast.success("Proposta salva");
           setIsEditing(false);
         },
-        onError: (error) => toast.error(error.message || "Failed to save the offer"),
+        onError: (error) => toast.error(error.message || "Falha ao salvar a proposta"),
       },
     );
   };
@@ -99,7 +99,7 @@ export function OfferSection({
     const missing = getMissingFields(values);
     if (missing.length > 0) {
       toast.error(
-        `Add ${missing.map((k) => OFFER_FIELD_LABELS[k].toLowerCase()).join(", ")} before sending.`,
+        `Preencha ${missing.map((k) => OFFER_FIELD_LABELS[k].toLowerCase()).join(", ")} antes de enviar.`,
       );
       setShowErrorsOnOpen(true);
       setIsEditing(true);
@@ -114,11 +114,11 @@ export function OfferSection({
     const send = () =>
       sendOffer.mutate(offer.id, {
         onSuccess: () => {
-          toast.success("Offer sent to the candidate");
+          toast.success("Proposta enviada ao candidato");
           setPendingSend(null);
           setIsEditing(false);
         },
-        onError: (error) => toast.error(error.message || "Failed to send the offer"),
+        onError: (error) => toast.error(error.message || "Falha ao enviar a proposta"),
       });
 
     if (pendingSend.skipUpdate) {
@@ -130,7 +130,7 @@ export function OfferSection({
       {
         onSuccess: send,
         onError: (error) => {
-          toast.error(error.message || "Failed to update the offer");
+          toast.error(error.message || "Falha ao atualizar a proposta");
           setPendingSend(null);
         },
       },
@@ -141,10 +141,10 @@ export function OfferSection({
     if (!offer) return;
     markHired.mutate(offer.id, {
       onSuccess: () => {
-        toast.success("Candidate marked as hired");
+        toast.success("Candidato marcado como contratado");
         setConfirmHire(false);
       },
-      onError: (error) => toast.error(error.message || "Failed to mark as hired"),
+      onError: (error) => toast.error(error.message || "Falha ao marcar como contratado"),
     });
   };
 
@@ -154,10 +154,10 @@ export function OfferSection({
     <div className="p-5 sm:p-6">
       <div className="mb-6">
         <h3 className="text-sm font-bold text-slate-900 dark:text-neutral-100">
-          Offer Details
+          Detalhes da proposta
         </h3>
         <p className="mt-0.5 text-sm text-slate-500 dark:text-neutral-400">
-          Compensation package and offer letter
+          Remuneração e carta-proposta
         </p>
       </div>
 
@@ -204,15 +204,15 @@ export function OfferSection({
 
       <ConfirmDeleteDialog
         open={pendingSend !== null}
-        title="Send this offer?"
+        title="Enviar esta proposta?"
         description={
           <>
-            <ConfirmDeleteName>{candidateName}</ConfirmDeleteName> will receive
-            the offer by email at {candidate.email}. You can&apos;t unsend it.
+            <ConfirmDeleteName>{candidateName}</ConfirmDeleteName> receberá
+            a proposta por e-mail em {candidate.email}. Não é possível desfazer o envio.
           </>
         }
-        confirmLabel="Send offer"
-        pendingLabel="Sending"
+        confirmLabel="Enviar proposta"
+        pendingLabel="Enviando"
         confirmClassName="bg-theme hover:bg-theme-hover"
         isPending={isSendPending}
         onClose={() => setPendingSend(null)}
@@ -221,15 +221,15 @@ export function OfferSection({
 
       <ConfirmDeleteDialog
         open={confirmHire}
-        title="Mark as hired?"
+        title="Marcar como contratado?"
         description={
           <>
-            <ConfirmDeleteName>{candidateName}</ConfirmDeleteName> will be
-            marked as hired. Their offer was accepted.
+            <ConfirmDeleteName>{candidateName}</ConfirmDeleteName> será
+            marcado como contratado. A proposta foi aceita.
           </>
         }
-        confirmLabel="Mark as hired"
-        pendingLabel="Marking"
+        confirmLabel="Marcar como contratado"
+        pendingLabel="Marcando"
         confirmClassName="bg-emerald-600 hover:bg-emerald-700"
         isPending={markHired.isPending}
         onClose={() => setConfirmHire(false)}

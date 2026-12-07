@@ -17,12 +17,12 @@ import { SendAssignmentDialog } from "../dialogs/send-assignment-dialog";
 function describe(item: CandidateAssignment) {
   const overdue = item.status === "pending" && new Date(item.dueAt) < new Date();
   if (item.status === "submitted") {
-    return { label: "Handed in", style: "bg-green-50 text-green-700 dark:bg-green-950/30 dark:text-green-400" };
+    return { label: "Entregue", style: "bg-green-50 text-green-700 dark:bg-green-950/30 dark:text-green-400" };
   }
   if (item.status === "expired" || overdue) {
-    return { label: "Not handed in", style: "bg-orange-50 text-orange-700 dark:bg-orange-950/30 dark:text-orange-400" };
+    return { label: "Não entregue", style: "bg-orange-50 text-orange-700 dark:bg-orange-950/30 dark:text-orange-400" };
   }
-  return { label: "Waiting", style: "bg-blue-50 text-blue-700 dark:bg-blue-950/30 dark:text-blue-400" };
+  return { label: "Aguardando", style: "bg-blue-50 text-blue-700 dark:bg-blue-950/30 dark:text-blue-400" };
 }
 
 export function AssignmentsSection({ candidateId }: { candidateId: number }) {
@@ -35,9 +35,9 @@ export function AssignmentsSection({ candidateId }: { candidateId: number }) {
     <div className="p-6">
       <div className="mb-6 flex flex-wrap items-start justify-between gap-3">
         <div>
-          <h3 className="text-sm font-bold text-slate-900 dark:text-neutral-100">Assignments</h3>
+          <h3 className="text-sm font-bold text-slate-900 dark:text-neutral-100">Atividades</h3>
           <p className="mt-0.5 text-sm text-slate-500 dark:text-neutral-400">
-            Take-home tasks sent to this candidate, and what they handed in
+            Atividades enviadas a este candidato e o que ele entregou
           </p>
         </div>
         {isManager && (
@@ -46,7 +46,7 @@ export function AssignmentsSection({ candidateId }: { candidateId: number }) {
             className="h-9 cursor-pointer gap-2 rounded-md border-none bg-theme px-4 text-sm font-semibold text-white shadow-none hover:bg-theme-hover"
           >
             <HugeiconsIcon icon={SentIcon} className="size-4" />
-            Send an assignment
+            Enviar uma atividade
           </Button>
         )}
       </div>
@@ -56,7 +56,7 @@ export function AssignmentsSection({ candidateId }: { candidateId: number }) {
         <ListSectionSpinner />
       ) : items.length === 0 ? (
         <p className="text-sm text-slate-500 dark:text-neutral-400">
-          Nothing sent yet.
+          Nada enviado ainda.
         </p>
       ) : (
         <ul className="space-y-4">
@@ -70,25 +70,25 @@ export function AssignmentsSection({ candidateId }: { candidateId: number }) {
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <p className="text-sm font-semibold text-slate-900 dark:text-neutral-100">{item.title}</p>
                   <span className="flex items-center gap-2">
-                    {isManager && label === "Waiting" && (
+                    {isManager && label === "Aguardando" && (
                       <button
                         type="button"
                         onClick={() =>
                           navigator.clipboard
                             .writeText(`${window.location.origin}/assignment/${item.token}`)
-                            .then(() => toast.success("Link copied"), () => toast.error("Could not copy the link"))
+                            .then(() => toast.success("Link copiado"), () => toast.error("Não foi possível copiar o link"))
                         }
                         className="cursor-pointer text-xs font-medium text-theme hover:underline dark:text-primary"
                       >
-                        Copy link
+                        Copiar link
                       </button>
                     )}
                     <span className={`rounded-full px-2.5 py-0.5 text-xs font-medium ${style}`}>{label}</span>
                   </span>
                 </div>
                 <p className="mt-1 text-xs text-slate-500 dark:text-neutral-400">
-                  Sent {formatDateTime(item.createdAt)} · Due {formatDateTime(item.dueAt)}
-                  {item.submittedAt && ` · Handed in ${formatDateTime(item.submittedAt)}`}
+                  Enviada em {formatDateTime(item.createdAt)} · Prazo {formatDateTime(item.dueAt)}
+                  {item.submittedAt && ` · Entregue em ${formatDateTime(item.submittedAt)}`}
                 </p>
 
                 {item.submissionFields.some((field) => item.submissionAnswers[field.id]) && (

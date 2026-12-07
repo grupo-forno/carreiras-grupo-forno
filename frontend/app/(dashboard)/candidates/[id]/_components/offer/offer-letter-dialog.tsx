@@ -30,20 +30,20 @@ export function OfferLetterDialog({
       <DialogContent className="max-w-3xl gap-4 border-slate-200 bg-white p-6 sm:max-w-3xl dark:border-neutral-800 dark:bg-neutral-900">
         <DialogHeader>
           <DialogTitle className="text-base font-semibold text-slate-900 dark:text-neutral-100">
-            Offer letter
+            Carta-proposta
           </DialogTitle>
           <DialogDescription>
-            What {candidateName} receives with the offer.
+            O que {candidateName} recebe junto com a proposta.
           </DialogDescription>
         </DialogHeader>
-        <SandboxedHtmlPreview html={html} title="Offer letter preview" className="h-[62vh]" />
+        <SandboxedHtmlPreview html={html} title="Pré-visualização da carta-proposta" className="h-[62vh]" />
         <DialogFooter>
           <Button
             variant="cancel"
             onClick={() => onOpenChange(false)}
             className="h-9 px-4 text-sm"
           >
-            Close
+            Fechar
           </Button>
         </DialogFooter>
       </DialogContent>

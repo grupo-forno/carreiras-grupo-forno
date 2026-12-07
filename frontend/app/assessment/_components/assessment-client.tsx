@@ -66,7 +66,7 @@ export function AssessmentClient({ token }: AssessmentClientProps) {
       setAttempt((prev) => (prev ? { ...prev, status: "started", startedAt } : prev));
       setScreen("quiz");
     } catch (e: unknown) {
-      setErrorMsg(e instanceof Error ? e.message : "Failed to start");
+      setErrorMsg(e instanceof Error ? e.message : "Não foi possível iniciar a avaliação");
       setScreen("error");
     } finally {
       setStarting(false);
@@ -100,13 +100,13 @@ export function AssessmentClient({ token }: AssessmentClientProps) {
       // Stop if answers failed to save, unless time is up
       const timeIsUp = attempt ? remainingSeconds(attempt) <= 0 : false;
       if (saved.includes(false) && !timeIsUp) {
-        throw new Error("Some of your answers could not be saved. Check your connection, then submit again.");
+        throw new Error("Algumas das suas respostas não foram salvas. Verifique sua conexão e tente enviar de novo.");
       }
       await completeAttempt(token);
       setScreen("submitted");
     } catch (e: unknown) {
       setSubmitError(
-        e instanceof Error ? e.message : "Submission failed. Please try again.",
+        e instanceof Error ? e.message : "Não foi possível enviar a avaliação. Tente novamente.",
       );
     } finally {
       setSubmitting(false);
@@ -154,29 +154,29 @@ export function AssessmentClient({ token }: AssessmentClientProps) {
         <main className="flex min-h-dvh items-center justify-center bg-white dark:bg-neutral-950">
           <div className="flex items-center gap-3 text-[15px] text-slate-600 dark:text-neutral-400">
             <Spinner className="size-5 text-theme" />
-            Loading your assessment
+            Carregando sua avaliação
           </div>
         </main>
       );
     case "error":
       return (
-        <MessageScreen icon={Alert02Icon} tone="error" title="This assessment could not be opened">
-          <p>{errorMsg || "Something went wrong."}</p>
-          <p>Check that you used the full link from your email. If it still does not work, contact the hiring team.</p>
+        <MessageScreen icon={Alert02Icon} tone="error" title="Não foi possível abrir esta avaliação">
+          <p>{errorMsg || "Algo deu errado."}</p>
+          <p>Confira se você usou o link completo que recebeu por e-mail. Se continuar sem funcionar, fale com a equipe de contratação.</p>
         </MessageScreen>
       );
     case "expired":
       return (
-        <MessageScreen icon={HourglassIcon} tone="warning" title="This link has expired">
-          <p>The time allowed to take this assessment has passed.</p>
-          <p>If you still want to take it, contact the hiring team and ask for a new link.</p>
+        <MessageScreen icon={HourglassIcon} tone="warning" title="Este link expirou">
+          <p>O prazo para fazer esta avaliação terminou.</p>
+          <p>Se ainda quiser fazê-la, fale com a equipe de contratação e peça um novo link.</p>
         </MessageScreen>
       );
     case "already_completed":
       return (
-        <MessageScreen icon={CheckmarkCircle02Icon} tone="success" title="You have already submitted this">
-          <p>Your answers were received, and an assessment can only be taken once.</p>
-          <p>The hiring team will contact you about the next steps.</p>
+        <MessageScreen icon={CheckmarkCircle02Icon} tone="success" title="Você já enviou esta avaliação">
+          <p>Recebemos suas respostas, e a avaliação só pode ser feita uma vez.</p>
+          <p>A equipe de contratação entrará em contato sobre os próximos passos.</p>
         </MessageScreen>
       );
     case "intro":

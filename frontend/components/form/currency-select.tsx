@@ -3,7 +3,7 @@
 import { SearchSelect, type SearchSelectOption } from "@/components/form/search-select";
 
 // Common currencies first
-const COMMON = ["USD", "EUR", "GBP", "LKR", "INR", "AUD", "CAD", "SGD", "AED"];
+const COMMON = ["BRL", "USD", "EUR", "GBP", "LKR", "INR", "AUD", "CAD", "SGD", "AED"];
 
 // Currency list comes from the browser
 let cache: SearchSelectOption[] | null = null;
@@ -18,7 +18,7 @@ function currencies(): SearchSelectOption[] {
   }
   let names: Intl.DisplayNames | null = null;
   try {
-    names = new Intl.DisplayNames(["en"], { type: "currency" });
+    names = new Intl.DisplayNames(["pt-BR"], { type: "currency" });
   } catch {
     names = null;
   }
@@ -57,9 +57,9 @@ export function CurrencySelect({
       // Button shows only the code
       describe={(code) => ({ label: code })}
       compact
-      ariaLabel="Currency"
-      searchPlaceholder="Search by code or name"
-      emptyText="No currency matches that."
+      ariaLabel="Moeda"
+      searchPlaceholder="Buscar por código ou nome"
+      emptyText="Nenhuma moeda encontrada."
       className={className}
     />
   );

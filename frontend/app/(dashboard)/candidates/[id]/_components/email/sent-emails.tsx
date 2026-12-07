@@ -14,16 +14,16 @@ import type { CandidateEmail } from "@/types";
 
 /** Label for automatic emails */
 const KIND_LABELS: Record<string, string> = {
-  application_received: "Application received",
-  assessment_invite: "Assessment invite",
-  assessment_completed: "Assessment completed",
-  assignment_invite: "Assignment invite",
-  interview_invite: "Interview invite",
-  interview_slots: "Interview: pick a time",
-  interview_confirmed: "Interview confirmed",
-  interview_cancelled: "Interview cancelled",
-  rejection: "Rejection",
-  offer: "Offer",
+  application_received: "Candidatura recebida",
+  assessment_invite: "Convite para avaliação",
+  assessment_completed: "Avaliação concluída",
+  assignment_invite: "Convite para atividade",
+  interview_invite: "Convite para entrevista",
+  interview_slots: "Entrevista: escolher horário",
+  interview_confirmed: "Entrevista confirmada",
+  interview_cancelled: "Entrevista cancelada",
+  rejection: "Reprovação",
+  offer: "Proposta",
 };
 
 function SentEmailCard({ email }: { email: CandidateEmail }) {
@@ -43,7 +43,7 @@ function SentEmailCard({ email }: { email: CandidateEmail }) {
       </div>
       <p className="mt-0.5 text-sm text-slate-500 dark:text-neutral-400">
         {formatDateTime(email.sentAt)}
-        <span> · {email.sentByName ?? "Sent automatically"}</span>
+        <span> · {email.sentByName ?? "Enviado automaticamente"}</span>
       </p>
       {(kindLabel || failed) && (
         <div className="mt-2 flex flex-wrap gap-1.5">
@@ -54,7 +54,7 @@ function SentEmailCard({ email }: { email: CandidateEmail }) {
           )}
           {failed && (
             <span className="rounded-md border border-red-200 bg-red-50 px-2 py-0.5 text-xs font-semibold text-red-700 dark:border-red-900/60 dark:bg-red-950/40 dark:text-red-400">
-              Not delivered
+              Não entregue
             </span>
           )}
         </div>
@@ -70,27 +70,27 @@ function SentEmailCard({ email }: { email: CandidateEmail }) {
         aria-haspopup="dialog"
         className="mt-2 cursor-pointer text-sm font-medium text-slate-700 underline-offset-4 hover:underline dark:text-neutral-300"
       >
-        Read message
+        Ler mensagem
       </button>
 
       <EmailMessageDialog
         open={open}
         onOpenChange={setOpen}
-        title={failed ? "Email not delivered" : "Sent email"}
+        title={failed ? "E-mail não entregue" : "E-mail enviado"}
         description={
           failed
-            ? `Tried ${formatDateTime(email.sentAt)}, but the mail provider did not accept it.`
-            : `Sent ${formatDateTime(email.sentAt)}.`
+            ? `Tentativa em ${formatDateTime(email.sentAt)}, mas o provedor de e-mail não aceitou.`
+            : `Enviado em ${formatDateTime(email.sentAt)}.`
         }
         rows={[
-          { label: "To", value: email.recipientEmail },
-          ...(email.sentByName ? [{ label: "From", value: email.sentByName }] : []),
-          { label: "Subject", value: <span className="font-semibold">{email.subject}</span> },
+          { label: "Para", value: email.recipientEmail },
+          ...(email.sentByName ? [{ label: "De", value: email.sentByName }] : []),
+          { label: "Assunto", value: <span className="font-semibold">{email.subject}</span> },
         ]}
       >
         <SandboxedHtmlPreview
           html={email.bodyHtml}
-          title={`Email: ${email.subject}`}
+          title={`E-mail: ${email.subject}`}
           className="h-[44vh] rounded-none border-0"
         />
       </EmailMessageDialog>
@@ -106,11 +106,11 @@ export function SentEmails({ candidateId }: { candidateId: number }) {
     <section className="rounded-md border border-slate-300 bg-white dark:border-neutral-700 dark:bg-neutral-900">
       <header className="flex items-center justify-between gap-3 border-b border-slate-300 px-5 py-4 dark:border-neutral-700">
         <h4 className="text-[15px] font-semibold text-slate-900 dark:text-neutral-100">
-          Sent emails
+          E-mails enviados
         </h4>
         {!isLoading && !isError && (
           <span className="text-sm text-slate-500 dark:text-neutral-400">
-            {emails.length} {emails.length === 1 ? "email" : "emails"}
+            {emails.length} {emails.length === 1 ? "e-mail" : "e-mails"}
           </span>
         )}
       </header>
@@ -123,7 +123,7 @@ export function SentEmails({ candidateId }: { candidateId: number }) {
         ) : isError ? (
           <div className="py-8 text-center">
             <p className="text-sm font-medium text-slate-900 dark:text-neutral-100">
-              We couldn&apos;t load the sent emails.
+              Não foi possível carregar os e-mails enviados.
             </p>
             <Button
               variant="cancel"
@@ -131,7 +131,7 @@ export function SentEmails({ candidateId }: { candidateId: number }) {
               disabled={isFetching}
               className="mt-3 h-9 px-4 text-sm"
             >
-              Try again
+              Tentar novamente
             </Button>
           </div>
         ) : emails.length === 0 ? (
@@ -143,10 +143,10 @@ export function SentEmails({ candidateId }: { candidateId: number }) {
               />
             </div>
             <p className="text-sm font-semibold text-slate-700 dark:text-neutral-300">
-              No emails sent yet
+              Nenhum e-mail enviado ainda
             </p>
             <p className="mt-1 text-sm text-slate-500 dark:text-neutral-400">
-              Messages you send from here are listed with who sent them and when.
+              As mensagens enviadas por aqui aparecem com quem enviou e quando.
             </p>
           </div>
         ) : (

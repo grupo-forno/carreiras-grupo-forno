@@ -63,7 +63,7 @@ export function ChangePasswordForm() {
     event.preventDefault();
 
     if (!currentPassword) {
-      setError("Enter your current password.");
+      setError("Informe a sua senha atual.");
       return;
     }
     const invalid = validateNewPassword(newPassword, confirmation);
@@ -72,7 +72,7 @@ export function ChangePasswordForm() {
       return;
     }
     if (newPassword === currentPassword) {
-      setError("Choose a password different from your current one.");
+      setError("Escolha uma senha diferente da atual.");
       return;
     }
 
@@ -92,7 +92,7 @@ export function ChangePasswordForm() {
         return;
       }
 
-      toast.success("Password changed. Your other sessions were signed out.");
+      toast.success("Senha alterada. Suas outras sessões foram encerradas.");
       close();
     } catch {
       setError(changePasswordErrorMessage(null));
@@ -115,12 +115,12 @@ export function ChangePasswordForm() {
             id="change-password-heading"
             className="text-base font-semibold text-slate-900 dark:text-neutral-100"
           >
-            Password
+            Senha
           </h2>
           <p className="mt-0.5 text-sm text-slate-500 dark:text-neutral-400">
             {open
-              ? "You stay signed in here. Every other device is signed out."
-              : "The password you sign in to OpenATS with."}
+              ? "Você continua conectado aqui. Todos os outros dispositivos serão desconectados."
+              : "A senha que você usa para entrar no OpenATS."}
           </p>
         </div>
         {!open && (
@@ -130,7 +130,7 @@ export function ChangePasswordForm() {
             onClick={() => setOpen(true)}
             className="h-9 cursor-pointer px-4 text-sm"
           >
-            Change password
+            Alterar senha
           </Button>
         )}
       </div>
@@ -146,7 +146,7 @@ export function ChangePasswordForm() {
               <FormAlert message={error} />
 
               <Field className="sm:max-w-sm">
-                <FieldLabel htmlFor="current-password">Current password</FieldLabel>
+                <FieldLabel htmlFor="current-password">Senha atual</FieldLabel>
                 <PasswordInput
                   id="current-password"
                   name="current-password"
@@ -160,7 +160,7 @@ export function ChangePasswordForm() {
 
               <div className="grid gap-5 sm:grid-cols-2">
                 <Field>
-                  <FieldLabel htmlFor="profile-new-password">New password</FieldLabel>
+                  <FieldLabel htmlFor="profile-new-password">Nova senha</FieldLabel>
                   <PasswordInput
                     id="profile-new-password"
                     name="new-password"
@@ -179,7 +179,7 @@ export function ChangePasswordForm() {
 
                 <Field>
                   <FieldLabel htmlFor="profile-confirm-password">
-                    Confirm new password
+                    Confirmar nova senha
                   </FieldLabel>
                   <PasswordInput
                     id="profile-confirm-password"
@@ -191,7 +191,7 @@ export function ChangePasswordForm() {
                     disabled={submitting}
                   />
                   <FieldDescription id="profile-password-match">
-                    <Check met={matches}>Both passwords are the same.</Check>
+                    <Check met={matches}>As duas senhas são iguais.</Check>
                   </FieldDescription>
                 </Field>
               </div>
@@ -206,7 +206,7 @@ export function ChangePasswordForm() {
               disabled={submitting}
               className="h-9 cursor-pointer px-4 text-sm"
             >
-              Cancel
+              Cancelar
             </Button>
             <Button
               type="submit"
@@ -214,7 +214,7 @@ export function ChangePasswordForm() {
               className="h-9 cursor-pointer gap-2 border-none bg-theme px-4 text-sm font-semibold text-white hover:bg-theme-hover"
             >
               {submitting ? <Spinner className="size-3.5" /> : null}
-              Update password
+              Atualizar senha
             </Button>
           </footer>
         </form>

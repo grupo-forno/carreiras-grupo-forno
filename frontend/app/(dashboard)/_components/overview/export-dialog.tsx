@@ -17,15 +17,15 @@ import { Spinner } from "@/components/ui/spinner";
 export type ExportFormat = "csv" | "json";
 
 const FORMATS: { value: ExportFormat; label: string; description: string; icon: typeof Csv01Icon }[] = [
-  { value: "csv", label: "CSV", description: "Rows and columns. Opens in Excel or Google Sheets.", icon: Csv01Icon },
-  { value: "json", label: "JSON", description: "Structured data, for developers and other tools.", icon: DocumentCodeIcon },
+  { value: "csv", label: "CSV", description: "Linhas e colunas. Abre no Excel ou no Planilhas Google.", icon: Csv01Icon },
+  { value: "json", label: "JSON", description: "Dados estruturados, para desenvolvedores e outras ferramentas.", icon: DocumentCodeIcon },
 ];
 
 interface ExportDialogProps {
   open: boolean;
   format: ExportFormat;
   onFormatChange: (format: ExportFormat) => void;
-  /** e.g. "Last 30 days, All departments" */
+  /** e.g. "Últimos 30 dias, Todas as filiais" */
   scope: string;
   isPending: boolean;
   onClose: () => void;
@@ -38,15 +38,15 @@ export function ExportDialog({ open, format, onFormatChange, scope, isPending, o
       <DialogContent className="max-w-[calc(100%-2rem)] gap-0 rounded-xl border-slate-200 bg-white p-6 sm:max-w-[560px] dark:border-neutral-800 dark:bg-neutral-900">
         <DialogHeader className="mb-5 gap-1">
           <DialogTitle className="text-lg font-semibold text-slate-900 dark:text-neutral-100">
-            Export report
+            Exportar relatório
           </DialogTitle>
           <DialogDescription className="text-sm leading-relaxed text-slate-600 dark:text-neutral-400">
-            Download the numbers behind this page. {scope}.
+            Baixe os números por trás desta página. {scope}.
           </DialogDescription>
         </DialogHeader>
 
         <RadioGroup
-          aria-label="File format"
+          aria-label="Formato do arquivo"
           value={format}
           onValueChange={(v) => v && onFormatChange(v as ExportFormat)}
           className="gap-2.5"
@@ -72,7 +72,7 @@ export function ExportDialog({ open, format, onFormatChange, scope, isPending, o
 
         <DialogFooter className="mt-6">
           <Button variant="cancel" onClick={onClose} disabled={isPending} className="h-9 px-4 text-sm">
-            Cancel
+            Cancelar
           </Button>
           <Button
             onClick={onExport}
@@ -80,7 +80,7 @@ export function ExportDialog({ open, format, onFormatChange, scope, isPending, o
             className="h-9 gap-2 border-none bg-theme px-4 text-sm font-semibold text-white hover:bg-theme-hover"
           >
             {isPending && <Spinner className="size-3.5" />}
-            {isPending ? "Exporting" : "Download"}
+            {isPending ? "Exportando" : "Baixar"}
           </Button>
         </DialogFooter>
       </DialogContent>

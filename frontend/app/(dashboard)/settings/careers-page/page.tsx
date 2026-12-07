@@ -38,10 +38,10 @@ function CareersSettings() {
         <div className="max-w-6xl space-y-6">
           <header>
             <h1 className="text-2xl font-medium leading-none text-slate-900 dark:text-neutral-100">
-              Careers page
+              Página de vagas
             </h1>
             <p className="mt-2 text-sm text-slate-500 dark:text-neutral-400">
-              Where candidates find your open roles, and how to show them on your own website.
+              Onde os candidatos encontram suas vagas abertas e como exibi-las no seu próprio site.
             </p>
           </header>
 
@@ -61,17 +61,17 @@ function CareersSettings() {
                 isLoading={isLoading}
                 loadError={
                   isError
-                    ? error?.message === "Forbidden"
-                      ? "This isn't available for your account."
-                      : (error?.message ?? "Could not load the allowed websites.")
+                    ? (error?.message === "Forbidden" || error?.message === "Acesso negado")
+                      ? "Isto não está disponível para a sua conta."
+                      : (error?.message ?? "Não foi possível carregar os sites permitidos.")
                     : null
                 }
                 isSaving={updateOrigins.isPending}
                 onRetry={() => refetch()}
                 onSave={(origins) =>
                   updateOrigins.mutate(origins, {
-                    onSuccess: () => toast.success("Allowed websites saved"),
-                    onError: (e: Error) => toast.error(e.message || "Could not save"),
+                    onSuccess: () => toast.success("Sites permitidos salvos"),
+                    onError: (e: Error) => toast.error(e.message || "Não foi possível salvar"),
                   })
                 }
               />

@@ -116,7 +116,7 @@ export function JobForm({
         />
 
         <FormActions
-          submitLabel={mode === "create" ? "Save Job" : "Update Job"}
+          submitLabel={mode === "create" ? "Salvar vaga" : "Atualizar vaga"}
           onSubmit={handleSubmit}
           onCancel={onCancel}
           isSubmitDisabled={!isValidJobForm(values) || isPending}

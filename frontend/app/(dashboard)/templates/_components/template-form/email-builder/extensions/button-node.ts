@@ -47,7 +47,7 @@ export const ButtonNode = Node.create({
           href: node.attrs.href || "#",
           style: BUTTON_STYLE,
         }),
-        node.attrs.label || "Open",
+        node.attrs.label || "Abrir",
       ],
     ];
   },

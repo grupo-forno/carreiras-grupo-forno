@@ -87,7 +87,7 @@ export const customQuestionService = {
         .returning();
 
       if (!question) {
-        throw new Error("Failed to create custom question");
+        throw new Error("Não foi possível criar a pergunta da candidatura");
       }
 
       if (options && options.length > 0) {
@@ -217,7 +217,7 @@ export const customQuestionService = {
       );
 
     if (!stage) {
-      throw new Error("Stage not found or does not belong to this job");
+      throw new Error("Etapa não encontrada ou não pertence a esta vaga");
     }
 
     const [attachment] = await db
@@ -241,7 +241,7 @@ export const customQuestionService = {
       .returning();
 
     if (!attachment) {
-      throw new Error("Failed to attach assessment");
+      throw new Error("Não foi possível anexar a avaliação");
     }
 
     return attachment;

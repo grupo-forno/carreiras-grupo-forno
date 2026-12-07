@@ -3,14 +3,14 @@ import Link from "next/link";
 export type TemplatesTab = "yours" | "automatic";
 
 const TABS: { value: TemplatesTab; label: string; href: string }[] = [
-  { value: "yours", label: "Your templates", href: "/templates" },
-  { value: "automatic", label: "Automatic emails", href: "/templates?tab=automatic" },
+  { value: "yours", label: "Seus modelos", href: "/templates" },
+  { value: "automatic", label: "E-mails automáticos", href: "/templates?tab=automatic" },
 ];
 
 /** Manual templates and automatic emails */
 export function TemplatesTabs({ tab }: { tab: TemplatesTab }) {
   return (
-    <nav aria-label="Template kinds" className="flex shrink-0 gap-6 border-b border-slate-300 px-6 dark:border-neutral-700">
+    <nav aria-label="Tipos de modelo" className="flex shrink-0 gap-6 border-b border-slate-300 px-6 dark:border-neutral-700">
       {TABS.map((item) => {
         const active = item.value === tab;
         return (

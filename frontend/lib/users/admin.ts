@@ -49,7 +49,7 @@ export function badRequest(error: string, status = 400) {
 export function errorResponse(log: string, error: unknown) {
   if (error instanceof APIError) {
     const status = typeof error.statusCode === "number" ? error.statusCode : 500;
-    const message = error.body?.message ?? error.message ?? "Request failed";
+    const message = error.body?.message ?? error.message ?? "Falha na requisição";
     console.error(`${log} ${status}: ${message}`);
     return NextResponse.json({ error: message }, { status });
   }
@@ -65,5 +65,7 @@ export function errorResponse(log: string, error: unknown) {
         : message === "User not found"
           ? 404
           : 500;
-  return NextResponse.json({ error: message }, { status });
+  const shown =
+    status === 401 ? "Você não está autenticado." : status === 403 ? "Você não tem permissão para isso." : status === 404 ? "Usuário não encontrado." : message;
+  return NextResponse.json({ error: shown }, { status });
 }

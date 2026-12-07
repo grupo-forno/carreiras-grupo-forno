@@ -6,7 +6,7 @@ interface AssignmentBriefProps {
   title: string;
   description: string;
   resources: AssignmentResource[];
-  /** What to say about the deadline, e.g. "7 days to hand in" or "Hand in by 12 May". */
+  /** What to say about the deadline, e.g. "7 dias para entregar" or "Entregar até 12 de maio". */
   deadline: string;
 }
 
@@ -21,7 +21,7 @@ export function AssignmentBrief({ title, description, resources, deadline }: Ass
   return (
     <div>
       <h2 className="text-2xl font-semibold leading-tight text-slate-900 dark:text-neutral-100">
-        {title.trim() || "Untitled assignment"}
+        {title.trim() || "Atividade sem título"}
       </h2>
       <p className="mt-3 flex items-center gap-2 text-sm font-medium text-slate-700 dark:text-neutral-300">
         <HugeiconsIcon icon={Time01Icon} className="size-4 text-theme dark:text-primary" strokeWidth={1.75} />
@@ -33,12 +33,12 @@ export function AssignmentBrief({ title, description, resources, deadline }: Ass
           {description}
         </p>
       ) : (
-        <p className="mt-6 text-sm text-slate-400 dark:text-neutral-500">No description yet.</p>
+        <p className="mt-6 text-sm text-slate-400 dark:text-neutral-500">Ainda sem descrição.</p>
       )}
 
       {resources.length > 0 && (
         <div className="mt-6">
-          <h3 className="text-sm font-semibold text-slate-900 dark:text-neutral-100">Resources</h3>
+          <h3 className="text-sm font-semibold text-slate-900 dark:text-neutral-100">Recursos</h3>
           <ul className="mt-2 space-y-1.5">
             {resources.map((resource, index) => (
               <li key={index}>
@@ -54,7 +54,7 @@ export function AssignmentBrief({ title, description, resources, deadline }: Ass
                   </a>
                 ) : (
                   <span className="text-sm text-slate-500 dark:text-neutral-400">
-                    {resource.label || "Link"} (add a full web address)
+                    {resource.label || "Link"} (informe o endereço completo)
                   </span>
                 )}
               </li>

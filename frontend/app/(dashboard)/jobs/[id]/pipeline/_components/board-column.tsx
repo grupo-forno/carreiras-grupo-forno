@@ -115,14 +115,14 @@ export const BoardColumn = memo(function BoardColumn({
   return (
     <section
       data-stage-id={stage.id}
-      aria-label={`${stage.name}, ${candidates.length} candidates shown`}
+      aria-label={`${stage.name}, ${candidates.length} ${candidates.length === 1 ? "candidato exibido" : "candidatos exibidos"}`}
       className="flex min-h-0 w-72 shrink-0 flex-col"
     >
       <header className="group/header mb-3 flex items-center gap-2 px-1">
         {candidates.length > 0 && (
           <Checkbox
             variant="theme"
-            aria-label={`Select all ${candidates.length} in ${stage.name}`}
+            aria-label={`Selecionar todos os ${candidates.length} em ${stage.name}`}
             checked={allSelected}
             indeterminate={selectedInColumn > 0 && !allSelected}
             onCheckedChange={() => onToggleColumn(candidates.map((c) => c.id))}
@@ -136,7 +136,7 @@ export const BoardColumn = memo(function BoardColumn({
           {stage.name}
         </h2>
         <span className="ml-auto rounded-full border border-slate-300 bg-white px-2 py-0.5 text-xs font-medium tabular-nums text-slate-700 dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-300">
-          {isLoading ? "…" : candidates.length === totalCount ? totalCount : `${candidates.length} of ${totalCount}`}
+          {isLoading ? "…" : candidates.length === totalCount ? totalCount : `${candidates.length} de ${totalCount}`}
         </span>
       </header>
 
@@ -164,10 +164,10 @@ export const BoardColumn = memo(function BoardColumn({
         ) : candidates.length === 0 ? (
           <p className="px-2 py-6 text-center text-sm text-slate-500 dark:text-neutral-400">
             {isOver
-              ? "Drop to move here"
+              ? "Solte para mover para cá"
               : totalCount > 0
-                ? "No matches in this stage"
-                : "No candidates in this stage"}
+                ? "Nenhum resultado nesta etapa"
+                : "Nenhum candidato nesta etapa"}
           </p>
         ) : (
           shown.map((candidate) => (
@@ -194,7 +194,7 @@ export const BoardColumn = memo(function BoardColumn({
             onClick={() => setLimit((l) => l + PAGE_SIZE)}
             className="h-9 w-full text-sm"
           >
-            Show {Math.min(PAGE_SIZE, hiddenCount)} more ({hiddenCount} not shown)
+            Mostrar mais {Math.min(PAGE_SIZE, hiddenCount)} ({hiddenCount} não exibidos)
           </Button>
         )}
       </div>

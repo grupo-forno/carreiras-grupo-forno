@@ -144,10 +144,10 @@ export default function CandidateDetailPage({
     if (!candidate) return;
     deleteMutation.mutate(candidate.id, {
       onSuccess: () => {
-        toast.success("Candidate deleted");
+        toast.success("Candidato excluído");
         router.push("/candidates");
       },
-      onError: (error) => toast.error(error.message || "Failed to delete the candidate"),
+      onError: (error) => toast.error(error.message || "Falha ao excluir o candidato"),
     });
   };
 
@@ -157,10 +157,10 @@ export default function CandidateDetailPage({
       { id: candidate.id, newStageId: Number(effectiveSelectedStageId) },
       {
         onSuccess: () => {
-          toast.success("Stage updated");
+          toast.success("Etapa atualizada");
           setSelectedStageId("");
         },
-        onError: (error) => toast.error(error.message || "Failed to move the candidate"),
+        onError: (error) => toast.error(error.message || "Falha ao mover o candidato"),
       },
     );
   };
@@ -184,7 +184,7 @@ export default function CandidateDetailPage({
         <div className="flex flex-col items-center gap-3">
           <div className="size-8 border-[3px] border-slate-200 dark:border-neutral-700 border-t-[var(--theme-color)] rounded-full animate-spin" />
           <p className="text-slate-400 dark:text-neutral-500 text-sm font-medium">
-            Loading candidate…
+            Carregando candidato…
           </p>
         </div>
       </div>
@@ -193,9 +193,9 @@ export default function CandidateDetailPage({
 
   if (!candidate) {
     return (
-      <NotFoundState title="Candidate not found" description="They may have been deleted, or the link may be wrong.">
+      <NotFoundState title="Candidato não encontrado" description="Ele pode ter sido excluído ou o link pode estar errado.">
         <Button size="lg" onClick={() => router.push("/candidates")}>
-          Back to candidates
+          Voltar para candidatos
         </Button>
       </NotFoundState>
     );

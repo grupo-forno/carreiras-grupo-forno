@@ -10,7 +10,7 @@ export function ResumeScrollView({ candidateId }: ResumeScrollViewProps) {
       <iframe
         // Open at 100% zoom
         src={`/api/candidates/${candidateId}/resume#zoom=100`}
-        title="Candidate CV preview"
+        title="Pré-visualização do currículo do candidato"
         className="size-full border-0"
       />
     </div>

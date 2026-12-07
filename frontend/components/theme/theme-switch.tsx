@@ -11,9 +11,9 @@ import {
 import { cn } from "@/lib/utils";
 
 const MODES = [
-  { id: "system", icon: ComputerIcon, label: "System theme" },
-  { id: "light", icon: Sun01Icon, label: "Light theme" },
-  { id: "dark", icon: Moon02Icon, label: "Dark theme" },
+  { id: "system", icon: ComputerIcon, label: "Tema do sistema" },
+  { id: "light", icon: Sun01Icon, label: "Tema claro" },
+  { id: "dark", icon: Moon02Icon, label: "Tema escuro" },
 ] as const;
 
 /** System / light / dark, as a small segmented control. */
@@ -39,7 +39,7 @@ export function ThemeSwitch({ className }: { className?: string }) {
   return (
     <div
       role="group"
-      aria-label="Theme"
+      aria-label="Tema"
       className={cn(
         "flex h-8 shrink-0 items-center rounded-full border border-border bg-muted/60 p-0.5 dark:bg-muted/40",
         className,

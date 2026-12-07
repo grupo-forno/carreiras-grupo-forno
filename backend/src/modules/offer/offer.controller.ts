@@ -105,7 +105,7 @@ export const getAllOffers = async (req: Request, res: Response) => {
     res.status(200).json({ data: result });
   } catch (error) {
     logger.error(`Failed to fetch all offers: ${getErrorMessage(error)}`);
-    res.status(500).json({ error: "Failed to fetch all offers" });
+    res.status(500).json({ error: "Não foi possível carregar as propostas" });
   }
 };
 
@@ -113,13 +113,13 @@ export const deleteOffer = async (req: Request, res: Response) => {
   try {
     const id = parseId(req.params.id);
     if (!id) {
-      res.status(400).json({ error: "Invalid offer ID" });
+      res.status(400).json({ error: "ID de proposta inválido" });
       return;
     }
     logger.warn(`Offer deletion requested: id=${id} by user ${req.user?.id}`);
     const deleted = await offerService.deleteById(id);
     if (!deleted) {
-      res.status(404).json({ error: "Offer not found" });
+      res.status(404).json({ error: "Proposta não encontrada" });
       return;
     }
     socketService.notifyOfferChanged({
@@ -130,7 +130,7 @@ export const deleteOffer = async (req: Request, res: Response) => {
     res.status(200).json({ data: deleted });
   } catch (error) {
     logger.error(`Failed to delete offer ${req.params.id}: ${getErrorMessage(error)}`);
-    res.status(500).json({ error: "Failed to delete offer" });
+    res.status(500).json({ error: "Não foi possível excluir a proposta" });
   }
 };
 
@@ -138,12 +138,12 @@ export const bulkDeleteOffers = async (req: Request, res: Response) => {
   try {
     const parsed = bulkDeleteOffersSchema.safeParse(req.body);
     if (!parsed.success) {
-      res.status(400).json({ error: "Validation failed", details: parsed.error.flatten().fieldErrors });
+      res.status(400).json({ error: "Dados inválidos", details: parsed.error.flatten().fieldErrors });
       return;
     }
     logger.warn(`Bulk offer deletion requested: ids=${parsed.data.ids.join(",")} by user ${req.user?.id}`);
     if (!(await canViewOffers(req.user, parsed.data.ids))) {
-      res.status(403).json({ error: "You do not have access to some of these offers" });
+      res.status(403).json({ error: "Você não tem acesso a algumas destas propostas" });
       return;
     }
     const deleted = await offerService.deleteMany(parsed.data.ids);
@@ -157,7 +157,7 @@ export const bulkDeleteOffers = async (req: Request, res: Response) => {
     res.status(200).json({ data: deleted, count: deleted.length });
   } catch (error) {
     logger.error(`Failed to bulk delete offers - user ${req.user?.id}: ${getErrorMessage(error)}`);
-    res.status(500).json({ error: "Failed to delete offers" });
+    res.status(500).json({ error: "Não foi possível excluir as propostas" });
   }
 };
 
@@ -165,7 +165,7 @@ export const getAllOffersByJob = async (req: Request, res: Response) => {
   try {
     const jobId = parseId(req.params.jobId);
     if (!jobId) {
-      res.status(400).json({ error: "Invalid job ID" });
+      res.status(400).json({ error: "ID de vaga inválido" });
       return;
     }
 
@@ -175,7 +175,7 @@ export const getAllOffersByJob = async (req: Request, res: Response) => {
     logger.error(
       `Failed to fetch offers for job ${req.params.jobId}: ${getErrorMessage(error)}`,
     );
-    res.status(500).json({ error: "Failed to fetch offers" });
+    res.status(500).json({ error: "Não foi possível carregar as propostas" });
   }
 };
 
@@ -183,20 +183,20 @@ export const getOfferById = async (req: Request, res: Response) => {
   try {
     const id = parseId(req.params.id);
     if (!id) {
-      res.status(400).json({ error: "Invalid offer ID" });
+      res.status(400).json({ error: "ID de proposta inválido" });
       return;
     }
 
     const result = await offerService.getById(id);
     if (!result) {
-      res.status(404).json({ error: "Offer not found" });
+      res.status(404).json({ error: "Proposta não encontrada" });
       return;
     }
 
     res.status(200).json({ data: result });
   } catch (error) {
     logger.error(`Failed to fetch offer ${req.params.id}: ${getErrorMessage(error)}`);
-    res.status(500).json({ error: "Failed to fetch offer" });
+    res.status(500).json({ error: "Não foi possível carregar a proposta" });
   }
 };
 
@@ -205,14 +205,14 @@ export const createOffer = async (req: Request, res: Response) => {
     const parsed = offerInputSchema.safeParse(req.body);
     if (!parsed.success) {
       res.status(400).json({
-        error: "Validation failed",
+        error: "Dados inválidos",
         details: parsed.error.flatten().fieldErrors,
       });
       return;
     }
 
     if (!(await canViewCandidate(req.user, parsed.data.candidateId)) || !(await canViewJob(req.user, parsed.data.jobId))) {
-      res.status(403).json({ error: "You do not have access to this candidate" });
+      res.status(403).json({ error: "Você não tem acesso a este candidato" });
       return;
     }
 
@@ -230,7 +230,7 @@ export const createOffer = async (req: Request, res: Response) => {
     res.status(201).json({ data: created });
   } catch (error) {
     logger.error(`Failed to create offer: ${getErrorMessage(error)}`);
-    res.status(400).json({ error: (error as Error).message || "Failed to create offer" });
+    res.status(400).json({ error: (error as Error).message || "Não foi possível criar a proposta" });
   }
 };
 
@@ -238,14 +238,14 @@ export const updateOffer = async (req: Request, res: Response) => {
   try {
     const id = parseId(req.params.id);
     if (!id) {
-      res.status(400).json({ error: "Invalid offer ID" });
+      res.status(400).json({ error: "ID de proposta inválido" });
       return;
     }
 
     const parsed = offerUpdateSchema.safeParse(req.body);
     if (!parsed.success) {
       res.status(400).json({
-        error: "Validation failed",
+        error: "Dados inválidos",
         details: parsed.error.flatten().fieldErrors,
       });
       return;
@@ -253,7 +253,7 @@ export const updateOffer = async (req: Request, res: Response) => {
 
     const updated = await offerService.update(id, parsed.data, req.user.id);
     if (!updated) {
-      res.status(404).json({ error: "Offer not found" });
+      res.status(404).json({ error: "Proposta não encontrada" });
       return;
     }
 
@@ -267,7 +267,7 @@ export const updateOffer = async (req: Request, res: Response) => {
   } catch (error) {
     if (answerClosed(res, error)) return;
     logger.error(`Failed to update offer ${req.params.id}: ${getErrorMessage(error)}`);
-    res.status(400).json({ error: (error as Error).message || "Failed to update offer" });
+    res.status(400).json({ error: (error as Error).message || "Não foi possível atualizar a proposta" });
   }
 };
 
@@ -275,13 +275,13 @@ export const sendOffer = async (req: Request, res: Response) => {
   try {
     const id = parseId(req.params.id);
     if (!id) {
-      res.status(400).json({ error: "Invalid offer ID" });
+      res.status(400).json({ error: "ID de proposta inválido" });
       return;
     }
 
     const sent = await offerService.send(id, req.user.id);
     if (!sent) {
-      res.status(404).json({ error: "Offer not found" });
+      res.status(404).json({ error: "Proposta não encontrada" });
       return;
     }
 
@@ -302,13 +302,13 @@ export const acceptOffer = async (req: Request, res: Response) => {
   try {
     const id = parseId(req.params.id);
     if (!id) {
-      res.status(400).json({ error: "Invalid offer ID" });
+      res.status(400).json({ error: "ID de proposta inválido" });
       return;
     }
 
     const accepted = await offerService.acceptById(id, req.user.id);
     if (!accepted) {
-      res.status(404).json({ error: "Offer not found" });
+      res.status(404).json({ error: "Proposta não encontrada" });
       return;
     }
 
@@ -330,13 +330,13 @@ export const declineOffer = async (req: Request, res: Response) => {
   try {
     const id = parseId(req.params.id);
     if (!id) {
-      res.status(400).json({ error: "Invalid offer ID" });
+      res.status(400).json({ error: "ID de proposta inválido" });
       return;
     }
 
     const declined = await offerService.declineById(id, req.user.id);
     if (!declined) {
-      res.status(404).json({ error: "Offer not found" });
+      res.status(404).json({ error: "Proposta não encontrada" });
       return;
     }
 
@@ -358,13 +358,13 @@ export const markCandidateHired = async (req: Request, res: Response) => {
   try {
     const id = parseId(req.params.id);
     if (!id) {
-      res.status(400).json({ error: "Invalid offer ID" });
+      res.status(400).json({ error: "ID de proposta inválido" });
       return;
     }
 
     const result = await offerService.markAsHired(id, req.user.id);
     if (!result) {
-      res.status(404).json({ error: "Offer not found" });
+      res.status(404).json({ error: "Proposta não encontrada" });
       return;
     }
 
@@ -390,20 +390,20 @@ export const getPublicOfferByToken = async (req: Request, res: Response) => {
   try {
     const token = paramStr(req.params.token).trim();
     if (!token) {
-      res.status(400).json({ error: "Invalid token" });
+      res.status(400).json({ error: "Link inválido" });
       return;
     }
 
     const result = await offerService.getPublicByToken(token);
     if (!result) {
-      res.status(404).json({ error: "Offer link is invalid" });
+      res.status(404).json({ error: "O link da proposta é inválido" });
       return;
     }
 
     res.status(200).json({ data: result });
   } catch (error) {
     logger.error(`Failed to get public offer by token: ${getErrorMessage(error)}`);
-    res.status(500).json({ error: "Failed to fetch offer" });
+    res.status(500).json({ error: "Não foi possível carregar a proposta" });
   }
 };
 
@@ -411,13 +411,13 @@ export const acceptPublicOffer = async (req: Request, res: Response) => {
   try {
     const token = paramStr(req.params.token).trim();
     if (!token) {
-      res.status(400).json({ error: "Invalid token" });
+      res.status(400).json({ error: "Link inválido" });
       return;
     }
 
     const result = await offerService.acceptByToken(token);
     if (!result) {
-      res.status(404).json({ error: "Offer link is invalid" });
+      res.status(404).json({ error: "O link da proposta é inválido" });
       return;
     }
     void notificationService.notifyJobTeam({
@@ -445,13 +445,13 @@ export const declinePublicOffer = async (req: Request, res: Response) => {
   try {
     const token = paramStr(req.params.token).trim();
     if (!token) {
-      res.status(400).json({ error: "Invalid token" });
+      res.status(400).json({ error: "Link inválido" });
       return;
     }
 
     const result = await offerService.declineByToken(token);
     if (!result) {
-      res.status(404).json({ error: "Offer link is invalid" });
+      res.status(404).json({ error: "O link da proposta é inválido" });
       return;
     }
     void notificationService.notifyJobTeam({
@@ -479,13 +479,13 @@ export const markPublicOfferViewed = async (req: Request, res: Response) => {
   try {
     const token = paramStr(req.params.token).trim();
     if (!token) {
-      res.status(400).json({ error: "Invalid token" });
+      res.status(400).json({ error: "Link inválido" });
       return;
     }
 
     const offer = await offerService.markViewedByToken(token);
     if (!offer) {
-      res.status(404).json({ error: "Offer link is invalid" });
+      res.status(404).json({ error: "O link da proposta é inválido" });
       return;
     }
 
@@ -500,6 +500,6 @@ export const markPublicOfferViewed = async (req: Request, res: Response) => {
     res.status(200).json({ data: { status: offer.status } });
   } catch (error) {
     logger.error(`Failed to mark public offer viewed: ${getErrorMessage(error)}`);
-    res.status(500).json({ error: "Failed to update offer" });
+    res.status(500).json({ error: "Não foi possível atualizar a proposta" });
   }
 };

@@ -57,21 +57,21 @@ describe("findAnswerProblem", () => {
 
   describe("questions that have to be answered", () => {
     it("refuses a required written question that is missing", () => {
-      expect(findAnswerProblem([text(1, true)], [])).toBe('Please answer "Text 1"');
+      expect(findAnswerProblem([text(1, true)], [])).toBe('Responda: "Text 1"');
     });
 
     it("refuses a required written question answered with only spaces", () => {
-      expect(findAnswerProblem([text(1, true)], [{ questionId: 1, answerText: "   " }])).toMatch(/Please answer/);
+      expect(findAnswerProblem([text(1, true)], [{ questionId: 1, answerText: "   " }])).toMatch(/Responda:/);
     });
 
     it("refuses a required choice question with nothing picked", () => {
       const question = choice(1, "checkbox", [10, 11], { isRequired: true });
-      expect(findAnswerProblem([question], [{ questionId: 1, optionIds: [] }])).toMatch(/Please answer/);
+      expect(findAnswerProblem([question], [{ questionId: 1, optionIds: [] }])).toMatch(/Responda:/);
     });
 
     it("refuses a skipped knockout question, so skipping is not a way round the knockout", () => {
       const question = choice(1, "radio", [10, 11], { knockout: 11 });
-      expect(findAnswerProblem([question], [])).toMatch(/Please answer/);
+      expect(findAnswerProblem([question], [])).toMatch(/Responda:/);
     });
 
     it("lets an optional question be left out or sent blank", () => {
@@ -82,17 +82,17 @@ describe("findAnswerProblem", () => {
 
   describe("answers that do not fit", () => {
     it("refuses an answer to a question of another job", () => {
-      expect(findAnswerProblem([text(1)], [{ questionId: 99, answerText: "x" }])).toMatch(/not part of this job/);
+      expect(findAnswerProblem([text(1)], [{ questionId: 99, answerText: "x" }])).toMatch(/não faz parte desta vaga/);
     });
 
     it("refuses an option that belongs to another question", () => {
       const questions = [choice(1, "radio", [10, 11], { knockout: 11 }), choice(2, "radio", [20, 21])];
       // Answering the knockout question with a harmless option taken from question 2.
-      expect(findAnswerProblem(questions, [{ questionId: 1, optionIds: [20] }])).toMatch(/does not belong/);
+      expect(findAnswerProblem(questions, [{ questionId: 1, optionIds: [20] }])).toMatch(/não pertence/);
     });
 
     it("refuses two picks on a single-choice question", () => {
-      expect(findAnswerProblem([choice(1, "radio", [10, 11])], [{ questionId: 1, optionIds: [10, 11] }])).toMatch(/only one/);
+      expect(findAnswerProblem([choice(1, "radio", [10, 11])], [{ questionId: 1, optionIds: [10, 11] }])).toMatch(/só uma opção/);
     });
 
     it("allows several picks on a checkbox question", () => {
@@ -100,7 +100,7 @@ describe("findAnswerProblem", () => {
     });
 
     it("refuses the same option twice", () => {
-      expect(findAnswerProblem([choice(1, "checkbox", [10, 11])], [{ questionId: 1, optionIds: [10, 10] }])).toMatch(/twice/);
+      expect(findAnswerProblem([choice(1, "checkbox", [10, 11])], [{ questionId: 1, optionIds: [10, 10] }])).toMatch(/duas vezes/);
     });
 
     it("refuses the same question answered twice", () => {
@@ -112,7 +112,7 @@ describe("findAnswerProblem", () => {
     });
 
     it("refuses text on a choice question and options on a written one", () => {
-      expect(findAnswerProblem([choice(1, "radio", [10, 11])], [{ questionId: 1, answerText: "neither" }])).toMatch(/Choose from the options/);
+      expect(findAnswerProblem([choice(1, "radio", [10, 11])], [{ questionId: 1, answerText: "neither" }])).toMatch(/Escolha uma das opções/);
       expect(findAnswerProblem([text(1)], [{ questionId: 1, optionIds: [10] }])).toMatch(/written answer/);
     });
   });

@@ -53,7 +53,7 @@ export const companyService = {
     }
 
     if (!existing[0]) {
-      throw new Error("No existing company found to update.");
+      throw new Error("Nenhuma empresa encontrada para atualizar.");
     }
     const [updated] = await db
       .update(company)
@@ -94,7 +94,7 @@ export const departmentService = {
     departmentsCache.delete("all");
     const comp = await db.select().from(company).limit(1);
     if (!comp[0]) {
-      throw new Error("Company must be set up before creating departments.");
+      throw new Error("Configure a empresa antes de criar filiais.");
     }
 
     const [created] = await db

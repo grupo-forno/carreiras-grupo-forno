@@ -11,7 +11,7 @@ const JobDescriptionEditor = dynamic(
     loading: () => (
       <div className="min-h-[260px] border border-slate-200 dark:border-neutral-800 rounded-xl bg-white dark:bg-neutral-900 flex items-center justify-center">
         <p className="text-[13px] text-slate-500 dark:text-neutral-500">
-          Loading editor…
+          Carregando editor…
         </p>
       </div>
     ),
@@ -30,12 +30,12 @@ export function JobDescriptionSection({
   return (
     <div className="space-y-2.5">
       <Label className="text-sm font-semibold text-slate-700 dark:text-neutral-300">
-        Job Description
+        Descrição da vaga
       </Label>
       <JobDescriptionEditor
         value={value}
         onChange={onChange}
-        placeholder="Type here..."
+        placeholder="Digite aqui..."
         minHeightClassName="min-h-[260px]"
       />
     </div>

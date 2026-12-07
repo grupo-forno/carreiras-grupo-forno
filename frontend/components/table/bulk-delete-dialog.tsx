@@ -40,17 +40,17 @@ export function BulkDeleteDialog({
 
   const pluralLabel = count === 1 ? label : `${label}s`;
   const subject = isAllMatching
-    ? `all ${count} matching ${pluralLabel}`
-    : `${count} selected ${pluralLabel}`;
+    ? `todos os ${count} ${pluralLabel} correspondentes`
+    : `${count} ${pluralLabel} ${label.endsWith("a") ? "selecionada" : "selecionado"}${count === 1 ? "" : "s"}`;
 
   return (
     <ConfirmDeleteDialog
       open={isOpen}
-      title={`Delete ${subject}?`}
+      title={`Excluir ${subject}?`}
       description={
         <>
-          <ConfirmDeleteName>{subject}</ConfirmDeleteName> will be permanently
-          deleted. This cannot be undone.
+          <ConfirmDeleteName>{subject}</ConfirmDeleteName> {count === 1 ? "será excluído" : "serão excluídos"} permanentemente.
+          Esta ação não pode ser desfeita.
         </>
       }
       isPending={isPending}
@@ -65,7 +65,7 @@ export function BulkDeleteDialog({
             htmlFor="bulk-delete-count"
             className="text-sm text-slate-600 dark:text-neutral-400"
           >
-            Type <ConfirmDeleteName>{count}</ConfirmDeleteName> to confirm
+            Digite <ConfirmDeleteName>{count}</ConfirmDeleteName> para confirmar
           </label>
           <Input
             id="bulk-delete-count"

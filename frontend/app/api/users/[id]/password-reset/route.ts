@@ -20,16 +20,16 @@ export async function POST(
   try {
     await requireSuperAdmin();
     const userId = parseUserId(id);
-    if (userId === null) return badRequest("Invalid user ID");
+    if (userId === null) return badRequest("ID de usuário inválido");
 
     if (!isAuthMailConfigured()) {
       return badRequest(
-        "Email sending is not configured on this server. Set a new password instead.",
+        "O envio de e-mails não está configurado neste servidor. Defina uma nova senha.",
       );
     }
 
     const target = await getUser(userId);
-    if (!target.isActive) return badRequest("This user is deactivated.", 409);
+    if (!target.isActive) return badRequest("Este usuário está desativado.", 409);
 
     await sendPasswordLink(target.email);
 

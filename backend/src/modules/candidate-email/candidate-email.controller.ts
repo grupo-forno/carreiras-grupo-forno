@@ -9,23 +9,23 @@ import {
 } from "./candidate-email.service";
 
 const sendSchema = z.object({
-  subject: z.string().trim().min(1, "Subject is required").max(200),
-  body: z.string().trim().min(1, "Message is required").max(10000),
+  subject: z.string().trim().min(1, "Informe o assunto").max(200),
+  body: z.string().trim().min(1, "Escreva a mensagem").max(10000),
   // A single plain address; zod's email check rejects names, commas and line breaks.
-  replyTo: z.string().trim().email("Enter a valid reply address").max(255).optional(),
+  replyTo: z.string().trim().email("Informe um e-mail de resposta válido").max(255).optional(),
 });
 
 export const sendCandidateEmail = async (req: Request, res: Response) => {
   const candidateId = parseRoomId(req.params.candidateId);
   if (candidateId === null) {
-    res.status(400).json({ error: "Invalid candidate ID" });
+    res.status(400).json({ error: "ID de candidato inválido" });
     return;
   }
 
   const parsed = sendSchema.safeParse(req.body);
   if (!parsed.success) {
     res.status(400).json({
-      error: "Validation failed",
+      error: "Dados inválidos",
       details: parsed.error.flatten().fieldErrors,
     });
     return;
@@ -43,20 +43,20 @@ export const sendCandidateEmail = async (req: Request, res: Response) => {
     res.status(201).json({ data: email });
   } catch (error) {
     if (error instanceof CandidateNotFoundError) {
-      res.status(404).json({ error: "Candidate not found" });
+      res.status(404).json({ error: "Candidato não encontrado" });
       return;
     }
     logger.error(
       `Failed to email candidate ${candidateId} - user ${req.user.id}: ${getErrorMessage(error)}`,
     );
-    res.status(502).json({ error: "We couldn't send the email. Please try again." });
+    res.status(502).json({ error: "Não foi possível enviar o e-mail. Tente novamente." });
   }
 };
 
 export const getCandidateEmails = async (req: Request, res: Response) => {
   const candidateId = parseRoomId(req.params.candidateId);
   if (candidateId === null) {
-    res.status(400).json({ error: "Invalid candidate ID" });
+    res.status(400).json({ error: "ID de candidato inválido" });
     return;
   }
 
@@ -64,6 +64,6 @@ export const getCandidateEmails = async (req: Request, res: Response) => {
     res.status(200).json({ data: await candidateEmailService.listByCandidate(candidateId) });
   } catch (error) {
     logger.error(`Failed to load emails for candidate ${candidateId}: ${getErrorMessage(error)}`);
-    res.status(500).json({ error: "Failed to load emails" });
+    res.status(500).json({ error: "Não foi possível carregar os e-mails" });
   }
 };

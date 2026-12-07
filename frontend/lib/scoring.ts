@@ -4,10 +4,10 @@ export type ScorePart = "questions" | "assessment" | "rating" | "interview";
 export type Weights = Record<ScorePart, number>;
 
 export const SCORE_PARTS: { id: ScorePart; label: string; hint: string }[] = [
-  { id: "questions", label: "Questions", hint: "Points from the application questions" },
-  { id: "assessment", label: "Assessment", hint: "The test result, once the candidate finishes it" },
-  { id: "rating", label: "Rating", hint: "Stars the team gives after reading the CV" },
-  { id: "interview", label: "Interview", hint: "Average of the interviewers' scorecards" },
+  { id: "questions", label: "Perguntas", hint: "Pontos das perguntas da candidatura" },
+  { id: "assessment", label: "Avaliação", hint: "O resultado do teste, assim que o candidato o conclui" },
+  { id: "rating", label: "Nota", hint: "Estrelas que a equipe dá depois de ler o currículo" },
+  { id: "interview", label: "Entrevista", hint: "Média das fichas de avaliação dos entrevistadores" },
 ];
 
 /** Each part's share in percent, adds up to 100 */
@@ -68,23 +68,23 @@ export function candidateFlags(c: {
   if (c.knockedOut) {
     flags.push({
       key: "knockout",
-      label: "Does not meet requirements",
+      label: "Não atende aos requisitos",
       explanation:
-        "They picked an answer marked as a knockout on the application form. This does not change their score.",
+        "Escolheu uma resposta marcada como eliminatória no formulário da candidatura. Isso não altera a pontuação.",
     });
   }
   if (c.assessmentPassed === false) {
     flags.push({
       key: "failed_assessment",
-      label: "Failed assessment",
-      explanation: "They scored below the pass mark on the test. They are not rejected automatically.",
+      label: "Reprovado na avaliação",
+      explanation: "Ficou abaixo da nota mínima no teste. A reprovação não é automática.",
     });
   }
   if (c.assessmentExpired) {
     flags.push({
       key: "assessment_expired",
-      label: "Assessment expired",
-      explanation: "The test link ran out unused, so the Assessment part counts as 0.",
+      label: "Avaliação expirada",
+      explanation: "O link do teste expirou sem uso, então a parte da Avaliação conta como 0.",
     });
   }
   return flags;

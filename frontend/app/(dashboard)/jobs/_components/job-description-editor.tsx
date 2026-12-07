@@ -28,7 +28,7 @@ function normalizeHtml(html: string) {
 export function JobDescriptionEditor({
   value,
   onChange,
-  placeholder = "Type here...",
+  placeholder = "Digite aqui...",
   minHeightClassName = "min-h-[240px]",
 }: Props) {
   const editor = useEditor({

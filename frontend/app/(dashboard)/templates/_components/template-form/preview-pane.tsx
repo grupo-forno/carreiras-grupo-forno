@@ -6,7 +6,7 @@ export function PreviewPane({ note, children }: { note: string; children: ReactN
     <div className="min-h-full px-4 py-6 sm:px-6">
       <div className="mx-auto max-w-[600px]">
         <h2 className="text-xs font-semibold uppercase tracking-wider text-slate-600 dark:text-neutral-400">
-          Preview
+          Pré-visualização
         </h2>
         <div className="mt-3 overflow-hidden rounded-md border border-slate-300 dark:border-neutral-700">
           {children}

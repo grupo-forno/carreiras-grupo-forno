@@ -7,7 +7,7 @@ export function OfferLoading() {
     <div className="min-h-screen flex items-center justify-center bg-white dark:bg-neutral-950">
       <div className="flex items-center gap-2.5 text-slate-400 dark:text-neutral-500">
         <Spinner className="size-4" />
-        <p className="text-sm font-medium">Loading offer…</p>
+        <p className="text-sm font-medium">Carregando proposta…</p>
       </div>
     </div>
   );
@@ -25,10 +25,10 @@ export function OfferNotFound({ message }: { message: string | null }) {
           />
         </div>
         <h1 className="text-2xl font-semibold text-slate-900 dark:text-neutral-100">
-          Offer not found
+          Proposta não encontrada
         </h1>
         <p className="mt-2 text-sm leading-relaxed text-slate-500 dark:text-neutral-400">
-          {message || "This offer link is invalid or has expired."}
+          {message || "Este link de proposta é inválido ou expirou."}
         </p>
       </div>
     </div>

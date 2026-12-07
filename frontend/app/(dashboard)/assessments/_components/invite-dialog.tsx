@@ -59,17 +59,17 @@ export function AssessmentInviteDialog({
       <DialogContent className="max-w-md rounded-md border-slate-200 dark:border-neutral-800 shadow-lg p-5 bg-white dark:bg-neutral-950">
         <DialogHeader>
           <DialogTitle className="text-base font-semibold text-slate-900 dark:text-neutral-100">
-            Invite Candidate
+            Convidar candidato
           </DialogTitle>
           <p className="text-sm text-slate-500 dark:text-neutral-400 mt-1">
-            Generates a unique assessment link for the selected candidate.
+            Gera um link exclusivo da avaliação para o candidato selecionado.
           </p>
         </DialogHeader>
 
         <div className="space-y-4 mt-2">
           <div className="space-y-1.5">
             <Label className="text-xs font-semibold text-slate-400 dark:text-neutral-500 uppercase tracking-wide">
-              Assessment
+              Avaliação
             </Label>
             <p className="text-sm font-medium text-slate-700 dark:text-neutral-300">
               {assessment?.title}
@@ -78,14 +78,14 @@ export function AssessmentInviteDialog({
 
           <div className="space-y-1.5">
             <Label className="text-xs font-semibold text-slate-400 dark:text-neutral-500 uppercase tracking-wide">
-              Select Candidate
+              Selecionar candidato
             </Label>
             <Select
               value={selectedCandidateId}
               onValueChange={(v) => onCandidateChange(v ?? "")}
             >
               <SelectTrigger className="h-10 border-slate-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 shadow-none text-sm focus:ring-0 w-full">
-                <SelectValue placeholder="Choose a candidate…" />
+                <SelectValue placeholder="Escolha um candidato…" />
               </SelectTrigger>
               <SelectContent className="rounded-md shadow-lg border-slate-200 dark:border-neutral-800 bg-white dark:bg-neutral-900">
                 {candidates.map((c) => (
@@ -111,16 +111,16 @@ export function AssessmentInviteDialog({
               {isPending ? (
                 <>
                   <Loader2 className="size-3.5 animate-spin" />
-                  Generating…
+                  Gerando…
                 </>
               ) : (
-                "Generate Link"
+                "Gerar link"
               )}
             </Button>
           ) : (
             <div className="space-y-2">
               <Label className="text-xs font-semibold text-slate-400 dark:text-neutral-500 uppercase tracking-wide">
-                Assessment Link
+                Link da avaliação
               </Label>
               <div className="flex items-center gap-2">
                 <div className="flex-1 bg-slate-50 dark:bg-neutral-900 border border-slate-200 dark:border-neutral-800 rounded-md px-3 py-2 text-xs text-slate-600 dark:text-neutral-300 truncate font-mono">
@@ -138,7 +138,7 @@ export function AssessmentInviteDialog({
                     icon={copied ? CheckmarkCircle01Icon : Copy01Icon}
                     className="size-3.5"
                   />
-                  {copied ? "Copied!" : "Copy"}
+                  {copied ? "Copiado!" : "Copiar"}
                 </button>
               </div>
               <a
@@ -148,14 +148,14 @@ export function AssessmentInviteDialog({
                 className="inline-flex items-center gap-1.5 text-xs text-[var(--theme-color)] font-medium hover:underline"
               >
                 <HugeiconsIcon icon={LinkSquare01Icon} className="size-3.5" />
-                Open in new tab
+                Abrir em nova aba
               </a>
             </div>
           )}
 
           {isError && (
             <p className="text-red-500 text-xs">
-              {error?.message ?? "Failed to generate invite."}
+              {error?.message ?? "Não foi possível gerar o convite."}
             </p>
           )}
         </div>

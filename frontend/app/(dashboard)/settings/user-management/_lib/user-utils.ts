@@ -2,14 +2,14 @@ import type { User } from "@/types";
 import { PASSWORD_MAX_LENGTH, PASSWORD_MIN_LENGTH } from "@/lib/auth/errors";
 
 export const ROLES = [
-  { value: "interviewer", label: "Interviewer" },
-  { value: "hiring_manager", label: "Hiring Manager" },
-  { value: "super_admin", label: "Super Admin" },
+  { value: "interviewer", label: "Entrevistador" },
+  { value: "hiring_manager", label: "Gestor de contratação" },
+  { value: "super_admin", label: "Administrador" },
 ] as const;
 
 export type Role = (typeof ROLES)[number]["value"];
 
-export const PASSWORD_LENGTH_RULE = `Must be between ${PASSWORD_MIN_LENGTH} and ${PASSWORD_MAX_LENGTH} characters`;
+export const PASSWORD_LENGTH_RULE = `Deve ter entre ${PASSWORD_MIN_LENGTH} e ${PASSWORD_MAX_LENGTH} caracteres`;
 
 export const inputCls =
   "h-9 bg-gray-50 dark:bg-neutral-800 border-slate-200 dark:border-neutral-700 rounded-md shadow-none text-sm placeholder:text-slate-400 dark:placeholder:text-neutral-500 focus-visible:ring-0 transition-colors";

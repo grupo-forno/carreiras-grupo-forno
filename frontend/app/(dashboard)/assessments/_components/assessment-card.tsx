@@ -35,7 +35,7 @@ export function AssessmentCard({ assessment, onDelete }: AssessmentCardProps) {
           <p className="line-clamp-2 min-h-10 text-sm leading-5 text-slate-600 dark:text-neutral-400">
             {assessment.description || (
               <span className="text-slate-400 dark:text-neutral-500">
-                No description
+                Sem descrição
               </span>
             )}
           </p>
@@ -51,8 +51,8 @@ export function AssessmentCard({ assessment, onDelete }: AssessmentCardProps) {
           >
             <HugeiconsIcon icon={Quiz01Icon} className="size-4" />
             {questionCount === 0
-              ? "No questions yet"
-              : `${questionCount} ${questionCount === 1 ? "question" : "questions"}`}
+              ? "Nenhuma pergunta ainda"
+              : `${questionCount} ${questionCount === 1 ? "pergunta" : "perguntas"}`}
           </li>
           <li className="flex items-center gap-1.5 font-medium text-slate-700 dark:text-neutral-300">
             <HugeiconsIcon icon={Time01Icon} className="size-4" />
@@ -63,7 +63,7 @@ export function AssessmentCard({ assessment, onDelete }: AssessmentCardProps) {
 
       <footer className="flex items-center justify-between gap-3 border-t border-slate-300 px-5 py-3 dark:border-neutral-700">
         <span className="text-sm text-slate-500 dark:text-neutral-400">
-          Created {formatDate(assessment.createdAt)}
+          Criada em {formatDate(assessment.createdAt)}
         </span>
         {isManager && (
           <div className="relative z-10 flex shrink-0 items-center gap-2">

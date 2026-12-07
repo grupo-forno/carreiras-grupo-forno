@@ -25,14 +25,14 @@ export interface AssignmentInput {
 
 export class AssignmentClosedError extends Error {
   constructor() {
-    super("The deadline for this assignment has passed");
+    super("O prazo desta atividade já passou");
     this.name = "AssignmentClosedError";
   }
 }
 
 export class AssignmentAlreadySubmittedError extends Error {
   constructor() {
-    super("This assignment has already been handed in");
+    super("Esta atividade já foi entregue");
     this.name = "AssignmentAlreadySubmittedError";
   }
 }
@@ -125,7 +125,7 @@ export const assignmentService = {
       .insert(candidateAssignments)
       .values({ candidateId, assignmentId, token, dueAt, submissionFields: assignment.submissionFields })
       .returning();
-    if (!sent) throw new Error("Failed to send the assignment");
+    if (!sent) throw new Error("Não foi possível enviar a atividade");
 
     const url = this.linkFor(token);
     if (!notify) return { sent, didSendInvite: false, created: true, url };
@@ -147,7 +147,7 @@ export const assignmentService = {
       // Without this the link would exist but never reach the candidate, and sending again would
       // find it and send nothing.
       await db.delete(candidateAssignments).where(eq(candidateAssignments.id, sent.id));
-      throw new Error(result.error ?? "The email could not be sent");
+      throw new Error(result.error ?? "Não foi possível enviar o e-mail");
     }
 
     return { sent, didSendInvite: true, created: true, url };

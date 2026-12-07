@@ -1,7 +1,7 @@
 const ROLE_LABELS: Record<string, string> = {
-  super_admin: "Super admin",
-  hiring_manager: "Hiring manager",
-  interviewer: "Interviewer",
+  super_admin: "Administrador",
+  hiring_manager: "Gestor de contratação",
+  interviewer: "Entrevistador",
 };
 
 /** e.g. "hiring_manager" to "Hiring manager" */
@@ -19,14 +19,14 @@ export function formatMemberSince(iso?: string | null): string | null {
   if (!iso) return null;
   const date = new Date(iso);
   if (Number.isNaN(date.getTime())) return null;
-  return date.toLocaleDateString("en-US", { month: "long", year: "numeric" });
+  return date.toLocaleDateString("pt-BR", { month: "long", year: "numeric" });
 }
 
 /** Full name or the fallback */
 export function fullNameOf(
   first?: string | null,
   last?: string | null,
-  fallback = "User",
+  fallback = "Usuário",
 ): string {
   return [first?.trim(), last?.trim()].filter(Boolean).join(" ") || fallback;
 }

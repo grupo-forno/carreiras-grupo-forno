@@ -18,13 +18,13 @@ export default function CareersError({
     <div className="flex min-h-screen items-center justify-center bg-white px-6 dark:bg-neutral-950">
       <div className="max-w-md text-center">
         <h1 className="text-2xl font-semibold text-slate-900 dark:text-neutral-100">
-          We could not load this page
+          Não foi possível carregar esta página
         </h1>
         <p className="mt-2 text-sm leading-relaxed text-slate-500 dark:text-neutral-400">
-          This is a problem on our side, not with the job. Please try again in a moment.
+          O problema é do nosso lado, não da vaga. Tente novamente em instantes.
         </p>
         <Button className="mt-6" onClick={reset}>
-          Try again
+          Tentar novamente
         </Button>
       </div>
     </div>

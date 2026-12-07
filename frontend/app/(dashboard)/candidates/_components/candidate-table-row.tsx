@@ -47,7 +47,7 @@ export function CandidateTableRow({
         {candidate.cvSnippet && (
           <p
             className="mt-0.5 max-w-md truncate text-xs font-normal text-slate-500 dark:text-neutral-400"
-            title="Found in the CV"
+            title="Encontrado no currículo"
           >
             {splitSnippet(candidate.cvSnippet).map((part, index) =>
               part.match ? (
@@ -67,7 +67,7 @@ export function CandidateTableRow({
       <TableCell className="h-12 px-6 py-0">
         {candidate.status === "rejected" ? (
           <Badge className="bg-red-50 dark:bg-red-950/30 text-red-500 dark:text-red-400 hover:bg-red-50 dark:hover:bg-red-950/30 border-none shadow-none font-medium px-2 py-0.5 rounded-full text-[13px]">
-            Rejected
+            Reprovado
           </Badge>
         ) : candidate.stageName ? (
           <Badge className="bg-slate-100 dark:bg-neutral-800 text-slate-800 dark:text-neutral-200 hover:bg-slate-100 dark:hover:bg-neutral-800 border-none shadow-none font-medium px-2 py-0.5 rounded-full text-[13px]">

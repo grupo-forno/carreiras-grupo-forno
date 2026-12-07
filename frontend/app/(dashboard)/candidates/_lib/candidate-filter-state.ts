@@ -29,12 +29,12 @@ export const EMPTY_FILTERS: CandidateFilterState = {
 };
 
 export const FLAG_LABELS: Record<FlagChoice, string> = {
-  any: "Any flags",
-  flagged: "Flagged",
-  knocked_out: "Does not meet requirements",
-  failed_assessment: "Failed assessment",
-  assessment_expired: "Assessment expired",
-  none: "No flags",
+  any: "Qualquer alerta",
+  flagged: "Sinalizado",
+  knocked_out: "Não atende aos requisitos",
+  failed_assessment: "Reprovado na avaliação",
+  assessment_expired: "Avaliação expirada",
+  none: "Sem alertas",
 };
 
 export const FLAG_ORDER: FlagChoice[] = [
@@ -92,14 +92,14 @@ export interface FilterChip {
 export function activeFilterChips(state: CandidateFilterState, jobs: Pick<Job, "id" | "title">[]): FilterChip[] {
   const chips: FilterChip[] = [];
   if (state.jobId) {
-    chips.push({ key: "job", label: jobs.find((j) => j.id === state.jobId)?.title ?? "Selected position" });
+    chips.push({ key: "job", label: jobs.find((j) => j.id === state.jobId)?.title ?? "Vaga selecionada" });
   }
   if (state.status !== "all") chips.push({ key: "status", label: getStatusLabel(state.status) });
-  if (state.minScore !== undefined) chips.push({ key: "minScore", label: `Score ${state.minScore}+` });
+  if (state.minScore !== undefined) chips.push({ key: "minScore", label: `Pontuação ${state.minScore}+` });
   if (state.flag !== "any") chips.push({ key: "flag", label: FLAG_LABELS[state.flag] });
-  if (state.fullyScored) chips.push({ key: "fullyScored", label: "All parts scored" });
+  if (state.fullyScored) chips.push({ key: "fullyScored", label: "Todas as partes pontuadas" });
   if (state.minExperience !== undefined) {
-    chips.push({ key: "minExperience", label: `About ${state.minExperience}+ years experience` });
+    chips.push({ key: "minExperience", label: `Cerca de ${state.minExperience}+ anos de experiência` });
   }
   return chips;
 }

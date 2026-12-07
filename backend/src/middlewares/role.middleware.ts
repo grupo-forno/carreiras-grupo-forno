@@ -6,7 +6,7 @@ export function requireManager(
   next: NextFunction,
 ) {
   if (req.user.role !== "super_admin" && req.user.role !== "hiring_manager") {
-    res.status(403).json({ error: "Forbidden" });
+    res.status(403).json({ error: "Acesso negado" });
     return;
   }
   next();
@@ -14,7 +14,7 @@ export function requireManager(
 
 export function requireAdmin(req: Request, res: Response, next: NextFunction) {
   if (req.user.role !== "super_admin") {
-    res.status(403).json({ error: "Forbidden" });
+    res.status(403).json({ error: "Acesso negado" });
     return;
   }
   next();

@@ -124,9 +124,9 @@ export default function CandidatesPageClient() {
           });
           count += data.count;
         }
-        toast.success(`Deleted ${count} ${count === 1 ? "candidate" : "candidates"}`);
+        toast.success(`${count} ${count === 1 ? "candidato excluído" : "candidatos excluídos"}`);
       } catch (error) {
-        toast.error(error instanceof Error ? error.message : "Failed to delete the candidates");
+        toast.error(error instanceof Error ? error.message : "Falha ao excluir os candidatos");
         return false;
       }
     },
@@ -139,13 +139,13 @@ export default function CandidatesPageClient() {
       try {
         const { data } = await bulkRejectMutation.mutateAsync({ candidateIds: ids, reason });
         if (data.failed.length > 0) {
-          toast.error(`Rejected ${data.rejected.length}, but ${data.failed.length} could not be rejected`);
+          toast.error(`${data.rejected.length} reprovado(s), mas ${data.failed.length} não puderam ser reprovados`);
           // Keep only the failed ones selected
           return data.failed.map((f) => f.id);
         }
-        toast.success(`Rejected ${data.rejected.length} ${data.rejected.length === 1 ? "candidate" : "candidates"}`);
+        toast.success(`${data.rejected.length} ${data.rejected.length === 1 ? "candidato reprovado" : "candidatos reprovados"}`);
       } catch {
-        toast.error("Failed to reject the candidates");
+        toast.error("Falha ao reprovar os candidatos");
         return false;
       }
     },
@@ -164,9 +164,9 @@ export default function CandidatesPageClient() {
         // Server deletes nothing if the count changed
         expectedCount: total,
       });
-      toast.success(`Deleted ${data.count} ${data.count === 1 ? "candidate" : "candidates"}`);
+      toast.success(`${data.count} ${data.count === 1 ? "candidato excluído" : "candidatos excluídos"}`);
     } catch (error) {
-      toast.error(error instanceof Error ? error.message : "Failed to delete the candidates");
+      toast.error(error instanceof Error ? error.message : "Falha ao excluir os candidatos");
       return false;
     }
   }, [
@@ -191,10 +191,10 @@ export default function CandidatesPageClient() {
     if (!deleteTarget) return;
     deleteMutation.mutate(deleteTarget.id, {
       onSuccess: () => {
-        toast.success("Candidate deleted");
+        toast.success("Candidato excluído");
         setDeleteTarget(null);
       },
-      onError: (error) => toast.error(error.message || "Failed to delete the candidate"),
+      onError: (error) => toast.error(error.message || "Falha ao excluir o candidato"),
     });
   }, [deleteTarget, deleteMutation]);
 
@@ -221,7 +221,7 @@ export default function CandidatesPageClient() {
       {/* Fixed header — never scrolls away */}
       <div className="flex-shrink-0 px-6 pt-4 pb-3 flex items-center justify-between">
         <h1 className="text-2xl font-medium text-slate-900 dark:text-neutral-100 leading-none">
-          Manage Candidates
+          Gerenciar candidatos
         </h1>
       </div>
 

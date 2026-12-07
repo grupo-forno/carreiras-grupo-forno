@@ -19,7 +19,7 @@ export function PointsField({ id, value, onChange, disabled, written, multiSelec
   return (
     <div>
       <Label htmlFor={id} className="mb-2 block text-sm font-medium text-slate-700 dark:text-neutral-300">
-        Points
+        Pontos
       </Label>
       <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
         <Input
@@ -38,10 +38,10 @@ export function PointsField({ id, value, onChange, disabled, written, multiSelec
         />
         <p id={`${id}-hint`} className="text-sm text-slate-600 dark:text-neutral-400">
           {written
-            ? "A reviewer awards up to this many."
+            ? "Um avaliador atribui até esta quantidade."
             : multiSelect
-              ? "Shared between the correct answers, with partial credit."
-              : "Awarded for the correct answer."}
+              ? "Dividido entre as respostas corretas, com pontuação parcial."
+              : "Atribuído pela resposta correta."}
         </p>
       </div>
     </div>

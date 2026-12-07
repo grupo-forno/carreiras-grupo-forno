@@ -70,10 +70,10 @@ function PassMarkField({ jobId, attachment, canEdit }: { jobId: number; attachme
     update.mutate(
       { attachmentId: attachment.id, passMark: next },
       {
-        onSuccess: () => toast.success("Pass mark saved"),
+        onSuccess: () => toast.success("Nota de corte salva"),
         onError: (e) => {
           setValue(String(attachment.passMark));
-          toast.error(e.message || "Failed to save the pass mark");
+          toast.error(e.message || "Não foi possível salvar a nota de corte");
         },
       },
     );
@@ -85,7 +85,7 @@ function PassMarkField({ jobId, attachment, canEdit }: { jobId: number; attachme
         htmlFor={`pass-mark-${attachment.id}`}
         className="text-sm text-slate-500 dark:text-neutral-400"
       >
-        Pass mark
+        Nota de corte
       </label>
       <Input
         id={`pass-mark-${attachment.id}`}
@@ -133,11 +133,11 @@ function AttachForm({
       ? isAlreadyAttached(attached, Number(assessmentId), Number(stageId))
       : false;
 
-  const assessmentError = !assessmentId ? "Choose an assessment." : null;
+  const assessmentError = !assessmentId ? "Escolha uma avaliação." : null;
   const stageError = !stageId
-    ? "Choose the stage that sends it."
+    ? "Escolha a etapa que envia a avaliação."
     : duplicate
-      ? "This assessment is already sent at this stage."
+      ? "Esta avaliação já é enviada nesta etapa."
       : null;
 
   const assessmentItems = allAssessments.map((a) => ({
@@ -163,16 +163,16 @@ function AttachForm({
     >
       <DialogHeader className="px-6 pt-6">
         <DialogTitle className="text-lg font-semibold text-slate-900 dark:text-neutral-100">
-          Attach assessment
+          Anexar avaliação
         </DialogTitle>
         <DialogDescription className="text-sm text-slate-600 dark:text-neutral-400">
-          The candidate gets an email with the test as soon as they move into the stage you pick.
+          O candidato recebe um e-mail com o teste assim que passar para a etapa escolhida.
         </DialogDescription>
       </DialogHeader>
 
       <div className="space-y-4 px-6 py-5">
         <FormField
-          label="Assessment"
+          label="Avaliação"
           htmlFor="attach-assessment"
           required
           error={showErrors ? assessmentError : null}
@@ -184,7 +184,7 @@ function AttachForm({
             onValueChange={(v) => setAssessmentId(v ?? "")}
           >
             <SelectTrigger id="attach-assessment" className={selectTriggerCls}>
-              <SelectValue placeholder="Choose an assessment" />
+              <SelectValue placeholder="Escolha uma avaliação" />
             </SelectTrigger>
             <SelectContent>
               {assessmentItems.map((a) => (
@@ -197,7 +197,7 @@ function AttachForm({
         </FormField>
 
         <FormField
-          label="Send when a candidate moves into"
+          label="Enviar quando o candidato passar para"
           htmlFor="attach-stage"
           required
           error={showErrors || duplicate ? stageError : null}
@@ -208,7 +208,7 @@ function AttachForm({
             onValueChange={(v) => setStageId(v ?? "")}
           >
             <SelectTrigger id="attach-stage" className={selectTriggerCls}>
-              <SelectValue placeholder="Choose a stage" />
+              <SelectValue placeholder="Escolha uma etapa" />
             </SelectTrigger>
             <SelectContent>
               {stageItems.map((s) => (
@@ -221,9 +221,9 @@ function AttachForm({
         </FormField>
 
         <FormField
-          label="Pass mark (%)"
+          label="Nota de corte (%)"
           htmlFor="attach-pass-mark"
-          hint="Candidates scoring below this are flagged as having failed the assessment. You decide whether to reject them."
+          hint="Candidatos com nota abaixo desta são sinalizados como reprovados na avaliação. Você decide se vai reprová-los."
         >
           <Input
             id="attach-pass-mark"
@@ -246,7 +246,7 @@ function AttachForm({
           disabled={isPending}
           className="h-9 px-4 text-sm"
         >
-          Cancel
+          Cancelar
         </Button>
         <Button
           type="submit"
@@ -254,7 +254,7 @@ function AttachForm({
           className="h-9 gap-2 border-none bg-theme px-4 text-sm font-semibold text-white hover:bg-theme-hover"
         >
           {isPending && <Spinner className="size-3.5" />}
-          {isPending ? "Attaching" : "Attach assessment"}
+          {isPending ? "Anexando" : "Anexar avaliação"}
         </Button>
       </DialogFooter>
     </form>
@@ -275,7 +275,7 @@ export function AssessmentsTabView({
 
   const rows = sortByStageOrder(attachedAssessments, stages);
   const titleOf = (id: number) =>
-    allAssessments.find((a) => a.id === id)?.title ?? "Deleted assessment";
+    allAssessments.find((a) => a.id === id)?.title ?? "Avaliação excluída";
 
   const handleAttach = (assessmentId: number, triggerStageId: number, passMark: number) =>
     attachAssessmentMutation.mutate(
@@ -283,9 +283,9 @@ export function AssessmentsTabView({
       {
         onSuccess: () => {
           setIsAttaching(false);
-          toast.success("Assessment attached");
+          toast.success("Avaliação anexada");
         },
-        onError: (error) => toast.error(error.message || "Failed to attach the assessment"),
+        onError: (error) => toast.error(error.message || "Não foi possível anexar a avaliação"),
       },
     );
 
@@ -294,9 +294,9 @@ export function AssessmentsTabView({
     detachAssessmentMutation.mutate(removeTarget.id, {
       onSuccess: () => {
         setRemoveTarget(null);
-        toast.success("Assessment removed");
+        toast.success("Avaliação removida");
       },
-      onError: (error) => toast.error(error.message || "Failed to remove the assessment"),
+      onError: (error) => toast.error(error.message || "Não foi possível remover a avaliação"),
     });
   };
 
@@ -307,7 +307,7 @@ export function AssessmentsTabView({
       className={`h-9 shrink-0 cursor-pointer gap-2 border-none bg-theme px-4 text-sm font-semibold text-white shadow-none hover:bg-theme-hover ${extra}`}
     >
       <HugeiconsIcon icon={PlusSignIcon} className="size-4" strokeWidth={2.5} />
-      Attach assessment
+      Anexar avaliação
     </Button>
   );
 
@@ -316,10 +316,10 @@ export function AssessmentsTabView({
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h2 className="text-lg font-semibold text-slate-900 dark:text-neutral-100">
-            Automated assessments
+            Avaliações automáticas
           </h2>
           <p className="mt-0.5 text-sm text-slate-500 dark:text-neutral-400">
-            Sent to candidates by email when they reach the stage you choose.
+            Enviadas por e-mail aos candidatos quando chegam à etapa escolhida.
           </p>
         </div>
         {isManager && rows.length > 0 && attachButton()}
@@ -350,14 +350,14 @@ export function AssessmentsTabView({
                     </Link>
                   ) : (
                     <p className="text-[15px] font-medium text-slate-500 dark:text-neutral-400">
-                      Deleted assessment
+                      Avaliação excluída
                     </p>
                   )}
                   <p className="mt-1 flex flex-wrap items-center gap-x-2 text-sm text-slate-500 dark:text-neutral-400">
                     <span>
-                      Sent when a candidate moves into{" "}
+                      Enviada quando o candidato passa para{" "}
                       <span className="font-medium text-slate-800 dark:text-neutral-200">
-                        {stage?.name ?? "a removed stage"}
+                        {stage?.name ?? "uma etapa removida"}
                       </span>
                     </span>
                     {meta && (
@@ -373,7 +373,7 @@ export function AssessmentsTabView({
 
                 {isManager && (
                   <RowDeleteButton onClick={() => setRemoveTarget(attachment)}>
-                    Remove
+                    Remover
                   </RowDeleteButton>
                 )}
               </li>
@@ -383,10 +383,10 @@ export function AssessmentsTabView({
       ) : (
         <div className="rounded-lg border border-dashed border-slate-300 bg-white px-6 py-12 text-center dark:border-neutral-700 dark:bg-neutral-900">
           <p className="text-[15px] font-semibold text-slate-900 dark:text-neutral-100">
-            No assessments attached yet
+            Nenhuma avaliação anexada ainda
           </p>
           <p className="mx-auto mt-1 max-w-sm text-sm text-slate-500 dark:text-neutral-400">
-            Attach a test to a stage and every candidate who reaches it receives it automatically.
+            Anexe um teste a uma etapa e todo candidato que chegar a ela o receberá automaticamente.
           </p>
           {isManager && attachButton("mt-4")}
         </div>
@@ -409,17 +409,17 @@ export function AssessmentsTabView({
 
       <ConfirmDeleteDialog
         open={removeTarget !== null}
-        title="Remove this assessment?"
+        title="Remover esta avaliação?"
         description={
           <>
             <ConfirmDeleteName>
               {removeTarget ? titleOf(removeTarget.assessmentId) : ""}
             </ConfirmDeleteName>{" "}
-            will no longer be sent automatically. Results from candidates who already took it are kept.
+            não será mais enviada automaticamente. Os resultados de candidatos que já fizeram a avaliação serão mantidos.
           </>
         }
-        confirmLabel="Remove"
-        pendingLabel="Removing"
+        confirmLabel="Remover"
+        pendingLabel="Removendo"
         isPending={detachAssessmentMutation.isPending}
         onClose={() => setRemoveTarget(null)}
         onConfirm={handleRemove}

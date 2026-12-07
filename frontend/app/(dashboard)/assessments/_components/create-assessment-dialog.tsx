@@ -37,7 +37,7 @@ export function CreateAssessmentDialog({ open, onOpenChange }: CreateAssessmentD
 
   const handleContinue = () => {
     if (!title.trim()) {
-      toast.warning("Assessment title is required.");
+      toast.warning("O título da avaliação é obrigatório.");
       return;
     }
 
@@ -45,12 +45,12 @@ export function CreateAssessmentDialog({ open, onOpenChange }: CreateAssessmentD
       { title: title.trim(), description: description.trim() || null, timeLimit: Number(timeLimit) || 120 },
       {
         onSuccess: ({ data }) => {
-          toast.success("Assessment created");
+          toast.success("Avaliação criada");
           onOpenChange(false);
           reset();
           router.push(`/assessments/${data.id}`);
         },
-        onError: (error) => toast.error(error.message || "Failed to create assessment"),
+        onError: (error) => toast.error(error.message || "Não foi possível criar a avaliação"),
       },
     );
   };
@@ -59,30 +59,30 @@ export function CreateAssessmentDialog({ open, onOpenChange }: CreateAssessmentD
     <Dialog open={open} onOpenChange={handleOpenChange}>
       <DialogContent className="max-w-md gap-5 border-slate-200 bg-white p-6 dark:border-neutral-800 dark:bg-neutral-900">
         <DialogHeader>
-          <DialogTitle className="text-base font-semibold text-slate-900 dark:text-neutral-100">New assessment</DialogTitle>
-          <DialogDescription>Add the basics, then continue to build the questions.</DialogDescription>
+          <DialogTitle className="text-base font-semibold text-slate-900 dark:text-neutral-100">Nova avaliação</DialogTitle>
+          <DialogDescription>Preencha o básico e continue para montar as perguntas.</DialogDescription>
         </DialogHeader>
 
         <div className="space-y-4">
           <div>
-            <Label className="mb-1.5 block text-sm font-medium text-slate-700 dark:text-neutral-300">Assessment title</Label>
-            <Input autoFocus value={title} onChange={(event) => setTitle(event.target.value)} placeholder="e.g. Frontend Developer Assessment" className="h-10 rounded-md border-slate-200 bg-slate-50 shadow-none focus-visible:ring-0 focus-visible:border-theme dark:border-neutral-700 dark:bg-neutral-950" />
+            <Label className="mb-1.5 block text-sm font-medium text-slate-700 dark:text-neutral-300">Título da avaliação</Label>
+            <Input autoFocus value={title} onChange={(event) => setTitle(event.target.value)} placeholder="Ex.: Avaliação de Atendimento ao Cliente" className="h-10 rounded-md border-slate-200 bg-slate-50 shadow-none focus-visible:ring-0 focus-visible:border-theme dark:border-neutral-700 dark:bg-neutral-950" />
           </div>
           <div>
-            <Label className="mb-1.5 block text-sm font-medium text-slate-700 dark:text-neutral-300">Description <span className="font-normal text-slate-400">(optional)</span></Label>
-            <Textarea value={description} onChange={(event) => setDescription(event.target.value)} placeholder="What should this assessment evaluate?" rows={3} className="resize-y border-slate-200 bg-slate-50 shadow-none dark:border-neutral-700 dark:bg-neutral-950" />
+            <Label className="mb-1.5 block text-sm font-medium text-slate-700 dark:text-neutral-300">Descrição <span className="font-normal text-slate-400">(opcional)</span></Label>
+            <Textarea value={description} onChange={(event) => setDescription(event.target.value)} placeholder="O que esta avaliação deve avaliar?" rows={3} className="resize-y border-slate-200 bg-slate-50 shadow-none dark:border-neutral-700 dark:bg-neutral-950" />
           </div>
           <div className="w-44">
-            <Label className="mb-1.5 block text-sm font-medium text-slate-700 dark:text-neutral-300">Time limit (minutes)</Label>
+            <Label className="mb-1.5 block text-sm font-medium text-slate-700 dark:text-neutral-300">Tempo limite (minutos)</Label>
             <Input type="number" min="1" value={timeLimit} onChange={(event) => setTimeLimit(event.target.value)} className="h-10 rounded-md border-slate-200 bg-slate-50 shadow-none focus-visible:ring-0 focus-visible:border-theme dark:border-neutral-700 dark:bg-neutral-950" />
           </div>
         </div>
 
         <DialogFooter>
-          <Button variant="cancel" onClick={() => handleOpenChange(false)} disabled={createAssessment.isPending} className="h-9">Cancel</Button>
+          <Button variant="cancel" onClick={() => handleOpenChange(false)} disabled={createAssessment.isPending} className="h-9">Cancelar</Button>
           <Button onClick={handleContinue} disabled={createAssessment.isPending} className="h-9 gap-2 bg-theme text-white hover:bg-theme-hover">
             {createAssessment.isPending && <Spinner className="size-3.5" />}
-            {createAssessment.isPending ? "Saving" : "Save and continue"}
+            {createAssessment.isPending ? "Salvando" : "Salvar e continuar"}
           </Button>
         </DialogFooter>
       </DialogContent>

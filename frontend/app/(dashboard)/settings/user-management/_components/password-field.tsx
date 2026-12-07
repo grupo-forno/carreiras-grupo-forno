@@ -12,7 +12,7 @@ async function copyToClipboard(text: string) {
   if (!text) return;
   try {
     await navigator.clipboard.writeText(text);
-    toast.success("Password copied");
+    toast.success("Senha copiada");
   } catch {
     try {
       const ta = document.createElement("textarea");
@@ -24,9 +24,9 @@ async function copyToClipboard(text: string) {
       ta.select();
       document.execCommand("copy");
       document.body.removeChild(ta);
-      toast.success("Password copied");
+      toast.success("Senha copiada");
     } catch {
-      toast.error("Copy failed");
+      toast.error("Não foi possível copiar");
     }
   }
 }
@@ -54,12 +54,12 @@ export function PasswordField({
           autoComplete="new-password"
           value={value}
           onChange={(e) => onChange(e.target.value)}
-          placeholder="Enter the password"
+          placeholder="Informe a senha"
           className={inputCls + " pr-10"}
         />
         <button
           type="button"
-          aria-label={show ? "Hide password" : "Show password"}
+          aria-label={show ? "Ocultar senha" : "Mostrar senha"}
           onClick={() => setShow((s) => !s)}
           className="absolute right-2.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 dark:hover:text-neutral-300"
         >
@@ -76,7 +76,7 @@ export function PasswordField({
             if (revealOnGenerate) setShow(true);
           }}
         >
-          Generate
+          Gerar
         </Button>
         <Button
           type="button"
@@ -86,7 +86,7 @@ export function PasswordField({
           onClick={() => copyToClipboard(value)}
         >
           <HugeiconsIcon icon={Copy01Icon} className="size-4 mr-2" />
-          Copy
+          Copiar
         </Button>
       </div>
     </div>

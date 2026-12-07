@@ -30,7 +30,7 @@ export function FormActions({
         {isPending ? (
           <>
             <Loader2 className="size-4 shrink-0 animate-spin" />
-            <span>Saving…</span>
+            <span>Salvando…</span>
           </>
         ) : (
           <>
@@ -45,7 +45,7 @@ export function FormActions({
         onClick={onCancel}
       >
         <HugeiconsIcon icon={Cancel01Icon} className="size-4" />
-        <span>Cancel</span>
+        <span>Cancelar</span>
       </Button>
     </div>
   );

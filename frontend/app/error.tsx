@@ -26,8 +26,8 @@ export default function GlobalError({
             gap: "16px",
           }}
         >
-          <h2>Something went wrong</h2>
-          <button onClick={reset}>Try again</button>
+          <h2>Algo deu errado</h2>
+          <button onClick={reset}>Tentar novamente</button>
         </div>
       </body>
     </html>

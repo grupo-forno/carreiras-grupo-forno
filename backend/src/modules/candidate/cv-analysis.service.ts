@@ -513,7 +513,7 @@ export const cvAnalysisService = {
     logger.info(`[CV Analysis] Job has ${jobSkillRows.length} required skills`);
 
     const pdfBuffer = await r2Service.getResume(resumeKey);
-    if (!pdfBuffer) throw new Error("The CV file could not be found in storage");
+    if (!pdfBuffer) throw new Error("O arquivo do currículo não foi encontrado no armazenamento");
 
     logger.info(`[CV Analysis] PDF downloaded (${pdfBuffer.length} bytes)`);
 

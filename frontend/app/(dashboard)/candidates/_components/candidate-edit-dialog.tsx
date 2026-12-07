@@ -50,10 +50,10 @@ export function CandidateEditDialog({ candidate, onClose }: CandidateEditDialogP
                 { id: candidate.id, formData: buildUpdateFormData(formData) },
                 {
                   onSuccess: () => {
-                    toast.success("Candidate updated");
+                    toast.success("Candidato atualizado");
                     onClose();
                   },
-                  onError: (error) => toast.error(error.message || "Failed to update the candidate"),
+                  onError: (error) => toast.error(error.message || "Falha ao atualizar o candidato"),
                 },
               )
             }
@@ -86,14 +86,14 @@ function EditForm({
     <>
         <DialogHeader>
           <DialogTitle className="text-[17px] font-semibold text-slate-900 dark:text-neutral-100">
-            Edit Candidate
+            Editar candidato
           </DialogTitle>
         </DialogHeader>
 
         <div className="grid grid-cols-2 gap-4">
           <div>
             <p className="text-[13px] font-medium text-slate-600 dark:text-neutral-400 mb-1.5">
-              First name
+              Nome
             </p>
             <Input
               value={formData.firstName}
@@ -103,7 +103,7 @@ function EditForm({
           </div>
           <div>
             <p className="text-[13px] font-medium text-slate-600 dark:text-neutral-400 mb-1.5">
-              Last name
+              Sobrenome
             </p>
             <Input
               value={formData.lastName}
@@ -114,7 +114,7 @@ function EditForm({
 
           <div className="col-span-2">
             <p className="text-[13px] font-medium text-slate-600 dark:text-neutral-400 mb-1.5">
-              Email
+              E-mail
             </p>
             <Input
               type="email"
@@ -126,20 +126,20 @@ function EditForm({
 
           <div className="col-span-2">
             <p className="text-[13px] font-medium text-slate-600 dark:text-neutral-400 mb-1.5">
-              Phone
+              Telefone
             </p>
             <Input
               value={formData.phone}
               onChange={(e) => updateField("phone", e.target.value)}
               className={fieldClassName}
-              placeholder="Optional"
+              placeholder="Opcional"
             />
           </div>
 
           <div className="col-span-2">
             <div className="mb-1.5 flex items-center justify-between gap-3">
               <p className="text-[13px] font-medium text-slate-600 dark:text-neutral-400">
-                Upload new CV (PDF)
+                Enviar novo currículo (PDF)
               </p>
               {candidate.hasResume ? (
                 <a
@@ -148,10 +148,10 @@ function EditForm({
                   rel="noopener noreferrer"
                   className="inline-flex items-center text-[12px] font-medium text-theme hover:underline whitespace-nowrap"
                 >
-                  View current CV
+                  Ver currículo atual
                 </a>
               ) : (
-                <p className="text-[12px] text-slate-400">No CV uploaded yet</p>
+                <p className="text-[12px] text-slate-400">Nenhum currículo enviado ainda</p>
               )}
             </div>
             <Input
@@ -163,7 +163,7 @@ function EditForm({
               className={`${fieldClassName} pt-2 file:text-sm`}
             />
             <p className="text-[12px] text-slate-400 mt-1">
-              If uploaded, the existing CV will be replaced.
+              Se enviado, o currículo atual será substituído.
             </p>
           </div>
         </div>
@@ -173,7 +173,7 @@ function EditForm({
             disabled={isPending}
             className="h-9 cursor-pointer rounded-md border-2 border-slate-300 bg-white px-4 text-sm font-medium text-slate-600 shadow-none hover:bg-slate-50 dark:border-neutral-600 dark:bg-neutral-900 dark:text-neutral-300 dark:hover:bg-neutral-800"
           >
-            Cancel
+            Cancelar
           </DialogClose>
           <Button
             onClick={() => onSave(formData)}
@@ -182,7 +182,7 @@ function EditForm({
             style={{ backgroundColor: "var(--theme-color)" }}
           >
             {isPending && <Spinner className="size-3.5" />}
-            {isPending ? "Saving" : "Save changes"}
+            {isPending ? "Salvando" : "Salvar alterações"}
           </Button>
         </DialogFooter>
     </>

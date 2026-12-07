@@ -30,7 +30,7 @@ export function RowEditButton({
       {...props}
     >
       <HugeiconsIcon icon={icon} className="size-4" strokeWidth={1.75} />
-      {children ?? "Edit"}
+      {children ?? "Editar"}
     </Button>
   );
 }
@@ -56,7 +56,7 @@ export function RowDeleteButton({
         className="size-4"
         strokeWidth={1.75}
       />
-      {children ?? "Delete"}
+      {children ?? "Excluir"}
     </Button>
   );
 }

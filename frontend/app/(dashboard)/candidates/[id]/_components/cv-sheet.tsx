@@ -29,7 +29,7 @@ export function CvSheet({ open, onOpenChange, candidate }: CvSheetProps) {
       >
         <SheetHeader className="flex-row items-center justify-between gap-3 border-b border-slate-200 px-4 py-3 dark:border-neutral-800">
           <SheetTitle className="truncate text-sm font-semibold text-slate-900 dark:text-neutral-100">
-            {candidate.firstName} {candidate.lastName} CV
+            Currículo de {candidate.firstName} {candidate.lastName}
           </SheetTitle>
           <div className="flex shrink-0 items-center gap-2">
           {candidate.hasResume && (
@@ -43,14 +43,14 @@ export function CvSheet({ open, onOpenChange, candidate }: CvSheetProps) {
               }
               className="h-9 border-none bg-theme px-4 text-sm font-semibold text-white hover:bg-theme-hover"
             >
-              Open in new tab
+              Abrir em nova aba
             </Button>
           )}
           <Button
             type="button"
             variant="ghost"
-            aria-label="Close CV preview"
-            title="Close"
+            aria-label="Fechar pré-visualização do currículo"
+            title="Fechar"
             onClick={() => onOpenChange(false)}
             className="size-9 rounded-full p-0 text-slate-500 hover:bg-slate-100 hover:text-slate-900 dark:text-neutral-400 dark:hover:bg-neutral-800 dark:hover:text-neutral-100"
           >
@@ -70,10 +70,10 @@ export function CvSheet({ open, onOpenChange, candidate }: CvSheetProps) {
             </div>
             <div>
               <p className="text-sm font-semibold text-slate-500 dark:text-neutral-400">
-                No CV uploaded
+                Nenhum currículo enviado
               </p>
               <p className="mt-1 text-xs text-slate-400 dark:text-neutral-500">
-                Upload a PDF from edit candidate.
+                Envie um PDF em Editar candidato.
               </p>
             </div>
           </div>

@@ -27,7 +27,7 @@ export function CopyButton({ text, label, withText = false }: CopyButtonProps) {
       clearTimeout(timer.current);
       timer.current = setTimeout(() => setCopied(false), 2000);
     } catch {
-      toast.error(`Could not copy the ${label}`);
+      toast.error(`Não foi possível copiar o ${label}`);
     }
   };
 
@@ -36,11 +36,11 @@ export function CopyButton({ text, label, withText = false }: CopyButtonProps) {
       type="button"
       variant="cancel"
       onClick={copy}
-      aria-label={copied ? `${label} copied` : `Copy the ${label}`}
+      aria-label={copied ? `${label} copiado` : `Copiar o ${label}`}
       className="h-9 shrink-0 gap-2 px-3 text-sm"
     >
       <HugeiconsIcon icon={copied ? Tick02Icon : Copy01Icon} className="size-4" strokeWidth={2} />
-      {withText && (copied ? "Copied" : "Copy")}
+      {withText && (copied ? "Copiado" : "Copiar")}
     </Button>
   );
 }

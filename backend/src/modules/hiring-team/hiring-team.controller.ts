@@ -6,20 +6,20 @@ import logger from "../../utils/logger";
 import { getErrorCode, getErrorMessage} from "../../utils/error.utils";
 
 const addMemberSchema = z.object({
-  userId: z.number().int().positive("User ID is required"),
+  userId: z.number().int().positive("Informe o usuário"),
 });
 
 export const getHiringTeam = async (req: Request, res: Response) => {
   try {
     const jobId = parseInt((req.params.jobId ?? "").toString());
     if (isNaN(jobId)) {
-      res.status(400).json({ error: "Invalid job ID" });
+      res.status(400).json({ error: "ID de vaga inválido" });
       return;
     }
 
     const job = await jobService.getById(jobId);
     if (!job) {
-      res.status(404).json({ error: "Job not found" });
+      res.status(404).json({ error: "Vaga não encontrada" });
       return;
     }
 
@@ -30,7 +30,7 @@ export const getHiringTeam = async (req: Request, res: Response) => {
     });
   } catch (error) {
     logger.error(`Failed to fetch hiring team for job id=${req.params.jobId}: ${getErrorMessage(error)}`);
-    res.status(500).json({ error: "Failed to fetch hiring team" });
+    res.status(500).json({ error: "Não foi possível carregar a equipe de contratação" });
   }
 };
 
@@ -38,20 +38,20 @@ export const addTeamMember = async (req: Request, res: Response) => {
   try {
     const jobId = parseInt((req.params.jobId ?? "").toString());
     if (isNaN(jobId)) {
-      res.status(400).json({ error: "Invalid job ID" });
+      res.status(400).json({ error: "ID de vaga inválido" });
       return;
     }
 
     const job = await jobService.getById(jobId);
     if (!job) {
-      res.status(404).json({ error: "Job not found" });
+      res.status(404).json({ error: "Vaga não encontrada" });
       return;
     }
 
     const parsed = addMemberSchema.safeParse(req.body);
     if (!parsed.success) {
       res.status(400).json({
-        error: "Validation failed",
+        error: "Dados inválidos",
         details: parsed.error.flatten().fieldErrors,
       });
       return;
@@ -63,7 +63,7 @@ export const addTeamMember = async (req: Request, res: Response) => {
     );
     if (alreadyMember) {
       logger.warn(`Add hiring team member skipped: userId=${parsed.data.userId} is already on jobId=${jobId}`);
-      res.status(409).json({ error: "User is already on the hiring team" });
+      res.status(409).json({ error: "O usuário já está na equipe de contratação" });
       return;
     }
 
@@ -72,11 +72,11 @@ export const addTeamMember = async (req: Request, res: Response) => {
     res.status(201).json({ data: result });
   } catch (error) {
     if (getErrorCode(error) === "23503") {
-      res.status(400).json({ error: "User not found" });
+      res.status(400).json({ error: "Usuário não encontrado" });
       return;
     }
     logger.error(`Failed to add team member to job id=${req.params.jobId} - user ${req.user?.id}: ${getErrorMessage(error)}`);
-    res.status(500).json({ error: "Failed to add team member" });
+    res.status(500).json({ error: "Não foi possível adicionar o membro à equipe" });
   }
 };
 
@@ -85,27 +85,27 @@ export const removeTeamMember = async (req: Request, res: Response) => {
     const jobId = parseInt((req.params.jobId ?? "").toString());
     const userId = parseInt((req.params.userId ?? "").toString());
     if (isNaN(jobId) || isNaN(userId)) {
-      res.status(400).json({ error: "Invalid job ID or user ID" });
+      res.status(400).json({ error: "ID de vaga ou de usuário inválido" });
       return;
     }
 
     const job = await jobService.getById(jobId);
     if (!job) {
-      res.status(404).json({ error: "Job not found" });
+      res.status(404).json({ error: "Vaga não encontrada" });
       return;
     }
 
     if (job.createdBy === userId) {
       logger.warn(`Attempted to remove job creator (userId=${userId}) from hiring team of jobId=${jobId} by user ${req.user?.id}`);
       res.status(403).json({
-        error: "Cannot remove the job creator from the hiring team",
+        error: "Não é possível remover o criador da vaga da equipe de contratação",
       });
       return;
     }
 
     const result = await hiringTeamService.remove(jobId, userId);
     if (!result) {
-      res.status(404).json({ error: "User is not on this job's hiring team" });
+      res.status(404).json({ error: "O usuário não está na equipe de contratação desta vaga" });
       return;
     }
 
@@ -113,6 +113,6 @@ export const removeTeamMember = async (req: Request, res: Response) => {
     res.status(200).json({ data: result });
   } catch (error) {
     logger.error(`Failed to remove team member userId=${req.params.userId} from job id=${req.params.jobId} - user ${req.user?.id}: ${getErrorMessage(error)}`);
-    res.status(500).json({ error: "Failed to remove team member" });
+    res.status(500).json({ error: "Não foi possível remover o membro da equipe" });
   }
 };

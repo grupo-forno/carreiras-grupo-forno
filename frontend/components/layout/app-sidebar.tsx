@@ -20,63 +20,63 @@ import { useRole } from "@/hooks/use-role";
 
 const navMainData = [
   {
-    title: "Overview",
+    title: "Visão geral",
     url: "/",
     icon: Home01Icon,
   },
   {
-    title: "Manage Jobs",
+    title: "Gerenciar vagas",
     url: "/jobs",
     icon: BriefcaseBusinessIcon,
   },
   {
-    title: "Candidates",
+    title: "Candidatos",
     url: "/candidates",
     icon: UsersRoundIcon,
   },
   {
-    title: "Interviews",
+    title: "Entrevistas",
     url: "/interviews",
     icon: CoPresentIcon,
   },
   {
-    title: "Assessments",
+    title: "Avaliações",
     url: "/assessments",
     icon: Quiz03Icon,
   },
   {
-    title: "Manage Offers",
+    title: "Gerenciar propostas",
     url: "/offers",
     icon: TelegramIcon,
   },
   {
-    title: "Templates",
+    title: "Modelos",
     url: "/templates",
     icon: Layout03Icon,
   },
   {
-    title: "Settings",
+    title: "Configurações",
     url: "/settings",
     icon: Settings02Icon,
     items: [
       {
-        title: "General",
+        title: "Geral",
         url: "/settings/general",
       },
       {
-        title: "Profile",
+        title: "Perfil",
         url: "/settings/profile",
       },
       {
-        title: "Careers Page",
+        title: "Página de vagas",
         url: "/settings/careers-page",
       },
       {
-        title: "User Management",
+        title: "Usuários",
         url: "/settings/user-management",
       },
       {
-        title: "Integrations",
+        title: "Integrações",
         url: "/settings/integrations",
       },
     ],

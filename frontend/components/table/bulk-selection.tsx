@@ -109,7 +109,7 @@ export function BulkSelectHeaderCell({
   return (
     <TableHead className={cn("h-10 w-11 px-4", className)}>
       <Checkbox
-        aria-label="Select visible rows"
+        aria-label="Selecionar linhas visíveis"
         checked={checked}
         indeterminate={indeterminate}
         disabled={disabled}
@@ -135,7 +135,7 @@ export function BulkSelectRowCell({
       onClick={(event) => event.stopPropagation()}
     >
       <Checkbox
-        aria-label="Select row"
+        aria-label="Selecionar linha"
         checked={checked}
         onCheckedChange={onCheckedChange}
         className={SELECT_BOX}
@@ -166,7 +166,7 @@ export function BulkSelectionBar({
       <div className="flex items-center gap-2.5 text-sm font-semibold text-slate-800 dark:text-neutral-100">
         <span>
           {selectedCount} {label}
-          {selectedCount === 1 ? "" : "s"} selected
+          {selectedCount === 1 ? "" : "s"} {/* ponytail: gênero pelo final do rótulo (vaga, proposta = feminino) */}{(label.endsWith("a") ? "selecionada" : "selecionado") + (selectedCount === 1 ? "" : "s")}
         </span>
         <Button
           type="button"
@@ -178,7 +178,7 @@ export function BulkSelectionBar({
           )}
         >
           <XIcon className="size-3.5" />
-          Clear
+          Limpar
         </Button>
       </div>
       <div className="flex items-center gap-2">
@@ -192,7 +192,7 @@ export function BulkSelectionBar({
             className={cn(BULK_BAR_BUTTON, "cursor-pointer gap-1.5")}
           >
             <Trash2Icon className="size-3.5" />
-            {isDeleting ? "Deleting..." : "Delete selected"}
+            {isDeleting ? "Excluindo..." : "Excluir selecionados"}
           </Button>
         ) : null}
       </div>

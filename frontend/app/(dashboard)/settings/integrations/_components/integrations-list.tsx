@@ -30,16 +30,16 @@ export function IntegrationsList({ initialStatus }: { initialStatus: Integration
       onSuccess: (res) => {
         window.location.href = res.data.url;
       },
-      onError: () => toast.error("Couldn't start the Google connection. Try again."),
+      onError: () => toast.error("Não foi possível iniciar a conexão com o Google. Tente novamente."),
     });
 
   const handleDisconnect = () =>
     disconnect.mutate(undefined, {
       onSuccess: () => {
         setConfirmDisconnect(false);
-        toast.success("Google Meet disconnected");
+        toast.success("Google Meet desconectado");
       },
-      onError: () => toast.error("Couldn't disconnect. Try again."),
+      onError: () => toast.error("Não foi possível desconectar. Tente novamente."),
     });
 
   if (status.isError && !statuses) {
@@ -49,10 +49,10 @@ export function IntegrationsList({ initialStatus }: { initialStatus: Integration
         className="flex flex-wrap items-center justify-between gap-3 rounded-lg border border-red-300 bg-red-50 px-5 py-4 dark:border-red-900/50 dark:bg-red-950/25"
       >
         <p className="text-sm font-medium text-red-800 dark:text-red-300">
-          Could not load your connections.
+          Não foi possível carregar suas conexões.
         </p>
         <Button variant="cancel" className="h-8 px-3 text-sm" onClick={() => status.refetch()}>
-          Try again
+          Tentar novamente
         </Button>
       </div>
     );
@@ -61,9 +61,9 @@ export function IntegrationsList({ initialStatus }: { initialStatus: Integration
   return (
     <section className="overflow-hidden rounded-lg border border-slate-300 bg-white dark:border-neutral-700 dark:bg-neutral-900">
       <header className="border-b border-slate-300 px-5 py-4 sm:px-6 dark:border-neutral-700">
-        <h2 className="text-base font-semibold text-slate-900 dark:text-neutral-100">Video meetings</h2>
+        <h2 className="text-base font-semibold text-slate-900 dark:text-neutral-100">Reuniões por vídeo</h2>
         <p className="mt-1 text-sm text-slate-600 dark:text-neutral-400">
-Apps that create a meeting link for each interview you schedule.
+Aplicativos que criam um link de reunião para cada entrevista que você agenda.
         </p>
       </header>
 
@@ -86,17 +86,17 @@ Apps that create a meeting link for each interview you schedule.
 
       <ConfirmDeleteDialog
         open={confirmDisconnect}
-        title="Disconnect Google Meet?"
+        title="Desconectar o Google Meet?"
         description={
           <>
-            <ConfirmDeleteName>{google.accountEmail ?? "Your Google account"}</ConfirmDeleteName>{" "}
-            will no longer be able to create meeting links, and you won&apos;t be picked as an
-            interviewer for new Google Meet interviews. Links already sent keep working, but their
-            calendar events can&apos;t be cancelled from here.
+            <ConfirmDeleteName>{google.accountEmail ?? "Sua conta do Google"}</ConfirmDeleteName>{" "}
+            não poderá mais criar links de reunião, e você não será escolhido como
+            entrevistador de novas entrevistas no Google Meet. Os links já enviados continuam funcionando, mas os
+            eventos da agenda não podem ser cancelados por aqui.
           </>
         }
-        confirmLabel="Disconnect"
-        pendingLabel="Disconnecting"
+        confirmLabel="Desconectar"
+        pendingLabel="Desconectando…"
         isPending={disconnect.isPending}
         onClose={() => setConfirmDisconnect(false)}
         onConfirm={handleDisconnect}

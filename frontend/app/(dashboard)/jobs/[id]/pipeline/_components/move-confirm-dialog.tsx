@@ -18,28 +18,28 @@ export function MoveConfirmDialog({ pending, onClose, onConfirm }: MoveConfirmDi
   return (
     <ConfirmDeleteDialog
       open={pending !== null}
-      title={pending ? many ? `Move ${count} candidates to ${pending.stage.name}?` : `Move to ${pending.stage.name}?` : ""}
+      title={pending ? many ? `Mover ${count} candidatos para ${pending.stage.name}?` : `Mover para ${pending.stage.name}?` : ""}
       description={
         pending && (
           <>
-            Moving{" "}
+            Mover{" "}
             <ConfirmDeleteName>
-              {many ? `${count} candidates` : fullName(pending.candidates[0])}
+              {many ? `${count} candidatos` : fullName(pending.candidates[0])}
             </ConfirmDeleteName>{" "}
-            here
+            para esta etapa
             {pending.effects.createsOffer &&
-              (many ? " creates an offer draft for each of them" : " creates an offer draft for them")}
-            {pending.effects.createsOffer && pending.effects.sendsAssessment && " and"}
+              (many ? " cria um rascunho de proposta para cada um" : " cria um rascunho de proposta")}
+            {pending.effects.createsOffer && pending.effects.sendsAssessment && " e"}
             {pending.effects.sendsAssessment &&
               (many
-                ? " emails each of them the assessment for this stage"
-                : " emails them the assessment for this stage")}
-            . You can&apos;t undo the email.
+                ? " envia por e-mail a avaliação desta etapa a cada um"
+                : " envia por e-mail a avaliação desta etapa")}
+            . Não é possível desfazer o envio do e-mail.
           </>
         )
       }
-      confirmLabel="Move"
-      pendingLabel="Moving"
+      confirmLabel="Mover"
+      pendingLabel="Movendo"
       confirmClassName="bg-theme hover:bg-theme-hover"
       onClose={onClose}
       onConfirm={onConfirm}

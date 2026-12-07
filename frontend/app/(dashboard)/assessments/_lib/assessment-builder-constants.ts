@@ -1,8 +1,8 @@
 import { AnswerOption } from "./assessment-builder-types";
 
 export const TRUE_FALSE_OPTIONS: AnswerOption[] = [
-  { id: -1, text: "True", isCorrect: false },
-  { id: -2, text: "False", isCorrect: false },
+  { id: -1, text: "Verdadeiro", isCorrect: false },
+  { id: -2, text: "Falso", isCorrect: false },
 ];
 
 export const inputCls =

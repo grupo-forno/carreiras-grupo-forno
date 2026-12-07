@@ -51,7 +51,7 @@ export function EmailMessageDialog({
           <dl className="space-y-1.5 border-b border-slate-300 px-5 py-4 dark:border-neutral-700">
             {rows.map((row) => (
               <div key={row.label} className="flex gap-3 text-sm">
-                <dt className="w-16 shrink-0 font-medium text-slate-500 dark:text-neutral-400">
+                <dt className="w-24 shrink-0 font-medium text-slate-500 dark:text-neutral-400">
                   {row.label}
                 </dt>
                 <dd className="min-w-0 break-words text-slate-900 dark:text-neutral-100">
@@ -69,7 +69,7 @@ export function EmailMessageDialog({
             onClick={() => onOpenChange(false)}
             className="h-9 px-4 text-sm"
           >
-            Close
+            Fechar
           </Button>
         </DialogFooter>
       </DialogContent>

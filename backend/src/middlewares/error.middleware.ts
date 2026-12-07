@@ -16,7 +16,7 @@ export const errorMiddleware = (
   if (err instanceof ZodError) {
     logger.warn(`[Error] ${req.method} ${req.path}: validation failed`);
     res.status(400).json({
-      error: "Invalid request",
+      error: "Requisição inválida",
       details: err.issues.map((issue) => ({
         path: issue.path.join("."),
         message: issue.message,
@@ -28,5 +28,5 @@ export const errorMiddleware = (
   logger.error(
     `[Error] ${req.method} ${req.path}: ${err.stack ?? err.message}`,
   );
-  res.status(500).json({ error: "Internal server error" });
+  res.status(500).json({ error: "Erro interno do servidor" });
 };

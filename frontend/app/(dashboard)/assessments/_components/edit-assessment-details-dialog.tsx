@@ -51,13 +51,13 @@ function DetailsForm({
 
   const handleSave = () => {
     const limit = Number(timeLimit);
-    if (!title.trim()) return toast.warning("Assessment title is required.");
+    if (!title.trim()) return toast.warning("O título da avaliação é obrigatório.");
     if (!Number.isInteger(limit) || limit < 1) {
-      return toast.warning("Time limit must be a whole number of minutes.");
+      return toast.warning("O tempo limite deve ser um número inteiro de minutos.");
     }
     const days = Number(linkExpiryDays);
     if (!Number.isInteger(days) || days < 1 || days > 90) {
-      return toast.warning("Link validity must be a whole number of days, from 1 to 90.");
+      return toast.warning("A validade do link deve ser um número inteiro de dias, de 1 a 90.");
     }
     onSave({
       title: title.trim(),
@@ -71,11 +71,11 @@ function DetailsForm({
     <>
       <DialogHeader>
         <DialogTitle className="text-base font-semibold text-slate-900 dark:text-neutral-100">
-          Assessment details
+          Detalhes da avaliação
         </DialogTitle>
         <DialogDescription>
-          Changes here are saved straight away. Question changes still need
-          &ldquo;Update Assessment&rdquo;.
+          As alterações aqui são salvas na hora. As alterações nas perguntas ainda
+          precisam de &ldquo;Salvar alterações&rdquo;.
         </DialogDescription>
       </DialogHeader>
 
@@ -85,14 +85,14 @@ function DetailsForm({
             htmlFor={`${uid}-title`}
             className="mb-1.5 block text-sm font-medium text-slate-700 dark:text-neutral-300"
           >
-            Assessment title
+            Título da avaliação
           </Label>
           <Input
             id={`${uid}-title`}
             autoFocus
             value={title}
             onChange={(e) => setTitle(e.target.value)}
-            placeholder="e.g. Frontend Developer Assessment"
+            placeholder="Ex.: Avaliação de Atendimento ao Cliente"
             className="h-10 rounded-md border-slate-300 bg-gray-100 shadow-none dark:border-neutral-600 dark:bg-neutral-800"
           />
         </div>
@@ -101,14 +101,14 @@ function DetailsForm({
             htmlFor={`${uid}-description`}
             className="mb-1.5 block text-sm font-medium text-slate-700 dark:text-neutral-300"
           >
-            Description{" "}
-            <span className="font-normal text-slate-400">(optional)</span>
+            Descrição{" "}
+            <span className="font-normal text-slate-400">(opcional)</span>
           </Label>
           <Textarea
             id={`${uid}-description`}
             value={description}
             onChange={(e) => setDescription(e.target.value)}
-            placeholder="What should this assessment evaluate?"
+            placeholder="O que esta avaliação deve avaliar?"
             rows={3}
             className="resize-y border-slate-300 bg-gray-100 shadow-none dark:border-neutral-600 dark:bg-neutral-800"
           />
@@ -119,7 +119,7 @@ function DetailsForm({
             htmlFor={`${uid}-time-limit`}
             className="mb-1.5 block text-sm font-medium text-slate-700 dark:text-neutral-300"
           >
-            Time limit (minutes)
+            Tempo limite (minutos)
           </Label>
           <Input
             id={`${uid}-time-limit`}
@@ -135,7 +135,7 @@ function DetailsForm({
             htmlFor={`${uid}-link-expiry`}
             className="mb-1.5 block text-sm font-medium text-slate-700 dark:text-neutral-300"
           >
-            Link valid for (days)
+            Link válido por (dias)
           </Label>
           <Input
             id={`${uid}-link-expiry`}
@@ -157,7 +157,7 @@ function DetailsForm({
           disabled={isPending}
           className="h-9"
         >
-          Cancel
+          Cancelar
         </Button>
         <Button
           onClick={handleSave}
@@ -165,7 +165,7 @@ function DetailsForm({
           className="h-9 gap-2 bg-theme text-white hover:bg-theme-hover"
         >
           {isPending && <Spinner className="size-3.5" />}
-          {isPending ? "Saving" : "Save details"}
+          {isPending ? "Salvando" : "Salvar detalhes"}
         </Button>
       </DialogFooter>
     </>
@@ -187,12 +187,12 @@ export function EditAssessmentDetailsDialog({
       { ...next, description: next.description || null },
       {
         onSuccess: () => {
-          toast.success("Assessment details updated");
+          toast.success("Detalhes da avaliação atualizados");
           onSaved(next);
           onOpenChange(false);
         },
         onError: (error) =>
-          toast.error(error.message || "Failed to update assessment"),
+          toast.error(error.message || "Não foi possível atualizar a avaliação"),
       },
     );
   };

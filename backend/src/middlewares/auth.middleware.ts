@@ -11,7 +11,7 @@ export const authMiddleware = async (
   const authHeader = req.headers.authorization;
 
   if (!authHeader || !authHeader.startsWith("Bearer ")) {
-    res.status(401).json({ error: "Missing or invalid authorization header" });
+    res.status(401).json({ error: "Autorização ausente ou inválida" });
     return;
   }
 
@@ -33,12 +33,12 @@ export const authMiddleware = async (
       logger.warn(
         `[authMiddleware] token rejected (${err.code}): ${err.message}`,
       );
-      res.status(401).json({ error: "Invalid or expired token" });
+      res.status(401).json({ error: "Sessão inválida ou expirada" });
       return;
     }
 
     logger.error("[authMiddleware] unexpected error:", err);
-    res.status(500).json({ error: "Authentication failed" });
+    res.status(500).json({ error: "Falha na autenticação" });
     return;
   }
 

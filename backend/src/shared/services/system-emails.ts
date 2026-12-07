@@ -39,108 +39,108 @@ export interface SystemEmailDefinition {
   bodyHtml: string;
 }
 
-const CANDIDATE = { name: "candidate_name", sample: "Alex Johnson" };
-const JOB = { name: "job_title", sample: "Senior Software Engineer" };
-const COMPANY = { name: "company_name", sample: "OpenATS Inc." };
-const EVENT = { name: "event_name", sample: "Technical interview" };
-const ASSIGNMENT = { name: "assignment_title", sample: "Build a job board" };
-const ASSESSMENT = { name: "assessment_title", sample: "Backend skills test" };
+const CANDIDATE = { name: "candidate_name", sample: "Maria Silva" };
+const JOB = { name: "job_title", sample: "Pizzaiolo" };
+const COMPANY = { name: "company_name", sample: "Forno Paulista" };
+const EVENT = { name: "event_name", sample: "Entrevista com o RH" };
+const ASSIGNMENT = { name: "assignment_title", sample: "Teste prático" };
+const ASSESSMENT = { name: "assessment_title", sample: "Teste de conhecimentos" };
 
 const p = (...lines: string[]) => lines.map((line) => `<p>${line}</p>`).join("");
 
 export const SYSTEM_EMAILS: Record<SystemEmailPurpose, SystemEmailDefinition> = {
   application_received: {
-    label: "Application received",
-    description: "Sent to a candidate as soon as they apply.",
+    label: "Candidatura recebida",
+    description: "Enviado ao candidato assim que ele se candidata.",
     appends: null,
     variables: [CANDIDATE, JOB, COMPANY],
-    subject: "{{job_title}} - Thank you for your application",
+    subject: "{{job_title}} - Recebemos sua candidatura",
     bodyHtml: p(
-      "Hello {{candidate_name}},",
-      "Thank you for applying for <strong>{{job_title}}</strong>. We have your application and will review it carefully.",
-      "If your experience matches what we are looking for, we will contact you about the next steps.",
+      "Olá, {{candidate_name}}!",
+      "Obrigado por se candidatar à vaga de <strong>{{job_title}}</strong>. Recebemos sua candidatura e vamos analisá-la com atenção.",
+      "Se o seu perfil combinar com o que procuramos, entraremos em contato sobre as próximas etapas.",
     ),
   },
   assessment_invite: {
-    label: "Assessment invite",
-    description: "Sent when a candidate reaches a stage that has an assessment.",
-    appends: "The assessment name, the closing date and the “Start the assessment” button.",
+    label: "Convite para avaliação",
+    description: "Enviado quando o candidato chega a uma etapa que tem avaliação.",
+    appends: "O nome da avaliação, o prazo e o botão “Começar a avaliação”.",
     variables: [CANDIDATE, ASSESSMENT, COMPANY],
-    subject: "Assessment Invitation: {{assessment_title}}",
+    subject: "Convite para avaliação: {{assessment_title}}",
     bodyHtml: p(
-      "Hello {{candidate_name}},",
-      "As the next step in your application, please complete this assessment.",
+      "Olá, {{candidate_name}}!",
+      "Como próxima etapa da sua candidatura, pedimos que você responda a esta avaliação.",
     ),
   },
   assessment_completed: {
-    label: "Assessment completed",
+    label: "Avaliação concluída",
     description:
-      "Sent when a candidate hands in an assessment. One submitted automatically, for example when time runs out, gets a fixed message instead.",
+      "Enviado quando o candidato entrega uma avaliação. Se ela for entregue automaticamente (por exemplo, quando o tempo acaba), vai uma mensagem fixa no lugar desta.",
     appends: null,
     variables: [CANDIDATE, ASSESSMENT, COMPANY],
-    subject: "Assessment Completed: {{assessment_title}}",
+    subject: "Avaliação concluída: {{assessment_title}}",
     bodyHtml: p(
-      "Hello {{candidate_name}},",
-      "Your answers for <strong>{{assessment_title}}</strong> were saved. Thank you for completing it.",
-      "The hiring team will review your result and contact you about the next steps.",
+      "Olá, {{candidate_name}}!",
+      "Suas respostas da avaliação <strong>{{assessment_title}}</strong> foram salvas. Obrigado por respondê-la.",
+      "Nossa equipe vai analisar o resultado e entrar em contato sobre as próximas etapas.",
     ),
   },
   assignment_invite: {
-    label: "Assignment invite",
-    description: "Sent when you send a candidate a take-home assignment.",
-    appends: "The assignment name, the deadline and the “Open the assignment” button.",
+    label: "Convite para atividade",
+    description: "Enviado quando você envia uma atividade para o candidato fazer em casa.",
+    appends: "O nome da atividade, o prazo e o botão “Abrir a atividade”.",
     variables: [CANDIDATE, ASSIGNMENT, COMPANY],
-    subject: "Assignment: {{assignment_title}}",
+    subject: "Atividade: {{assignment_title}}",
     bodyHtml: p(
-      "Hello {{candidate_name}},",
-      "As the next step in your application, we would like you to complete a short take-home assignment. The full brief is on the page below.",
+      "Olá, {{candidate_name}}!",
+      "Como próxima etapa da sua candidatura, gostaríamos que você fizesse uma atividade curta. As instruções completas estão na página abaixo.",
     ),
   },
   interview_slots: {
-    label: "Interview: pick a time",
+    label: "Entrevista: escolher horário",
     description:
-      "Sent when you schedule an interview and let the candidate choose a time. A message typed while scheduling replaces this one for that interview.",
-    appends: "The position, the interview type, the link or address, and the “Choose a time” button.",
+      "Enviado quando você agenda uma entrevista e deixa o candidato escolher o horário. Uma mensagem escrita na hora do agendamento substitui esta, só para aquela entrevista.",
+    appends: "A vaga, o tipo de entrevista, o link ou endereço e o botão “Escolher horário”.",
     variables: [CANDIDATE, EVENT, JOB, COMPANY],
     subject: "{{event_name}} — {{job_title}}",
     bodyHtml: p(
-      "Hello {{candidate_name}},",
-      "We would like to invite you to an interview. Please choose a time that suits you.",
+      "Olá, {{candidate_name}}!",
+      "Gostaríamos de convidar você para uma entrevista. Escolha o horário que for melhor para você.",
     ),
   },
   interview_confirmed: {
-    label: "Interview confirmed",
-    description: "Sent when a candidate picks a time.",
-    appends: "The date, time, duration and address, and the “Join the meeting” button for a video call.",
+    label: "Entrevista confirmada",
+    description: "Enviado quando o candidato escolhe um horário.",
+    appends: "A data, o horário, a duração e o endereço, e o botão “Entrar na reunião” se for por vídeo.",
     variables: [CANDIDATE, EVENT, COMPANY],
-    subject: "Interview Confirmed — {{event_name}}",
+    subject: "Entrevista confirmada — {{event_name}}",
     bodyHtml: p(
-      "Hello {{candidate_name}},",
-      "Your interview <strong>{{event_name}}</strong> is confirmed. Here are the details. If you have any questions, please contact the hiring team.",
+      "Olá, {{candidate_name}}!",
+      "Sua entrevista <strong>{{event_name}}</strong> está confirmada. Os detalhes estão abaixo. Se tiver alguma dúvida, fale com a nossa equipe.",
     ),
   },
   interview_cancelled: {
-    label: "Interview cancelled",
-    description: "Sent when you cancel an interview the candidate had confirmed.",
-    appends: "The date and time that were cancelled.",
+    label: "Entrevista cancelada",
+    description: "Enviado quando você cancela uma entrevista que o candidato já tinha confirmado.",
+    appends: "A data e o horário cancelados.",
     variables: [CANDIDATE, EVENT, COMPANY],
-    subject: "Interview Cancelled — {{event_name}}",
+    subject: "Entrevista cancelada — {{event_name}}",
     bodyHtml: p(
-      "Hello {{candidate_name}},",
-      "Your interview <strong>{{event_name}}</strong> has been cancelled.",
-      "The hiring team will contact you if a new time is arranged. We are sorry for the inconvenience.",
+      "Olá, {{candidate_name}}!",
+      "Sua entrevista <strong>{{event_name}}</strong> foi cancelada.",
+      "Nossa equipe vai entrar em contato se for marcado um novo horário. Pedimos desculpas pelo transtorno.",
     ),
   },
   offer: {
-    label: "Offer",
-    description: "Sent with the link to the offer letter when you send an offer.",
-    appends: "The “Review your offer” button.",
+    label: "Proposta",
+    description: "Enviado com o link da carta-proposta quando você envia uma proposta.",
+    appends: "O botão “Ver a proposta”.",
     variables: [CANDIDATE, JOB, COMPANY],
-    subject: "Offer for {{job_title}}",
+    subject: "Proposta para a vaga de {{job_title}}",
     bodyHtml: p(
-      "Hello {{candidate_name}},",
-      "Congratulations. We are pleased to offer you the position of <strong>{{job_title}}</strong>.",
-      "Please read the offer and accept or decline it on the page below.",
+      "Olá, {{candidate_name}}!",
+      "Parabéns! Temos o prazer de oferecer a você a vaga de <strong>{{job_title}}</strong>.",
+      "Leia a proposta e aceite ou recuse na página abaixo.",
     ),
   },
 };
@@ -220,7 +220,7 @@ export const systemEmailService = {
     if (unknown.length > 0) {
       const names = unknown.map((name) => `{{${name}}}`).join(", ");
       throw new SystemEmailError(
-        `${names} cannot be used in this email. Use one of the variables listed for it.`,
+        `${names} não pode ser usado neste e-mail. Use uma das variáveis listadas para ele.`,
       );
     }
     const values = { ...input, updatedBy, updatedAt: new Date() };

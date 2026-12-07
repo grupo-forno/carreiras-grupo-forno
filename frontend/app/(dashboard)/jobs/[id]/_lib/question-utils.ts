@@ -3,11 +3,11 @@ import type { CustomQuestion } from "@/types";
 export type QuestionType = CustomQuestion["questionType"];
 
 export const QUESTION_TYPES: { value: QuestionType; label: string; hint: string }[] = [
-  { value: "short_answer", label: "Short answer", hint: "A single line of text" },
-  { value: "long_answer", label: "Long answer", hint: "A paragraph of text" },
-  { value: "url", label: "Link (URL)", hint: "A web address, such as a portfolio or GitHub profile" },
-  { value: "radio", label: "Single choice", hint: "Pick one option" },
-  { value: "checkbox", label: "Multiple choice", hint: "Pick any number of options" },
+  { value: "short_answer", label: "Resposta curta", hint: "Uma linha de texto" },
+  { value: "long_answer", label: "Resposta longa", hint: "Um parágrafo de texto" },
+  { value: "url", label: "Link (URL)", hint: "Um endereço da web, como um portfólio ou perfil em rede social" },
+  { value: "radio", label: "Escolha única (ex.: Sim / Não)", hint: "Escolher uma opção. Já vem com Sim / Não, com \"Não\" eliminatório; edite à vontade." },
+  { value: "checkbox", label: "Múltipla escolha", hint: "Escolher quantas opções quiser" },
 ];
 
 export const QUESTION_TYPE_LABELS: Record<QuestionType, string> = Object.fromEntries(
@@ -59,9 +59,9 @@ export interface QuestionErrors {
 export function validateQuestion({ title, type, options }: QuestionDraft): QuestionErrors {
   const errors: QuestionErrors = { optionErrors: {} };
 
-  if (!title.trim()) errors.title = "Write the question.";
+  if (!title.trim()) errors.title = "Escreva a pergunta.";
   else if (title.trim().length > TITLE_MAX) {
-    errors.title = `Keep the question under ${TITLE_MAX} characters.`;
+    errors.title = `Use uma pergunta com no máximo ${TITLE_MAX} caracteres.`;
   }
 
   if (isChoiceType(type)) {
@@ -71,16 +71,16 @@ export function validateQuestion({ title, type, options }: QuestionDraft): Quest
       const value = label.trim();
       if (!value) return;
       if (value.length > OPTION_MAX) {
-        errors.optionErrors[i] = `Keep this under ${OPTION_MAX} characters.`;
+        errors.optionErrors[i] = `Use no máximo ${OPTION_MAX} caracteres.`;
       } else if (seen.has(value.toLowerCase())) {
-        errors.optionErrors[i] = "This option is listed twice.";
+        errors.optionErrors[i] = "Esta opção está repetida.";
       } else {
         seen.add(value.toLowerCase());
         usable += 1;
       }
     });
     if (usable < MIN_OPTIONS) {
-      errors.options = `Add at least ${MIN_OPTIONS} options for people to choose from.`;
+      errors.options = `Adicione pelo menos ${MIN_OPTIONS} opções para os candidatos escolherem.`;
     }
   }
 

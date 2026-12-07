@@ -43,25 +43,25 @@ export function parseCreateUser(body: unknown): Parsed<CreateUserInput> {
 
   const email = text(input.email).toLowerCase();
   if (!EMAIL_PATTERN.test(email)) {
-    return { ok: false, error: "A valid email is required." };
+    return { ok: false, error: "Informe um e-mail válido." };
   }
 
   const firstName = text(input.firstName);
-  if (!firstName) return { ok: false, error: "First name is required." };
+  if (!firstName) return { ok: false, error: "O nome é obrigatório." };
   const lastName = text(input.lastName);
 
   const role = input.role ?? "interviewer";
-  if (!isAppRole(role)) return { ok: false, error: "Unknown role." };
+  if (!isAppRole(role)) return { ok: false, error: "Perfil desconhecido." };
 
   if (input.method !== "invite" && input.method !== "set") {
-    return { ok: false, error: "Choose how the password is set." };
+    return { ok: false, error: "Escolha como a senha será definida." };
   }
 
   if (input.method === "set") {
     if (!isValidPassword(input.password)) {
       return {
         ok: false,
-        error: `Password must be between ${PASSWORD_MIN_LENGTH} and ${PASSWORD_MAX_LENGTH} characters.`,
+        error: `A senha deve ter entre ${PASSWORD_MIN_LENGTH} e ${PASSWORD_MAX_LENGTH} caracteres.`,
       };
     }
     return {
@@ -93,7 +93,7 @@ export function parseUpdateUser(body: unknown): Parsed<UpdateUserInput> {
 
   if (input.firstName !== undefined) {
     const firstName = text(input.firstName);
-    if (!firstName) return { ok: false, error: "First name cannot be empty." };
+    if (!firstName) return { ok: false, error: "O nome não pode ficar vazio." };
     value.firstName = firstName;
   }
 
@@ -102,13 +102,13 @@ export function parseUpdateUser(body: unknown): Parsed<UpdateUserInput> {
   if (input.email !== undefined) {
     const email = text(input.email).toLowerCase();
     if (!EMAIL_PATTERN.test(email)) {
-      return { ok: false, error: "A valid email is required." };
+      return { ok: false, error: "Informe um e-mail válido." };
     }
     value.email = email;
   }
 
   if (input.role !== undefined) {
-    if (!isAppRole(input.role)) return { ok: false, error: "Unknown role." };
+    if (!isAppRole(input.role)) return { ok: false, error: "Perfil desconhecido." };
     value.role = input.role;
   }
 
@@ -125,15 +125,15 @@ export function parseOwnProfile(body: unknown): Parsed<OwnProfileInput> {
   const input = (body ?? {}) as Record<string, unknown>;
 
   const firstName = text(input.firstName);
-  if (!firstName) return { ok: false, error: "First name is required." };
+  if (!firstName) return { ok: false, error: "O nome é obrigatório." };
   // Left out is fine, but anything sent must be text, not cleared by mistake
   if (input.lastName != null && typeof input.lastName !== "string") {
-    return { ok: false, error: "Last name must be text." };
+    return { ok: false, error: "O sobrenome deve ser um texto." };
   }
   const lastName = text(input.lastName);
 
   if (firstName.length > NAME_MAX_LENGTH || lastName.length > NAME_MAX_LENGTH) {
-    return { ok: false, error: `A name can be at most ${NAME_MAX_LENGTH} characters.` };
+    return { ok: false, error: `O nome pode ter no máximo ${NAME_MAX_LENGTH} caracteres.` };
   }
   return { ok: true, value: { firstName, lastName } };
 }
@@ -155,15 +155,15 @@ export function lockoutReason(opts: {
 
   if (target.id === actorId) {
     return change === "deactivate"
-      ? "You cannot deactivate your own account."
-      : "You cannot change your own role.";
+      ? "Você não pode desativar a sua própria conta."
+      : "Você não pode alterar o seu próprio perfil.";
   }
 
   if (
     losesSuperAdmin &&
     activeSuperAdminIds.filter((id) => id !== target.id).length === 0
   ) {
-    return "This is the last active super admin. Make someone else a super admin first.";
+    return "Este é o último administrador ativo. Torne outra pessoa administradora primeiro.";
   }
 
   return null;

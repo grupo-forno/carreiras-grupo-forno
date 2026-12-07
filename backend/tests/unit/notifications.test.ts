@@ -38,7 +38,7 @@ describe("interviewerBookedEmail", () => {
     expect(html).toContain("Asia/Colombo");
     expect(html).toContain("https://meet.google.com/abc-defg-hij");
     expect(html).toContain("https://ats.example.test/candidates/7?section=interviews");
-    expect(html).toContain("45 minutes");
+    expect(html).toContain("45 minutos");
   });
 
   it("escapes what came from people", () => {
@@ -48,9 +48,9 @@ describe("interviewerBookedEmail", () => {
   });
 
   it("says when a virtual interview has no link yet", () => {
-    expect(interviewerBookedEmail({ ...base, meetingUrl: null }).html).toContain("None yet");
+    expect(interviewerBookedEmail({ ...base, meetingUrl: null }).html).toContain("Ainda não tem");
     expect(interviewerBookedEmail({ ...base, meetingUrl: null, eventType: "onsite", location: "HQ" }).html).not.toContain(
-      "None yet",
+      "Ainda não tem",
     );
   });
 });

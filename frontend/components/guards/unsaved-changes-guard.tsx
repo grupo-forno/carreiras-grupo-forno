@@ -55,9 +55,9 @@ export function UnsavedChangesGuard({ when }: { when: boolean }) {
   return (
     <ConfirmDeleteDialog
       open={target !== null}
-      title="Leave without saving?"
-      description="Your changes on this page have not been saved."
-      confirmLabel="Leave"
+      title="Sair sem salvar?"
+      description="As alterações feitas nesta página ainda não foram salvas."
+      confirmLabel="Sair"
       onClose={() => setTarget(null)}
       onConfirm={() => {
         if (target) router.push(target);

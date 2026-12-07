@@ -7,7 +7,7 @@ export function OfferDetails({ offer }: { offer: PublicOfferView }) {
 
   return (
     <>
-      <p className="text-sm font-medium text-slate-500 dark:text-neutral-400">Offer Letter</p>
+      <p className="text-sm font-medium text-slate-500 dark:text-neutral-400">Carta-proposta</p>
 
       <h1 className="mt-4 text-3xl sm:text-[32px] font-semibold text-slate-900 dark:text-neutral-100 leading-tight">
         {offer.jobTitle}
@@ -34,7 +34,7 @@ export function OfferDetails({ offer }: { offer: PublicOfferView }) {
           ))}
           {offer.benefits && (
             <div className="col-span-2">
-              <p className="text-xs font-medium text-slate-500 dark:text-neutral-400">Benefits</p>
+              <p className="text-xs font-medium text-slate-500 dark:text-neutral-400">Benefícios</p>
               <p className="mt-1 text-sm leading-relaxed text-slate-700 dark:text-neutral-300 whitespace-pre-line">
                 {offer.benefits}
               </p>

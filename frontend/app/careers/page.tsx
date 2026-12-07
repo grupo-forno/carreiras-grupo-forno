@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { CareersHeader, CareersJobsList, pageWidth } from "./_components/careers-jobs-list";
+import { CareersFooter, CareersHeader, CareersJobsList, pageWidth } from "./_components/careers-jobs-list";
 import { getCompanyInfo, getPublishedJobs } from "./_lib/careers-api";
 import { careersMetadata } from "./_lib/job-seo";
 
@@ -28,12 +28,13 @@ export default async function CareersIndexPage() {
           <CareersHeader brand={brand} />
           <div className={`${pageWidth} py-16 text-center`}>
             <p className="text-[15px] font-semibold text-slate-900 dark:text-neutral-100">
-              No open roles right now
+              Nenhuma vaga aberta no momento
             </p>
             <p className="mt-1 text-sm text-slate-500 dark:text-neutral-400">
-              New roles are posted here as they open. Please check back soon.
+              Novas vagas aparecem aqui assim que abrem. Volte em breve.
             </p>
           </div>
+          <CareersFooter brand={brand} />
         </>
       ) : (
         <CareersJobsList jobs={jobs} brand={brand} />

@@ -48,10 +48,10 @@ function AttachForm({
 
   const taken = (id: number) => attached.some((a) => a.triggerStageId === id);
   const assignmentItems = assignments.map((a) => ({ value: String(a.id), label: a.title }));
-  const stageItems = stages.map((s) => ({ value: String(s.id), label: taken(s.id) ? `${s.name} (already sends one)` : s.name }));
+  const stageItems = stages.map((s) => ({ value: String(s.id), label: taken(s.id) ? `${s.name} (já envia uma atividade)` : s.name }));
 
-  const assignmentError = !assignmentId ? "Choose an assignment." : null;
-  const stageError = !stageId ? "Choose the stage that sends it." : taken(Number(stageId)) ? "This stage already sends an assignment." : null;
+  const assignmentError = !assignmentId ? "Escolha uma atividade." : null;
+  const stageError = !stageId ? "Escolha a etapa que envia a atividade." : taken(Number(stageId)) ? "Esta etapa já envia uma atividade." : null;
 
   return (
     <form
@@ -64,17 +64,17 @@ function AttachForm({
       }}
     >
       <DialogHeader className="px-6 pt-6">
-        <DialogTitle className="text-lg font-semibold text-slate-900 dark:text-neutral-100">Attach assignment</DialogTitle>
+        <DialogTitle className="text-lg font-semibold text-slate-900 dark:text-neutral-100">Anexar atividade</DialogTitle>
         <DialogDescription className="text-sm text-slate-600 dark:text-neutral-400">
-          The candidate gets an email with the assignment as soon as they move into the stage you pick.
+          O candidato recebe um e-mail com a atividade assim que passar para a etapa escolhida.
         </DialogDescription>
       </DialogHeader>
 
       <div className="space-y-4 px-6 py-5">
-        <FormField label="Assignment" htmlFor="attach-assignment" required error={showErrors ? assignmentError : null}>
+        <FormField label="Atividade" htmlFor="attach-assignment" required error={showErrors ? assignmentError : null}>
           <Select items={assignmentItems} value={assignmentId || null} onValueChange={(v) => setAssignmentId(v ?? "")}>
             <SelectTrigger id="attach-assignment" className={selectTriggerCls}>
-              <SelectValue placeholder="Choose an assignment" />
+              <SelectValue placeholder="Escolha uma atividade" />
             </SelectTrigger>
             <SelectContent>
               {assignmentItems.map((a) => (
@@ -86,10 +86,10 @@ function AttachForm({
           </Select>
         </FormField>
 
-        <FormField label="Send when a candidate moves into" htmlFor="attach-assignment-stage" required error={showErrors ? stageError : null}>
+        <FormField label="Enviar quando o candidato passar para" htmlFor="attach-assignment-stage" required error={showErrors ? stageError : null}>
           <Select items={stageItems} value={stageId || null} onValueChange={(v) => setStageId(v ?? "")}>
             <SelectTrigger id="attach-assignment-stage" className={selectTriggerCls}>
-              <SelectValue placeholder="Choose a stage" />
+              <SelectValue placeholder="Escolha uma etapa" />
             </SelectTrigger>
             <SelectContent>
               {stageItems.map((s) => (
@@ -104,7 +104,7 @@ function AttachForm({
 
       <DialogFooter className="border-t border-slate-300 bg-slate-50 px-6 py-4 dark:border-neutral-700 dark:bg-neutral-950/50">
         <Button type="button" variant="cancel" onClick={onCancel} disabled={isPending} className="h-9 px-4 text-sm">
-          Cancel
+          Cancelar
         </Button>
         <Button
           type="submit"
@@ -112,7 +112,7 @@ function AttachForm({
           className="h-9 gap-2 border-none bg-theme px-4 text-sm font-semibold text-white hover:bg-theme-hover"
         >
           {isPending && <Spinner className="size-3.5" />}
-          {isPending ? "Attaching" : "Attach assignment"}
+          {isPending ? "Anexando" : "Anexar atividade"}
         </Button>
       </DialogFooter>
     </form>
@@ -134,7 +134,7 @@ export function AssignmentsAutomation({ jobId }: { jobId: number }) {
 
   const all = allData?.data ?? [];
   const rows = sortByStageOrder(attachedData?.data ?? [], stages);
-  const titleOf = (id: number) => all.find((a) => a.id === id)?.title ?? "Deleted assignment";
+  const titleOf = (id: number) => all.find((a) => a.id === id)?.title ?? "Atividade excluída";
 
   const handleAttach = (assignmentId: number, triggerStageId: number) =>
     attach.mutate(
@@ -142,9 +142,9 @@ export function AssignmentsAutomation({ jobId }: { jobId: number }) {
       {
         onSuccess: () => {
           setIsAttaching(false);
-          toast.success("Assignment attached");
+          toast.success("Atividade anexada");
         },
-        onError: (error) => toast.error(error.message || "Failed to attach the assignment"),
+        onError: (error) => toast.error(error.message || "Não foi possível anexar a atividade"),
       },
     );
 
@@ -153,9 +153,9 @@ export function AssignmentsAutomation({ jobId }: { jobId: number }) {
     detach.mutate(removeTarget.id, {
       onSuccess: () => {
         setRemoveTarget(null);
-        toast.success("Assignment removed");
+        toast.success("Atividade removida");
       },
-      onError: (error) => toast.error(error.message || "Failed to remove the assignment"),
+      onError: (error) => toast.error(error.message || "Não foi possível remover a atividade"),
     });
   };
 
@@ -166,7 +166,7 @@ export function AssignmentsAutomation({ jobId }: { jobId: number }) {
       className={`h-9 shrink-0 cursor-pointer gap-2 border-none bg-theme px-4 text-sm font-semibold text-white shadow-none hover:bg-theme-hover ${extra}`}
     >
       <HugeiconsIcon icon={PlusSignIcon} className="size-4" strokeWidth={2.5} />
-      Attach assignment
+      Anexar atividade
     </Button>
   );
 
@@ -174,9 +174,9 @@ export function AssignmentsAutomation({ jobId }: { jobId: number }) {
     <div className="flex flex-col gap-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 className="text-lg font-semibold text-slate-900 dark:text-neutral-100">Automated assignments</h2>
+          <h2 className="text-lg font-semibold text-slate-900 dark:text-neutral-100">Atividades automáticas</h2>
           <p className="mt-0.5 text-sm text-slate-500 dark:text-neutral-400">
-            Take-home tasks sent by email when candidates reach the stage you choose.
+            Atividades para fazer em casa, enviadas por e-mail quando os candidatos chegam à etapa escolhida.
           </p>
         </div>
         {isManager && rows.length > 0 && attachButton()}
@@ -204,29 +204,29 @@ export function AssignmentsAutomation({ jobId }: { jobId: number }) {
                       {assignment.title}
                     </Link>
                   ) : (
-                    <p className="text-[15px] font-medium text-slate-500 dark:text-neutral-400">Deleted assignment</p>
+                    <p className="text-[15px] font-medium text-slate-500 dark:text-neutral-400">Atividade excluída</p>
                   )}
                   <p className="mt-1 text-sm text-slate-500 dark:text-neutral-400">
-                    Sent when a candidate moves into{" "}
-                    <span className="font-medium text-slate-800 dark:text-neutral-200">{stage?.name ?? "a removed stage"}</span>
+                    Enviada quando o candidato passa para{" "}
+                    <span className="font-medium text-slate-800 dark:text-neutral-200">{stage?.name ?? "uma etapa removida"}</span>
                     {assignment && (
                       <>
                         {" · "}
-                        {assignment.dueDays} {assignment.dueDays === 1 ? "day" : "days"} to hand in
+                        {assignment.dueDays} {assignment.dueDays === 1 ? "dia" : "dias"} para entregar
                       </>
                     )}
                   </p>
                 </div>
-                {isManager && <RowDeleteButton onClick={() => setRemoveTarget(attachment)}>Remove</RowDeleteButton>}
+                {isManager && <RowDeleteButton onClick={() => setRemoveTarget(attachment)}>Remover</RowDeleteButton>}
               </li>
             );
           })}
         </ul>
       ) : (
         <div className="rounded-lg border border-dashed border-slate-300 bg-white px-6 py-12 text-center dark:border-neutral-700 dark:bg-neutral-900">
-          <p className="text-[15px] font-semibold text-slate-900 dark:text-neutral-100">No assignments attached yet</p>
+          <p className="text-[15px] font-semibold text-slate-900 dark:text-neutral-100">Nenhuma atividade anexada ainda</p>
           <p className="mx-auto mt-1 max-w-sm text-sm text-slate-500 dark:text-neutral-400">
-            Attach an assignment to a stage and every candidate who reaches it receives it automatically.
+            Anexe uma atividade a uma etapa e todo candidato que chegar a ela a receberá automaticamente.
           </p>
           {isManager && attachButton("mt-4")}
         </div>
@@ -249,15 +249,15 @@ export function AssignmentsAutomation({ jobId }: { jobId: number }) {
 
       <ConfirmDeleteDialog
         open={removeTarget !== null}
-        title="Remove this assignment?"
+        title="Remover esta atividade?"
         description={
           <>
-            <ConfirmDeleteName>{removeTarget ? titleOf(removeTarget.assignmentId) : ""}</ConfirmDeleteName> will no longer be
-            sent automatically. Assignments already sent, and what candidates handed in, are kept.
+            <ConfirmDeleteName>{removeTarget ? titleOf(removeTarget.assignmentId) : ""}</ConfirmDeleteName> não será mais
+            enviada automaticamente. As atividades já enviadas e o que os candidatos entregaram serão mantidos.
           </>
         }
-        confirmLabel="Remove"
-        pendingLabel="Removing"
+        confirmLabel="Remover"
+        pendingLabel="Removendo"
         isPending={detach.isPending}
         onClose={() => setRemoveTarget(null)}
         onConfirm={handleRemove}

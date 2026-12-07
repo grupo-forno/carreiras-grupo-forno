@@ -10,19 +10,19 @@ type RouteContext = { params: Promise<{ path: string[] }> };
 async function forward(request: NextRequest, context: RouteContext) {
   // Sign-in is by cookie, so another site must not be able to send these
   if (request.headers.get("sec-fetch-site") === "cross-site") {
-    return NextResponse.json({ error: "Forbidden" }, { status: 403 });
+    return NextResponse.json({ error: "Acesso negado" }, { status: 403 });
   }
 
   const { path } = await context.params;
   if (path.some((segment) => segment === "." || segment === "..")) {
-    return NextResponse.json({ error: "Not found" }, { status: 404 });
+    return NextResponse.json({ error: "Não encontrado" }, { status: 404 });
   }
 
   try {
     const token = await getApiToken();
     if (!token) {
       return NextResponse.json(
-        { error: "Your session has ended. Please sign in again.", code: SESSION_EXPIRED },
+        { error: "Sua sessão terminou. Entre novamente.", code: SESSION_EXPIRED },
         { status: 401 },
       );
     }
@@ -51,7 +51,7 @@ async function forward(request: NextRequest, context: RouteContext) {
     });
   } catch (error: unknown) {
     console.error("[api/proxy]", error);
-    return NextResponse.json({ error: "Could not reach the server" }, { status: 502 });
+    return NextResponse.json({ error: "Não foi possível conectar ao servidor" }, { status: 502 });
   }
 }
 

@@ -28,12 +28,12 @@ import FeedbackDialog from "./feedback-dialog";
 import { EditDialog } from "./edit-dialog";
 
 const STATUS_FILTER_OPTIONS = [
-  { value: "all", label: "All Statuses" },
-  { value: "pending_schedule", label: "Awaiting Slot" },
-  { value: "scheduled", label: "Confirmed" },
-  { value: "completed", label: "Completed" },
-  { value: "cancelled", label: "Cancelled" },
-  { value: "expired", label: "No time picked" },
+  { value: "all", label: "Todas as situações" },
+  { value: "pending_schedule", label: "Aguardando horário" },
+  { value: "scheduled", label: "Confirmada" },
+  { value: "completed", label: "Concluída" },
+  { value: "cancelled", label: "Cancelada" },
+  { value: "expired", label: "Sem horário escolhido" },
 ];
 
 export default function InterviewsClient() {
@@ -94,7 +94,7 @@ export default function InterviewsClient() {
       {/* Header */}
       <div className="px-6 pt-4 pb-3 flex items-center justify-between">
         <h1 className="text-2xl font-medium text-slate-900 dark:text-neutral-100 leading-none">
-          Manage Interviews
+          Gerenciar entrevistas
         </h1>
 
         {/* View toggle */}
@@ -108,7 +108,7 @@ export default function InterviewsClient() {
             }`}
           >
             <HugeiconsIcon icon={LeftToRightListBulletIcon} className="size-4" strokeWidth={2} />
-            List
+            Lista
           </button>
           <button
             onClick={() => setView("calendar")}
@@ -119,7 +119,7 @@ export default function InterviewsClient() {
             }`}
           >
             <HugeiconsIcon icon={Calendar03Icon} className="size-4" strokeWidth={2} />
-            Calendar
+            Calendário
           </button>
         </div>
       </div>
@@ -132,7 +132,7 @@ export default function InterviewsClient() {
             className="pointer-events-none absolute left-3 top-1/2 z-10 size-3.5 -translate-y-1/2 text-slate-400 dark:text-neutral-500"
           />
           <Input
-            placeholder="Search candidate or job…"
+            placeholder="Buscar candidato ou vaga…"
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             className={`pl-9 ${inputCls}`}
@@ -141,17 +141,17 @@ export default function InterviewsClient() {
 
         <Select
           items={[
-            { value: "all", label: "All Departments" },
+            { value: "all", label: "Todas as filiais" },
             ...departments.map((d) => ({ value: String(d.id), label: d.name })),
           ]}
           value={departmentFilter}
           onValueChange={(v) => setDepartmentFilter(v ?? "all")}
         >
           <SelectTrigger className="w-40 h-8! bg-gray-100 cursor-pointer dark:bg-neutral-800 border border-slate-300 dark:border-neutral-600 shadow-none rounded-md text-slate-800 dark:text-neutral-200 text-sm focus:ring-0 focus-visible:ring-0 px-3">
-            <SelectValue placeholder="All Departments" />
+            <SelectValue placeholder="Todas as filiais" />
           </SelectTrigger>
           <SelectContent className="rounded-md shadow-lg border-slate-300 dark:border-neutral-700 bg-white dark:bg-neutral-900">
-            <SelectItem value="all">All Departments</SelectItem>
+            <SelectItem value="all">Todas as filiais</SelectItem>
             {departments.map((d) => (
               <SelectItem key={d.id} value={String(d.id)}>
                 {d.name}
@@ -166,7 +166,7 @@ export default function InterviewsClient() {
           onValueChange={(v) => setStatusFilter(v ?? "all")}
         >
           <SelectTrigger className="w-40 h-8! bg-gray-100 cursor-pointer dark:bg-neutral-800 border border-slate-300 dark:border-neutral-600 shadow-none rounded-md text-slate-800 dark:text-neutral-200 text-sm focus:ring-0 focus-visible:ring-0 px-3">
-            <SelectValue placeholder="All Statuses" />
+            <SelectValue placeholder="Todas as situações" />
           </SelectTrigger>
           <SelectContent className="rounded-md shadow-lg border-slate-300 dark:border-neutral-700 bg-white dark:bg-neutral-900">
             {STATUS_FILTER_OPTIONS.map((opt) => (
@@ -187,7 +187,7 @@ export default function InterviewsClient() {
             }}
             className="text-slate-600 cursor-pointer dark:text-neutral-400 font-medium text-sm h-8 px-4 hover:bg-transparent hover:text-slate-900 dark:hover:text-neutral-100 border-none ml-2"
           >
-            Clear All
+            Limpar tudo
           </Button>
         )}
       </div>
@@ -205,10 +205,10 @@ export default function InterviewsClient() {
               />
             </div>
             <p className="text-sm font-semibold text-slate-500 dark:text-neutral-400">
-              No interviews found
+              Nenhuma entrevista encontrada
             </p>
             <p className="text-xs text-slate-400 dark:text-neutral-500 mt-1">
-              Schedule interviews from a candidate&apos;s detail page.
+              Agende entrevistas na página de detalhes do candidato.
             </p>
           </div>
         ) : (

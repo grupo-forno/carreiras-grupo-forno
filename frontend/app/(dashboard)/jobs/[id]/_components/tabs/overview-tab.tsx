@@ -12,7 +12,7 @@ export function OverviewTab({ job, jobLoading }: OverviewTabProps) {
   if (jobLoading) {
     return (
       <p className="text-slate-400 dark:text-neutral-500 text-[15px]">
-        Loading...
+        Carregando...
       </p>
     );
   }
@@ -28,7 +28,7 @@ export function OverviewTab({ job, jobLoading }: OverviewTabProps) {
 
   return (
     <p className="text-slate-400 dark:text-neutral-500 text-[15px]">
-      No description provided.
+      Nenhuma descrição informada.
     </p>
   );
 }

@@ -11,8 +11,8 @@ import type { ChartConfig } from "@/components/ui/chart";
 import { ChartEmpty } from "./chart-empty";
 
 const config = {
-  current: { label: "This period", color: "var(--theme-color)" },
-  previous: { label: "Previous period", color: "var(--color-slate-300)" },
+  current: { label: "Este período", color: "var(--theme-color)" },
+  previous: { label: "Período anterior", color: "var(--color-slate-300)" },
 } satisfies ChartConfig;
 
 /** Width for the longest stage name */
@@ -27,7 +27,7 @@ export function PipelineChart({
   data: { stage: string; current: number; previous: number }[];
 }) {
   if (!data.length || data.every((d) => d.current === 0 && d.previous === 0)) {
-    return <ChartEmpty message="No candidates have moved between stages in this period." />;
+    return <ChartEmpty message="Nenhum candidato mudou de etapa neste período." />;
   }
   // One row per stage
   const height = Math.max(224, data.length * ROW_HEIGHT + 56);

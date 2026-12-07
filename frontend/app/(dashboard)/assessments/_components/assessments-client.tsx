@@ -48,11 +48,11 @@ export default function AssessmentsPageClient({ tab = "assessments" }: { tab?: A
     if (!deleteTarget) return;
     deleteAssessment.mutate(deleteTarget.id, {
       onSuccess: () => {
-        toast.success("Assessment deleted");
+        toast.success("Avaliação excluída");
         setDeleteTarget(null);
       },
       onError: (error) => {
-        toast.error(error.message || "Failed to delete assessment");
+        toast.error(error.message || "Não foi possível excluir a avaliação");
         setDeleteTarget(null);
       },
     });
@@ -84,7 +84,7 @@ export default function AssessmentsPageClient({ tab = "assessments" }: { tab?: A
           setGeneratedLink(url);
 
           if (res.didSendInvite === false) {
-            toast.message("They already have an active link");
+            toast.message("O candidato já tem um link ativo");
           }
         },
       },

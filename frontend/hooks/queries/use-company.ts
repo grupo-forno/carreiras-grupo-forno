@@ -10,7 +10,7 @@ export function useUploadLogo() {
       formData.append("file", file);
       const res = await fetch("/api/upload/logo", { method: "POST", body: formData });
       const json = await res.json().catch(() => null) as { data: { url: string } } | { error?: string } | null;
-      if (!res.ok) throw new Error((json as { error?: string } | null)?.error ?? "Upload failed");
+      if (!res.ok) throw new Error((json as { error?: string } | null)?.error ?? "Não foi possível enviar o arquivo");
       return (json as { data: { url: string } }).data;
     },
     onSuccess: () => {

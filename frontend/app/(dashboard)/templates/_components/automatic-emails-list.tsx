@@ -23,7 +23,7 @@ export function AutomaticEmailsList() {
   if (isError) {
     return (
       <p role="alert" className="px-6 py-10 text-sm text-red-600 dark:text-red-400">
-        Could not load the automatic emails. Reload the page to try again.
+        Não foi possível carregar os e-mails automáticos. Recarregue a página para tentar novamente.
       </p>
     );
   }
@@ -31,8 +31,8 @@ export function AutomaticEmailsList() {
   return (
     <div className="px-6 py-5">
       <p className="max-w-2xl text-sm text-slate-600 dark:text-neutral-400">
-        OpenATS sends these to candidates by itself. You can change the subject and the message of each one.
-        Details such as dates, and buttons such as “Choose a time”, are always added for you.
+        O OpenATS envia estes e-mails aos candidatos automaticamente. Você pode alterar o assunto e a mensagem de cada um.
+        Detalhes como datas e botões como “Escolher um horário” são sempre adicionados para você.
       </p>
 
       <ul className="mt-4 divide-y divide-slate-200 overflow-hidden rounded-md border border-slate-300 dark:divide-neutral-800 dark:border-neutral-700">
@@ -40,7 +40,7 @@ export function AutomaticEmailsList() {
           <li key={email.purpose}>
             <Link
               href={`/templates/automatic/${email.purpose}`}
-              aria-label={`${isManager ? "Edit" : "View"} the “${email.label}” email`}
+              aria-label={`${isManager ? "Editar" : "Ver"} o e-mail “${email.label}”`}
               className="flex items-center gap-4 px-4 py-3.5 outline-none transition-colors hover:bg-slate-50 focus-visible:bg-slate-50 focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-theme dark:hover:bg-neutral-800/60 dark:focus-visible:bg-neutral-800/60"
             >
               <div className="min-w-0 flex-1">
@@ -53,7 +53,7 @@ export function AutomaticEmailsList() {
                         : "border-slate-300 bg-slate-100 text-slate-600 dark:border-neutral-700 dark:bg-neutral-800 dark:text-neutral-300"
                     }`}
                   >
-                    {email.customised ? "Edited" : "Default"}
+                    {email.customised ? "Editado" : "Padrão"}
                   </span>
                 </div>
                 <p className="mt-0.5 text-sm text-slate-600 dark:text-neutral-400">{email.description}</p>

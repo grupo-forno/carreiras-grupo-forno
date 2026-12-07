@@ -34,7 +34,7 @@ async function apiFetch<T>(path: string, options: RequestInit = {}): Promise<T> 
     });
   } catch {
     // No answer at all: offline, or the server is not reachable.
-    throw new ApiError("Could not reach the server", null);
+    throw new ApiError("Não foi possível conectar ao servidor", null);
   }
   if (!res.ok) {
     const err = await res.json().catch(() => ({}));

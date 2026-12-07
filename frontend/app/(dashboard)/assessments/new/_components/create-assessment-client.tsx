@@ -58,7 +58,7 @@ export default function CreateAssessmentPageClient() {
 
   const handleSave = () => {
     if (!assessmentTitle.trim()) {
-      return toast.warning("Assessment title is required.");
+      return toast.warning("O título da avaliação é obrigatório.");
     }
 
     const problem = firstQuestionProblem(questions);
@@ -74,11 +74,11 @@ export default function CreateAssessmentPageClient() {
 
     createAssessment.mutate(payload, {
       onSuccess: () => {
-        toast.success("Assessment successfully created!");
+        toast.success("Avaliação criada com sucesso!");
         router.push("/assessments");
       },
       onError: (error) => {
-        toast.error(error.message || "Failed to create assessment");
+        toast.error(error.message || "Não foi possível criar a avaliação");
       },
     });
   };
@@ -89,9 +89,9 @@ export default function CreateAssessmentPageClient() {
       <UnsavedChangesGuard when={snapshot !== baseline} />
       <header className="flex shrink-0 flex-wrap items-center justify-between gap-x-4 gap-y-3 border-b border-slate-300 px-4 py-4 sm:px-8 dark:border-neutral-700">
         <div className="min-w-0">
-          <p className="text-sm text-slate-600 dark:text-neutral-400">New assessment</p>
+          <p className="text-sm text-slate-600 dark:text-neutral-400">Nova avaliação</p>
           <h1 className="mt-0.5 truncate text-xl font-semibold leading-tight text-slate-900 dark:text-neutral-100">
-            {assessmentTitle.trim() || "Untitled assessment"}
+            {assessmentTitle.trim() || "Avaliação sem título"}
           </h1>
         </div>
 
@@ -101,7 +101,7 @@ export default function CreateAssessmentPageClient() {
             render={<Link href="/assessments" />}
             className="h-9 cursor-pointer px-4 text-sm"
           >
-            Cancel
+            Cancelar
           </Button>
           <Button
             onClick={handleSave}
@@ -109,7 +109,7 @@ export default function CreateAssessmentPageClient() {
             className="h-9 cursor-pointer gap-2 border-none bg-theme px-4 text-sm font-semibold text-white shadow-none hover:bg-theme-hover disabled:opacity-70"
           >
             {createAssessment.isPending && <Loader2 className="size-4 animate-spin" />}
-            {createAssessment.isPending ? "Saving" : "Save assessment"}
+            {createAssessment.isPending ? "Salvando" : "Salvar avaliação"}
           </Button>
         </div>
       </header>

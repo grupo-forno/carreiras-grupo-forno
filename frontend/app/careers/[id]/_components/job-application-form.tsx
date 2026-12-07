@@ -20,6 +20,7 @@ import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 
 import type { JobDetail, CustomQuestion } from "@/types";
 import { formatSalary } from "@/lib/format";
+import { EMPLOYMENT_LABELS } from "../../_lib/careers-utils";
 
 
 type PublicFetchError = Error & { code?: string; status?: number };
@@ -43,14 +44,6 @@ async function publicFetch<T>(
   }
   return body as T;
 }
-
-const EMPLOYMENT_LABELS: Record<string, string> = {
-  full_time: "Full-time",
-  part_time: "Part-time",
-  contract: "Contract",
-  internship: "Internship",
-  freelance: "Freelance",
-};
 
 const fieldInput =
   "h-11 bg-slate-100 dark:bg-neutral-800/60 border border-slate-300 dark:border-neutral-700 rounded-md shadow-none focus-visible:ring-0 text-slate-900 dark:text-neutral-100 placeholder:text-slate-400 dark:placeholder:text-neutral-500";
@@ -111,12 +104,12 @@ export function JobApplicationForm({
       });
       if (!res.ok) {
         const err = await res.json().catch(() => ({}));
-        throw new Error((err as { error?: string }).error ?? "Upload failed");
+        throw new Error((err as { error?: string }).error ?? "Falha no envio do arquivo");
       }
       const data = (await res.json()) as { data: { uploadId: string } };
       setResumeUploadId(data.data.uploadId);
     } catch (e: unknown) {
-      setResumeError(e instanceof Error ? e.message : "Upload failed");
+      setResumeError(e instanceof Error ? e.message : "Falha no envio do arquivo");
       setResumeFile(null);
     } finally {
       setResumeUploading(false);
@@ -136,7 +129,7 @@ export function JobApplicationForm({
         !answers[q.id]?.optionIds?.length,
     );
     if (unanswered) {
-      setSubmitError(`Please answer "${unanswered.title}"`);
+      setSubmitError(`Responda: "${unanswered.title}"`);
       return;
     }
 
@@ -172,19 +165,19 @@ export function JobApplicationForm({
       if (err.code === "DUPLICATE_APPLICATION") {
         setEmailError(
           err.message ||
-            "This email has already been used to apply for this job.",
+            "Este e-mail já foi usado para se candidatar a esta vaga.",
         );
       } else if (err.code === "RESUME_UPLOAD_INVALID") {
         // Upload expired, ask for the file again
         setResumeUploadId(null);
         setResumeFile(null);
-        setResumeError(err.message || "Your CV upload has expired. Please upload it again.");
-        setSubmitError("Please upload your CV again, then submit.");
+        setResumeError(err.message || "O envio do seu currículo expirou. Envie o arquivo novamente.");
+        setSubmitError("Envie o currículo novamente e depois clique em enviar.");
       } else {
         setSubmitError(
           err instanceof Error
             ? err.message
-            : "Failed to submit. Please try again.",
+            : "Não foi possível enviar. Tente novamente.",
         );
       }
     } finally {
@@ -208,7 +201,7 @@ export function JobApplicationForm({
           href="/careers"
           className="text-slate-500 dark:text-neutral-400 hover:text-slate-800 dark:hover:text-neutral-200 text-sm font-medium transition-colors"
         >
-          Careers
+          Vagas
         </Link>
 
         <h1 className="mt-6 text-3xl sm:text-[32px] font-semibold text-slate-900 dark:text-neutral-100 leading-tight">
@@ -228,9 +221,9 @@ export function JobApplicationForm({
               .getElementById("apply-form")
               ?.scrollIntoView({ behavior: "smooth" })
           }
-          className="mt-6 inline-flex items-center gap-2 rounded-full bg-neutral-900 hover:bg-neutral-700 dark:bg-neutral-100 dark:text-neutral-900 dark:hover:bg-neutral-300 text-white px-5 h-10 shadow-none font-medium text-sm w-fit"
+          className="mt-6 inline-flex items-center gap-2 rounded-full bg-theme hover:bg-theme-hover text-white px-5 h-10 shadow-none font-medium text-sm w-fit"
         >
-          Apply
+          Candidatar-se
           <HugeiconsIcon icon={ArrowDown02Icon} className="size-4" />
         </Button>
 
@@ -244,30 +237,30 @@ export function JobApplicationForm({
 
         <div id="apply-form" className="mt-16">
           <h2 className="text-xl font-semibold text-slate-900 dark:text-neutral-100 mb-8">
-            Apply for this role
+            Candidate-se a esta vaga
           </h2>
 
           {submitted ? (
             <p className="rounded-md bg-slate-100 dark:bg-neutral-800/60 px-4 py-3 text-sm text-slate-700 dark:text-neutral-300">
-              Application submitted successfully.
+              Candidatura enviada com sucesso! Você receberá a confirmação por e-mail.
             </p>
           ) : (
             <form className="space-y-6" onSubmit={handleSubmit}>
               <div className="space-y-2">
                 <Label className="text-slate-700 dark:text-neutral-300 text-sm">
-                  Name <span className="text-red-500">*</span>
+                  Nome <span className="text-red-500">*</span>
                 </Label>
                 <div className="grid grid-cols-2 gap-3">
                   <Input
                     required
-                    placeholder="First name"
+                    placeholder="Nome"
                     value={firstName}
                     onChange={(e) => setFirstName(e.target.value)}
                     className={fieldInput}
                   />
                   <Input
                     required
-                    placeholder="Last name"
+                    placeholder="Sobrenome"
                     value={lastName}
                     onChange={(e) => setLastName(e.target.value)}
                     className={fieldInput}
@@ -278,12 +271,12 @@ export function JobApplicationForm({
               <div className="grid grid-cols-2 gap-3">
                 <div className="space-y-2">
                   <Label className="text-slate-700 dark:text-neutral-300 text-sm">
-                    Email <span className="text-red-500">*</span>
+                    E-mail <span className="text-red-500">*</span>
                   </Label>
                   <Input
                     type="email"
                     required
-                    placeholder="example@gmail.com"
+                    placeholder="seuemail@exemplo.com"
                     value={email}
                     onChange={(e) => {
                       setEmail(e.target.value);
@@ -305,12 +298,12 @@ export function JobApplicationForm({
 
                 <div className="space-y-2">
                   <Label className="text-slate-700 dark:text-neutral-300 text-sm">
-                    Phone
+                    Telefone / WhatsApp
                   </Label>
                   <Input
                     value={phoneNumber}
                     onChange={(e) => setPhoneNumber(e.target.value)}
-                    placeholder="Add country code eg :+94"
+                    placeholder="(11) 91234-5678"
                     className={fieldInput}
                   />
                 </div>
@@ -318,12 +311,12 @@ export function JobApplicationForm({
 
               <div className="space-y-2">
                 <Label className="text-slate-700 dark:text-neutral-300 text-sm">
-                  Resume
+                  Currículo (opcional)
                 </Label>
                 <input
                   ref={fileInputRef}
                   type="file"
-                  accept=".pdf,.doc,.docx"
+                  accept=".pdf,application/pdf"
                   className="hidden"
                   onChange={(e) => {
                     const file = e.target.files?.[0];
@@ -336,15 +329,15 @@ export function JobApplicationForm({
                   className="h-11 w-full rounded-md border border-slate-300 dark:border-neutral-700 bg-slate-100 dark:bg-neutral-800/60 hover:bg-slate-200 dark:hover:bg-neutral-800 transition-colors flex items-center justify-center gap-2 text-[13.5px] font-medium text-slate-600 dark:text-neutral-300 cursor-pointer"
                 >
                   {resumeUploading ? (
-                    "Uploading…"
+                    "Enviando…"
                   ) : resumeUploadId ? (
                     <span className="truncate max-w-[280px]">
-                      {resumeFile?.name} — click to replace
+                      {resumeFile?.name} — toque para trocar
                     </span>
                   ) : (
                     <>
                       <HugeiconsIcon icon={Upload06Icon} className="size-4" />
-                      Upload file
+                      Enviar currículo em PDF
                     </>
                   )}
                 </button>
@@ -465,21 +458,21 @@ export function JobApplicationForm({
                 <Button
                   type="submit"
                   disabled={submitting || resumeUploading}
-                  className="inline-flex items-center gap-2 rounded-full bg-neutral-900 hover:bg-neutral-700 dark:bg-neutral-100 dark:text-neutral-900 dark:hover:bg-neutral-300 text-white px-6 h-11 shadow-none font-medium text-sm disabled:opacity-60"
+                  className="inline-flex items-center gap-2 rounded-full bg-theme hover:bg-theme-hover text-white px-6 h-11 shadow-none font-medium text-sm disabled:opacity-60"
                 >
                   {submitting ? (
                     <>
                       <Spinner className="size-3.5" />
-                      Applying
+                      Enviando
                     </>
                   ) : resumeUploading ? (
                     <>
                       <Spinner className="size-3.5" />
-                      Uploading resume
+                      Enviando currículo
                     </>
                   ) : (
                     <>
-                      Submit application
+                      Enviar candidatura
                       <HugeiconsIcon
                         icon={ArrowRight02Icon}
                         className="size-4"

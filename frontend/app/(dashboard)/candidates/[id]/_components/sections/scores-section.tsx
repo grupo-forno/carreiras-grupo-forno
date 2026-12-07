@@ -25,22 +25,22 @@ interface ScoresSectionProps {
 const STATUS_STYLES: Record<string, { label: string; pill: string; dot: string }> =
   {
     pending: {
-      label: "Not started",
+      label: "Não iniciada",
       pill: "bg-amber-50 text-amber-800 dark:bg-amber-950/30 dark:text-amber-300",
       dot: "bg-amber-500",
     },
     started: {
-      label: "In progress",
+      label: "Em andamento",
       pill: "bg-blue-50 text-blue-800 dark:bg-blue-950/30 dark:text-blue-300",
       dot: "bg-blue-500",
     },
     completed: {
-      label: "Completed",
+      label: "Concluída",
       pill: "bg-green-50 text-green-800 dark:bg-green-950/30 dark:text-green-300",
       dot: "bg-green-500",
     },
     expired: {
-      label: "Expired",
+      label: "Expirada",
       pill: "bg-slate-100 text-slate-700 dark:bg-neutral-800 dark:text-neutral-300",
       dot: "bg-slate-400",
     },
@@ -50,10 +50,10 @@ function SectionHeader() {
   return (
     <div className="mb-6">
       <h3 className="text-base font-bold text-slate-900 dark:text-neutral-100">
-        Assessments
+        Avaliações
       </h3>
       <p className="mt-0.5 text-[15px] text-slate-500 dark:text-neutral-400">
-        Test results and evaluation scores
+        Resultados dos testes e pontuações das avaliações
       </p>
     </div>
   );
@@ -97,9 +97,9 @@ function ScoreFact({ attempt }: { attempt: Attempt }) {
         : "bg-slate-400";
 
   return (
-    <Fact label="Score">
+    <Fact label="Pontuação">
       {score === null || !Number.isFinite(score) ? (
-        <span className="text-slate-400">No score</span>
+        <span className="text-slate-400">Sem pontuação</span>
       ) : (
         <div className="flex items-center gap-3">
           <span className="text-2xl font-semibold leading-none">
@@ -107,7 +107,7 @@ function ScoreFact({ attempt }: { attempt: Attempt }) {
           </span>
           <div
             role="progressbar"
-            aria-label="Score"
+            aria-label="Pontuação"
             aria-valuemin={0}
             aria-valuemax={100}
             aria-valuenow={Math.round(score)}
@@ -142,10 +142,10 @@ function AttemptCard({
         `${window.location.origin}/assessment/${attempt.token}`,
       );
       setCopied(true);
-      toast.success("Assessment link copied");
+      toast.success("Link da avaliação copiado");
       setTimeout(() => setCopied(false), 2000);
     } catch {
-      toast.error("Could not copy the link");
+      toast.error("Não foi possível copiar o link");
     }
   };
 
@@ -168,7 +168,7 @@ function AttemptCard({
           <>
             <ScoreFact attempt={attempt} />
             {attempt.passed !== null && (
-              <Fact label="Result">
+              <Fact label="Resultado">
                 <span
                   className={
                     attempt.passed
@@ -176,28 +176,28 @@ function AttemptCard({
                       : "text-red-700 dark:text-red-400"
                   }
                 >
-                  {attempt.passed ? "Passed" : "Failed"}
+                  {attempt.passed ? "Aprovado" : "Reprovado"}
                 </span>
               </Fact>
             )}
           </>
         )}
         {attempt.startedAt && (
-          <Fact label="Started">{formatDate(attempt.startedAt)}</Fact>
+          <Fact label="Iniciada em">{formatDate(attempt.startedAt)}</Fact>
         )}
         {isCompleted && (
           <Fact
-            label="Completed"
+            label="Concluída em"
             sub={formatDuration(attempt.startedAt, attempt.completedAt)}
           >
             {formatDate(attempt.completedAt)}
           </Fact>
         )}
         {isOpen && (
-          <Fact label="Link expires">{formatDate(attempt.expiresAt)}</Fact>
+          <Fact label="Link expira em">{formatDate(attempt.expiresAt)}</Fact>
         )}
         {attempt.status === "expired" && (
-          <Fact label="Expired on">{formatDate(attempt.expiresAt)}</Fact>
+          <Fact label="Expirou em">{formatDate(attempt.expiresAt)}</Fact>
         )}
       </dl>
 
@@ -215,7 +215,7 @@ function AttemptCard({
                 className="size-4"
                 strokeWidth={1.75}
               />
-              {copied ? "Copied" : "Copy link"}
+              {copied ? "Copiado" : "Copiar link"}
             </Button>
           )}
           {isCompleted && (
@@ -224,7 +224,7 @@ function AttemptCard({
               onClick={() => onViewAttempt(attempt.id)}
               className="h-8 border-none bg-theme px-4 text-sm font-semibold text-white hover:bg-theme-hover"
             >
-              View answers
+              Ver respostas
             </Button>
           )}
         </footer>
@@ -246,7 +246,7 @@ export function ScoresSection({
         <div className="flex items-center justify-center py-16">
           <div className="flex items-center gap-2.5 text-slate-400 dark:text-neutral-500">
             <div className="size-4 animate-spin rounded-full border-2 border-slate-300 border-t-slate-400 dark:border-neutral-600" />
-            <p className="text-sm font-medium">Loading…</p>
+            <p className="text-sm font-medium">Carregando…</p>
           </div>
         </div>
       </div>
@@ -265,10 +265,10 @@ export function ScoresSection({
             />
           </div>
           <p className="text-sm font-semibold text-slate-700 dark:text-neutral-300">
-            No assessments yet
+            Nenhuma avaliação ainda
           </p>
           <p className="mx-auto mt-1 max-w-[300px] text-sm text-slate-500 dark:text-neutral-400">
-            Results will appear here once the candidate completes an assessment.
+            Os resultados aparecerão aqui quando o candidato concluir uma avaliação.
           </p>
         </div>
       </div>

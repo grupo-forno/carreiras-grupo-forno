@@ -47,32 +47,32 @@ function normalizeHtml(html: string) {
 function buildSlashItems(query: string, variables: string[]): SlashMenuItem[] {
   const items: SlashMenuItem[] = [
     {
-      title: "Heading 1",
+      title: "Título 1",
       command: ({ editor, range }) =>
         editor.chain().focus().deleteRange(range).setNode("heading", { level: 1 }).run(),
     },
     {
-      title: "Heading 2",
+      title: "Título 2",
       command: ({ editor, range }) =>
         editor.chain().focus().deleteRange(range).setNode("heading", { level: 2 }).run(),
     },
     {
-      title: "Heading 3",
+      title: "Título 3",
       command: ({ editor, range }) =>
         editor.chain().focus().deleteRange(range).setNode("heading", { level: 3 }).run(),
     },
     {
-      title: "Bullet List",
+      title: "Lista com marcadores",
       command: ({ editor, range }) =>
         editor.chain().focus().deleteRange(range).toggleBulletList().run(),
     },
     {
-      title: "Numbered List",
+      title: "Lista numerada",
       command: ({ editor, range }) =>
         editor.chain().focus().deleteRange(range).toggleOrderedList().run(),
     },
     {
-      title: "Button",
+      title: "Botão",
       command: ({ editor, range }) =>
         editor
           .chain()
@@ -82,7 +82,7 @@ function buildSlashItems(query: string, variables: string[]): SlashMenuItem[] {
           .run(),
     },
     {
-      title: "Divider",
+      title: "Divisor",
       command: ({ editor, range }) =>
         editor.chain().focus().deleteRange(range).setHorizontalRule().run(),
     },
@@ -91,7 +91,7 @@ function buildSlashItems(query: string, variables: string[]): SlashMenuItem[] {
   variables.forEach((v) => {
     items.push({
       title: `{{${v}}}`,
-      description: "Variable",
+      description: "Variável",
       command: ({ editor, range }) =>
         editor
           .chain()
@@ -168,7 +168,7 @@ function LinkPopover({ editor, disabled }: { editor: Editor; disabled?: boolean 
       <PopoverContent className="w-72 p-3" align="start">
         <div className="space-y-2">
           <Input
-            aria-label="Link address"
+            aria-label="Endereço do link"
             placeholder="https://..."
             value={href}
             onChange={(e) => setHref(e.target.value)}
@@ -185,7 +185,7 @@ function LinkPopover({ editor, disabled }: { editor: Editor; disabled?: boolean 
                   setOpen(false);
                 }}
               >
-                Remove
+                Remover
               </Button>
             )}
             <Button
@@ -198,7 +198,7 @@ function LinkPopover({ editor, disabled }: { editor: Editor; disabled?: boolean 
                 setOpen(false);
               }}
             >
-              Apply
+              Aplicar
             </Button>
           </div>
         </div>
@@ -216,7 +216,7 @@ export function EmailBodyEditor({ value, onChange, readOnly = false }: Props) {
     extensions: [
       StarterKit,
       Link.configure({ openOnClick: false, autolink: false }),
-      Placeholder.configure({ placeholder: "Write your email…" }),
+      Placeholder.configure({ placeholder: "Escreva seu e-mail…" }),
       ButtonNode,
       VariableChip,
       SlashCommand.configure({ items: (query: string) => buildSlashItems(query, variables) }),
@@ -267,7 +267,7 @@ export function EmailBodyEditor({ value, onChange, readOnly = false }: Props) {
   if (!editor) {
     return (
       <div className="min-h-[360px] border-t border-slate-200 p-4 text-sm text-slate-500 dark:border-neutral-800 dark:text-neutral-400">
-        Loading editor…
+        Carregando editor…
       </div>
     );
   }
@@ -286,17 +286,17 @@ export function EmailBodyEditor({ value, onChange, readOnly = false }: Props) {
       {!readOnly && (
         <div
           role="toolbar"
-          aria-label="Formatting"
+          aria-label="Formatação"
           className="flex flex-wrap items-center gap-0.5 border-b border-slate-200 bg-slate-50 px-2 py-1.5 dark:border-neutral-800 dark:bg-neutral-900"
         >
           <ToolbarButton
-            label="Bold"
+            label="Negrito"
             icon={TextBoldIcon}
             active={editor.isActive("bold")}
             onClick={() => editor.chain().focus().toggleBold().run()}
           />
           <ToolbarButton
-            label="Italic"
+            label="Itálico"
             icon={TextItalicIcon}
             active={editor.isActive("italic")}
             onClick={() => editor.chain().focus().toggleItalic().run()}
@@ -304,41 +304,41 @@ export function EmailBodyEditor({ value, onChange, readOnly = false }: Props) {
           <LinkPopover editor={editor} />
           <Divider />
           <ToolbarButton
-            label="Heading 1"
+            label="Título 1"
             icon={Heading01Icon}
             active={editor.isActive("heading", { level: 1 })}
             onClick={() => editor.chain().focus().toggleHeading({ level: 1 }).run()}
           />
           <ToolbarButton
-            label="Heading 2"
+            label="Título 2"
             icon={Heading02Icon}
             active={editor.isActive("heading", { level: 2 })}
             onClick={() => editor.chain().focus().toggleHeading({ level: 2 }).run()}
           />
           <ToolbarButton
-            label="Heading 3"
+            label="Título 3"
             icon={Heading03Icon}
             active={editor.isActive("heading", { level: 3 })}
             onClick={() => editor.chain().focus().toggleHeading({ level: 3 }).run()}
           />
           <Divider />
           <ToolbarButton
-            label="Bullet list"
+            label="Lista com marcadores"
             icon={LeftToRightListBulletIcon}
             active={editor.isActive("bulletList")}
             onClick={() => editor.chain().focus().toggleBulletList().run()}
           />
           <ToolbarButton
-            label="Numbered list"
+            label="Lista numerada"
             icon={LeftToRightListNumberIcon}
             active={editor.isActive("orderedList")}
             onClick={() => editor.chain().focus().toggleOrderedList().run()}
           />
           <Divider />
-          <ToolbarButton label="Insert a button" icon={CursorPointer02Icon} onClick={insertButton} />
+          <ToolbarButton label="Inserir um botão" icon={CursorPointer02Icon} onClick={insertButton} />
           <span className="ml-auto">
             <VariablePicker
-              target="body"
+              target="no corpo"
               onSelect={(v) =>
                 editor.chain().focus().insertContent({ type: "variableChip", attrs: { variable: v } }).run()
               }
@@ -359,8 +359,8 @@ export function EmailBodyEditor({ value, onChange, readOnly = false }: Props) {
           <div className="absolute left-2 flex -translate-y-0.5 flex-col gap-0.5" style={{ top: hover.top }}>
             <button
               type="button"
-              aria-label="Move block up"
-              title="Move up"
+              aria-label="Mover bloco para cima"
+              title="Mover para cima"
               disabled={hover.index === 0}
               onMouseDown={(e) => e.preventDefault()}
               onClick={() => moveTopLevelBlock(editor, hover.index, hover.index - 1)}
@@ -370,8 +370,8 @@ export function EmailBodyEditor({ value, onChange, readOnly = false }: Props) {
             </button>
             <button
               type="button"
-              aria-label="Move block down"
-              title="Move down"
+              aria-label="Mover bloco para baixo"
+              title="Mover para baixo"
               onMouseDown={(e) => e.preventDefault()}
               onClick={() => moveTopLevelBlock(editor, hover.index, hover.index + 1)}
               className={moveCls}

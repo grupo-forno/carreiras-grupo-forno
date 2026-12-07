@@ -41,31 +41,31 @@ function json(method: string, body?: unknown): RequestInit {
 }
 
 export function fetchUsers(): Promise<User[]> {
-  return request("/api/users", undefined, "Failed to fetch users");
+  return request("/api/users", undefined, "Não foi possível carregar os usuários");
 }
 
 export function createUser(
   payload: CreateUserPayload,
 ): Promise<{ success: true; reactivated?: boolean }> {
-  return request("/api/users", json("POST", payload), "Failed to create user");
+  return request("/api/users", json("POST", payload), "Não foi possível criar o usuário");
 }
 
 export function updateUser(
   id: number,
   payload: UpdateUserPayload,
 ): Promise<User> {
-  return request(`/api/users/${id}`, json("PATCH", payload), "Failed to update user");
+  return request(`/api/users/${id}`, json("PATCH", payload), "Não foi possível atualizar o usuário");
 }
 
 export async function deleteUser(id: number): Promise<void> {
-  await request(`/api/users/${id}`, { method: "DELETE" }, "Failed to remove user");
+  await request(`/api/users/${id}`, { method: "DELETE" }, "Não foi possível remover o usuário");
 }
 
 export async function sendPasswordResetLink(id: number): Promise<void> {
   await request(
     `/api/users/${id}/password-reset`,
     { method: "POST" },
-    "Failed to send the reset link",
+    "Não foi possível enviar o link de redefinição",
   );
 }
 
@@ -76,6 +76,6 @@ export async function setUserPassword(
   await request(
     `/api/users/${id}/password`,
     json("POST", { password }),
-    "Failed to set the password",
+    "Não foi possível definir a senha",
   );
 }

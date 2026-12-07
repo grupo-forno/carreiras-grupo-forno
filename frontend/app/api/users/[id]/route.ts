@@ -28,7 +28,7 @@ export async function GET(_req: NextRequest, context: RouteContext) {
   const { id } = await context.params;
   try {
     const userId = parseUserId(id);
-    if (userId === null) return badRequest("Invalid user ID");
+    if (userId === null) return badRequest("ID de usuário inválido");
     return NextResponse.json(await getUser(userId));
   } catch (e: unknown) {
     return errorResponse(`${ROUTE_LOG} GET`, e);
@@ -40,7 +40,7 @@ export async function PATCH(req: NextRequest, context: RouteContext) {
   try {
     const actorId = await requireSuperAdmin();
     const userId = parseUserId(id);
-    if (userId === null) return badRequest("Invalid user ID");
+    if (userId === null) return badRequest("ID de usuário inválido");
 
     const parsed = parseUpdateUser(await req.json().catch(() => null));
     if (!parsed.ok) return badRequest(parsed.error);
@@ -95,7 +95,7 @@ export async function DELETE(_req: NextRequest, context: RouteContext) {
   try {
     const actorId = await requireSuperAdmin();
     const userId = parseUserId(id);
-    if (userId === null) return badRequest("Invalid user ID");
+    if (userId === null) return badRequest("ID de usuário inválido");
 
     const target = await getUser(userId);
 

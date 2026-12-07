@@ -10,7 +10,7 @@ const TONE: Record<Tone, string> = {
 
 interface KpiCardsProps {
   kpis: Kpi[];
-  /** e.g. "the previous 7 days" */
+  /** e.g. "os 7 dias anteriores" */
   comparedWith: string;
   isLoading: boolean;
 }
@@ -20,7 +20,7 @@ export function KpiCards({ kpis, comparedWith, isLoading }: KpiCardsProps) {
   const count = isLoading ? 3 : kpis.length;
   return (
     <section
-      aria-label="Key figures"
+      aria-label="Principais números"
       className={`${cardCls} grid grid-cols-1 divide-y divide-slate-300 sm:divide-y-0 sm:divide-x dark:divide-neutral-700 ${
         count > 3 ? "sm:grid-cols-4" : "sm:grid-cols-3"
       }`}
@@ -42,7 +42,7 @@ export function KpiCards({ kpis, comparedWith, isLoading }: KpiCardsProps) {
                 {kpi.unit && <span className="text-sm text-slate-500 dark:text-neutral-400">{kpi.unit}</span>}
                 {kpi.delta && (
                   <span
-                    title={`Compared with ${comparedWith}`}
+                    title={`Em comparação com ${comparedWith}`}
                     className={`rounded-md border px-1.5 py-0.5 text-xs font-medium ${TONE[kpi.delta.tone]}`}
                   >
                     {kpi.delta.text}

@@ -36,13 +36,13 @@ async function getAttemptByTokenOrFail(res: Response, token: string) {
   if (!attempt) {
     res
       .status(404)
-      .json({ error: "Assessment attempt not found or invalid token" });
+      .json({ error: "Tentativa de avaliação não encontrada ou link inválido" });
     return null;
   }
 
   const now = new Date();
   if (attempt.expiresAt < now) {
-    res.status(410).json({ error: "Assessment link has expired" });
+    res.status(410).json({ error: "O link da avaliação expirou" });
     return null;
   }
 
@@ -53,7 +53,7 @@ async function getAttemptByTokenOrFail(res: Response, token: string) {
 async function allowCandidate(req: Request, res: Response, candidateId: number, what: string) {
   if (await canViewCandidate(req.user, candidateId)) return true;
   logger.warn(`[access] user ${req.user.id} denied ${what} for candidate ${candidateId}`);
-  res.status(403).json({ error: "You do not have access to this resource" });
+  res.status(403).json({ error: "Você não tem acesso a este recurso" });
   return false;
 }
 
@@ -65,7 +65,7 @@ export const inviteCandidateToAssessment = async (
     const parsed = inviteCandidateSchema.safeParse(req.body);
     if (!parsed.success) {
       res.status(400).json({
-        error: "Validation failed",
+        error: "Dados inválidos",
         details: parsed.error.flatten().fieldErrors,
       });
       return;
@@ -81,7 +81,7 @@ export const inviteCandidateToAssessment = async (
       );
 
     if (!attempt) {
-      res.status(500).json({ error: "Failed to create assessment attempt" });
+      res.status(500).json({ error: "Não foi possível criar a tentativa de avaliação" });
       return;
     }
 
@@ -90,7 +90,7 @@ export const inviteCandidateToAssessment = async (
   } catch (error) {
     logger.error(`Failed to generate assessment invite - candidateId=${req.body?.candidateId}, assessmentId=${req.body?.assessmentId}: ${getErrorMessage(error)}`);
     res.status(500).json({
-      error: "Failed to generate assessment invite",
+      error: "Não foi possível gerar o convite da avaliação",
     });
   }
 };
@@ -99,7 +99,7 @@ export const getCandidateAttempts = async (req: Request, res: Response) => {
   try {
     const candidateId = parseInt((req.params.candidateId ?? "").toString());
     if (isNaN(candidateId)) {
-      res.status(400).json({ error: "Invalid candidate ID" });
+      res.status(400).json({ error: "ID de candidato inválido" });
       return;
     }
 
@@ -111,7 +111,7 @@ export const getCandidateAttempts = async (req: Request, res: Response) => {
     logger.error(`Failed to fetch candidate assessment attempts: ${getErrorMessage(error)}`);
     res
       .status(500)
-      .json({ error: "Failed to fetch candidate assessment attempts" });
+      .json({ error: "Não foi possível carregar as tentativas de avaliação do candidato" });
   }
 };
 
@@ -128,7 +128,7 @@ export const getAssessmentForCandidate = async (
     res.status(200).json({ data: attempt });
   } catch (error) {
     logger.error(`Failed to fetch assessment: ${getErrorMessage(error)}`);
-    res.status(500).json({ error: "Failed to fetch assessment" });
+    res.status(500).json({ error: "Não foi possível carregar a avaliação" });
   }
 };
 
@@ -141,7 +141,7 @@ export const startAssessment = async (req: Request, res: Response) => {
 
     if (attempt.status !== "pending") {
       res.status(400).json({
-        error: `Cannot start an assessment that is already ${attempt.status}`,
+        error: `Não é possível iniciar uma avaliação que já está ${attempt.status}`,
       });
       return;
     }
@@ -154,7 +154,7 @@ export const startAssessment = async (req: Request, res: Response) => {
     });
   } catch (error) {
     logger.error(`Failed to start assessment attempt for link=${tokenFingerprint(req.params.token)}: ${getErrorMessage(error)}`);
-    res.status(500).json({ error: "Failed to start assessment" });
+    res.status(500).json({ error: "Não foi possível iniciar a avaliação" });
   }
 };
 
@@ -167,7 +167,7 @@ export const submitAssessmentAnswer = async (req: Request, res: Response) => {
 
     if (attempt.status !== "started") {
       res.status(403).json({
-        error: "Assessment must be in 'started' state to submit answers",
+        error: "A avaliação precisa estar em andamento para enviar respostas",
       });
       return;
     }
@@ -175,7 +175,7 @@ export const submitAssessmentAnswer = async (req: Request, res: Response) => {
     // The clock in the browser can be stopped or changed, so the limit is checked here too.
     if (isPastDeadline(attempt.startedAt, attempt.assessment.timeLimit, new Date())) {
       res.status(403).json({
-        error: "The time for this assessment is up. Answers can no longer be changed.",
+        error: "O tempo desta avaliação acabou. As respostas não podem mais ser alteradas.",
         code: "TIME_UP",
       });
       return;
@@ -184,7 +184,7 @@ export const submitAssessmentAnswer = async (req: Request, res: Response) => {
     const parsed = submitAnswerSchema.safeParse(req.body);
     if (!parsed.success) {
       res.status(400).json({
-        error: "Validation failed",
+        error: "Dados inválidos",
         details: parsed.error.flatten().fieldErrors,
       });
       return;
@@ -202,7 +202,7 @@ export const submitAssessmentAnswer = async (req: Request, res: Response) => {
   } catch (error) {
     logger.error(`Failed to save answer for attempt link=${tokenFingerprint(req.params.token)}: ${getErrorMessage(error)}`);
     res.status(500).json({
-      error: "Failed to save answer",
+      error: "Não foi possível salvar a resposta",
     });
   }
 };
@@ -212,7 +212,7 @@ export const completeAssessment = async (req: Request, res: Response) => {
     const parsed = completeAssessmentSchema.safeParse(req.body ?? {});
     if (!parsed.success) {
       res.status(400).json({
-        error: "Validation failed",
+        error: "Dados inválidos",
         details: parsed.error.flatten().fieldErrors,
       });
       return;
@@ -227,7 +227,7 @@ export const completeAssessment = async (req: Request, res: Response) => {
     if (attempt.status !== "started") {
       res
         .status(400)
-        .json({ error: "Only started assessments can be completed" });
+        .json({ error: "Só avaliações em andamento podem ser concluídas" });
       return;
     }
 
@@ -239,7 +239,7 @@ export const completeAssessment = async (req: Request, res: Response) => {
       // the candidate is told so, and no second email is sent.
       if (error instanceof AttemptNotInProgressError) {
         res.status(200).json({
-          message: "Assessment completed successfully",
+          message: "Avaliação concluída com sucesso",
           data: { completed: true },
         });
         return;
@@ -247,7 +247,7 @@ export const completeAssessment = async (req: Request, res: Response) => {
       throw error;
     }
     if (!result) {
-      throw new Error("Failed to finalize assessment");
+      throw new Error("Não foi possível finalizar a avaliação");
     }
 
     socketService.notifyAssessmentProgress({
@@ -291,12 +291,12 @@ export const completeAssessment = async (req: Request, res: Response) => {
     logger.info(`Assessment completed: attemptId=${attempt.id}, passed=${result.passed}, score=${result.scorePercentage}%${autoSubmitReason ? `, autoSubmit="${autoSubmitReason}"` : ""}`);
     // The result is for the hiring team. The candidate is told it was received, not how they did.
     res.status(200).json({
-      message: "Assessment completed successfully",
+      message: "Avaliação concluída com sucesso",
       data: { completed: true },
     });
   } catch (error) {
     logger.error(`Failed to complete assessment for link=${tokenFingerprint(req.params.token)}: ${getErrorMessage(error)}`);
-    res.status(500).json({ error: "Failed to finalize assessment" });
+    res.status(500).json({ error: "Não foi possível finalizar a avaliação" });
   }
 };
 
@@ -304,28 +304,28 @@ export const getAttemptResults = async (req: Request, res: Response) => {
   try {
     const attemptId = parseInt((req.params.attemptId ?? "").toString());
     if (isNaN(attemptId)) {
-      res.status(400).json({ error: "Invalid attempt ID" });
+      res.status(400).json({ error: "ID de tentativa inválido" });
       return;
     }
 
     // The answers and scores belong to one candidate, so check the job before reading them.
     const owner = await assessmentExecutionService.getAttemptOwner(attemptId);
     if (!owner) {
-      res.status(404).json({ error: "Attempt not found" });
+      res.status(404).json({ error: "Tentativa não encontrada" });
       return;
     }
     if (!(await allowCandidate(req, res, owner.candidateId, "assessment results"))) return;
 
     const result = await assessmentExecutionService.getAttemptResults(attemptId);
     if (!result) {
-      res.status(404).json({ error: "Attempt not found" });
+      res.status(404).json({ error: "Tentativa não encontrada" });
       return;
     }
 
     res.status(200).json({ data: result });
   } catch (error) {
     logger.error(`Failed to fetch attempt results for id=${req.params.attemptId}: ${getErrorMessage(error)}`);
-    res.status(500).json({ error: "Failed to fetch attempt results" });
+    res.status(500).json({ error: "Não foi possível carregar os resultados da tentativa" });
   }
 };
 
@@ -339,13 +339,13 @@ export const gradeWrittenAnswer = async (req: Request, res: Response) => {
     const attemptId = parseInt((req.params.attemptId ?? "").toString());
     const parsed = gradeSchema.safeParse(req.body);
     if (isNaN(attemptId) || !parsed.success) {
-      res.status(400).json({ error: "A question and its points are required" });
+      res.status(400).json({ error: "Informe a pergunta e os pontos" });
       return;
     }
     // Grading changes a candidate's score, so it needs access to that candidate's job, not only the manager role.
     const owner = await assessmentExecutionService.getAttemptOwner(attemptId);
     if (!owner) {
-      res.status(404).json({ error: "Attempt not found" });
+      res.status(404).json({ error: "Tentativa não encontrada" });
       return;
     }
     if (!(await allowCandidate(req, res, owner.candidateId, "grading"))) return;
@@ -363,6 +363,6 @@ export const gradeWrittenAnswer = async (req: Request, res: Response) => {
       return;
     }
     logger.error(`Failed to grade answer for attempt ${req.params.attemptId} - user ${req.user?.id}: ${getErrorMessage(error)}`);
-    res.status(500).json({ error: "Failed to save the grade" });
+    res.status(500).json({ error: "Não foi possível salvar a nota" });
   }
 };

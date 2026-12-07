@@ -50,7 +50,7 @@ export function TemplateTableRow({
         </span>
       </TableCell>
       <TableCell className="h-12 px-6 py-0 text-slate-800 dark:text-neutral-200 font-normal">
-        System
+        Sistema
       </TableCell>
       <TableCell className="h-12 px-6 py-0 text-slate-800 dark:text-neutral-200 font-normal">
         {formatDate(template.updatedAt)}
@@ -62,7 +62,7 @@ export function TemplateTableRow({
         {isManager && (
           <div className="flex items-center justify-end gap-2">
             <RowEditButton icon={Copy01Icon} onClick={() => onDuplicate(template)}>
-              Duplicate
+              Duplicar
             </RowEditButton>
             <RowDeleteButton onClick={() => onDelete(template.id)} />
           </div>

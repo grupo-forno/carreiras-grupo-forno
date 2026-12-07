@@ -97,12 +97,12 @@ function isWebUrl(value: string) {
 export function validateSchedule(input: ScheduleInput, now: number): ScheduleErrors {
   const errors: ScheduleErrors = { slotErrors: {} };
 
-  if (!input.templateId) errors.template = "Choose an event template.";
-  if (!input.interviewerId) errors.interviewer = "Choose who will run the interview.";
+  if (!input.templateId) errors.template = "Escolha um modelo de evento.";
+  if (!input.interviewerId) errors.interviewer = "Escolha quem vai conduzir a entrevista.";
 
   if (input.timeMode === "fixed") {
-    if (!input.fixedTime) errors.fixedTime = "Choose the date and time.";
-    else if (!isFutureSlot(input.fixedTime, now)) errors.fixedTime = "This time has already passed.";
+    if (!input.fixedTime) errors.fixedTime = "Escolha a data e o horário.";
+    else if (!isFutureSlot(input.fixedTime, now)) errors.fixedTime = "Este horário já passou.";
   } else {
     const seen = new Set<number>();
     let usable = 0;
@@ -110,25 +110,25 @@ export function validateSchedule(input: ScheduleInput, now: number): ScheduleErr
       if (!slot) return;
       const t = new Date(slot).getTime();
       if (Number.isNaN(t) || t <= now) {
-        errors.slotErrors[i] = "This time has already passed.";
+        errors.slotErrors[i] = "Este horário já passou.";
       } else if (seen.has(t)) {
-        errors.slotErrors[i] = "This time is listed twice.";
+        errors.slotErrors[i] = "Este horário está repetido.";
       } else {
         seen.add(t);
         usable += 1;
       }
     });
     if (usable === 0 && Object.keys(errors.slotErrors).length === 0) {
-      errors.slots = "Add at least one time the candidate can choose.";
+      errors.slots = "Adicione pelo menos um horário para o candidato escolher.";
     } else if (usable === 0) {
-      errors.slots = "Add at least one time that is still in the future.";
+      errors.slots = "Adicione pelo menos um horário que ainda não passou.";
     }
   }
 
   if (input.eventType === "virtual" && input.linkMode === "manual") {
     const url = input.meetingUrl.trim();
-    if (!url) errors.meetingUrl = "Add the meeting link.";
-    else if (!isWebUrl(url)) errors.meetingUrl = "Use a full link that starts with https://";
+    if (!url) errors.meetingUrl = "Adicione o link da reunião.";
+    else if (!isWebUrl(url)) errors.meetingUrl = "Use um link completo que comece com https://";
   }
 
   return errors;

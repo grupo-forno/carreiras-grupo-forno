@@ -139,7 +139,7 @@ export const assessmentService = {
         .returning();
 
       if (!assessment) {
-        throw new Error("Failed to create assessment");
+        throw new Error("Não foi possível criar a avaliação");
       }
 
       if (questions && questions.length > 0) {
@@ -156,7 +156,7 @@ export const assessmentService = {
             .returning();
 
           if (!question) {
-            throw new Error("Failed to create assessment question");
+            throw new Error("Não foi possível criar a pergunta da avaliação");
           }
 
           if (options && options.length > 0) {
@@ -210,7 +210,7 @@ export const assessmentService = {
         .returning();
 
       if (!question) {
-        throw new Error("Failed to create question");
+        throw new Error("Não foi possível criar a pergunta");
       }
 
       if (options && options.length > 0) {

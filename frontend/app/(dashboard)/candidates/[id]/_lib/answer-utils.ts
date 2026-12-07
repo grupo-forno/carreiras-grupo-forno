@@ -18,7 +18,7 @@ export interface AnswerItem {
 }
 
 const titleOf = (title: string | null | undefined, questionId: number) =>
-  title?.trim() || `Question #${questionId}`;
+  title?.trim() || `Pergunta #${questionId}`;
 
 /** Merge answers and options into one list per question */
 export function groupAnswers(
@@ -55,7 +55,7 @@ export function groupAnswers(
     const item = entry(s.questionId, s.questionTitle, s.questionPosition);
     item.options.push({
       id: s.optionId,
-      label: s.optionLabel?.trim() || `Option #${s.optionId}`,
+      label: s.optionLabel?.trim() || `Opção #${s.optionId}`,
     });
   }
 

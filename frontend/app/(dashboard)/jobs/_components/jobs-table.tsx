@@ -61,14 +61,14 @@ export function JobsTable({
       <div className="border border-slate-300 dark:border-neutral-700 rounded-md bg-white dark:bg-neutral-900 shadow-none overflow-hidden">
         <BulkSelectionBar
           selectedCount={selection.selectedCount}
-          label="job"
+          label="vaga"
           onClear={selection.clearSelection}
           onDeleteSelected={isManager ? () => setBulkDeleteOpen(true) : undefined}
           isDeleting={isDeletingSelected}
         />
         <BulkDeleteDialog
           isOpen={bulkDeleteOpen}
-          label="job"
+          label="vaga"
           count={selection.selectedCount}
           isPending={isDeletingSelected}
           onClose={() => setBulkDeleteOpen(false)}
@@ -87,19 +87,19 @@ export function JobsTable({
                 onCheckedChange={selection.toggleVisible}
               />
               <TableHead className="h-11 px-6 font-semibold text-slate-900 dark:text-neutral-100 text-[15px]">
-                Job Name
+                Nome da vaga
               </TableHead>
               <TableHead className="h-11 px-6 font-semibold text-slate-900 dark:text-neutral-100 text-[15px]">
-                Job Type
+                Tipo de contrato
               </TableHead>
               <TableHead className="h-11 px-6 font-semibold text-slate-900 dark:text-neutral-100 text-[15px]">
-                Department Name
+                Filial
               </TableHead>
               <TableHead className="h-11 px-6 font-semibold text-slate-900 dark:text-neutral-100 text-[15px]">
-                Created At
+                Criada em
               </TableHead>
               <TableHead className="h-11 px-6 w-44 text-right font-semibold text-slate-900 dark:text-neutral-100 text-[15px]">
-                Actions
+                Ações
               </TableHead>
             </TableRow>
           </TableHeader>
@@ -113,7 +113,7 @@ export function JobsTable({
             ) : jobs.length === 0 ? (
               <TableRow>
                 <TableCell colSpan={6} className="h-32 text-center text-slate-400 text-sm">
-                  No jobs found.
+                  Nenhuma vaga encontrada.
                 </TableCell>
               </TableRow>
             ) : (
@@ -122,7 +122,7 @@ export function JobsTable({
                   key={job.id}
                   job={job}
                   departmentName={
-                    departmentNameById.get(job.departmentId) ?? `Department #${job.departmentId}`
+                    departmentNameById.get(job.departmentId) ?? `Filial nº ${job.departmentId}`
                   }
                   onDelete={onDelete}
                   isSelected={selection.selectedIds.has(job.id)}
@@ -135,7 +135,7 @@ export function JobsTable({
 
         <TableFooter
           isLoading={isLoading}
-          label="job"
+          label="vaga"
           pagination={pagination}
           count={jobs.length}
           onPageChange={onPageChange}

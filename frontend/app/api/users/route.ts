@@ -36,7 +36,7 @@ export async function POST(req: Request) {
 
     if (method === "invite" && !isAuthMailConfigured()) {
       return badRequest(
-        "Email sending is not configured on this server, so invitations cannot be sent. Set a password instead.",
+        "O envio de e-mails não está configurado neste servidor, então não é possível enviar convites. Defina uma senha.",
       );
     }
 
@@ -51,7 +51,7 @@ export async function POST(req: Request) {
     const row = existing.rows[0];
 
     if (row?.is_active) {
-      return badRequest("A user with this email already exists.", 409);
+      return badRequest("Já existe um usuário com este e-mail.", 409);
     }
 
     if (row) {

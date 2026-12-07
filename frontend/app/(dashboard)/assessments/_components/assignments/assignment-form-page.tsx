@@ -27,14 +27,14 @@ const MAX_FIELDS = 10;
 
 const FIELD_TYPES: { value: SubmissionFieldType; label: string }[] = [
   { value: "link", label: "Link" },
-  { value: "short_text", label: "Short answer" },
-  { value: "long_text", label: "Long answer" },
+  { value: "short_text", label: "Resposta curta" },
+  { value: "long_text", label: "Resposta longa" },
 ];
 
 /** What a new assignment starts with: a link to the work, and optional notes. */
 const DEFAULT_FIELDS: SubmissionField[] = [
-  { id: "link", label: "Link to your work", type: "link", required: true, hint: "A repository or a live demo" },
-  { id: "notes", label: "Notes", type: "long_text", required: false, hint: "Anything we should know, such as how to run it" },
+  { id: "link", label: "Link do seu trabalho", type: "link", required: true, hint: "Um repositório ou uma demonstração online" },
+  { id: "notes", label: "Observações", type: "long_text", required: false, hint: "Qualquer coisa que devemos saber, como instruções de uso" },
 ];
 
 const newFieldId = () => `f${Math.random().toString(36).slice(2, 8)}`;
@@ -78,19 +78,19 @@ export function AssignmentFormPage({ assignment }: { assignment: Assignment | nu
 
   const handleSave = () => {
     const days = Number(dueDays);
-    if (!title.trim()) return toast.warning("Give the assignment a title.");
+    if (!title.trim()) return toast.warning("Dê um título à atividade.");
     if (!Number.isInteger(days) || days < 1 || days > 90) {
-      return toast.warning("Days to hand in must be a whole number, from 1 to 90.");
+      return toast.warning("Os dias para entrega devem ser um número inteiro, de 1 a 90.");
     }
     const kept = resources
       .map((r) => ({ label: r.label.trim(), url: r.url.trim() }))
       .filter((r) => r.label || r.url);
     if (kept.some((r) => !r.label || !isWebUrl(r.url))) {
-      return toast.warning("Each link needs a name and a web address starting with http:// or https://.");
+      return toast.warning("Cada link precisa de um nome e de um endereço web começando com http:// ou https://.");
     }
 
-    if (fields.length === 0) return toast.warning("Add at least one field to the hand-in form.");
-    if (fields.some((f) => !f.label.trim())) return toast.warning("Give every hand-in field a label.");
+    if (fields.length === 0) return toast.warning("Adicione pelo menos um campo ao formulário de entrega.");
+    if (fields.some((f) => !f.label.trim())) return toast.warning("Dê um rótulo a cada campo de entrega.");
     const cleanedFields = fields.map((f) => {
       const hint = f.hint?.trim();
       return { id: f.id, label: f.label.trim(), type: f.type, required: f.required, ...(hint ? { hint } : {}) };
@@ -105,10 +105,10 @@ export function AssignmentFormPage({ assignment }: { assignment: Assignment | nu
     };
     const options = {
       onSuccess: () => {
-        toast.success(assignment ? "Assignment updated" : "Assignment created");
+        toast.success(assignment ? "Atividade atualizada" : "Atividade criada");
         router.push(BACK);
       },
-      onError: (error: Error) => toast.error(error.message || "Failed to save the assignment"),
+      onError: (error: Error) => toast.error(error.message || "Não foi possível salvar a atividade"),
     };
     if (assignment) update.mutate(input, options);
     else create.mutate(input, options);
@@ -121,16 +121,16 @@ export function AssignmentFormPage({ assignment }: { assignment: Assignment | nu
       <header className="flex shrink-0 flex-wrap items-center justify-between gap-x-4 gap-y-3 border-b border-slate-300 px-4 py-4 sm:px-8 dark:border-neutral-700">
         <div className="min-w-0">
           <p className="text-sm text-slate-600 dark:text-neutral-400">
-            {assignment ? "Edit assignment" : "New assignment"}
+            {assignment ? "Editar atividade" : "Nova atividade"}
           </p>
           <h1 className="mt-0.5 truncate text-xl font-semibold leading-tight text-slate-900 dark:text-neutral-100">
-            {title.trim() || "Untitled assignment"}
+            {title.trim() || "Atividade sem título"}
           </h1>
         </div>
 
         <div className="flex shrink-0 items-center gap-2">
           <Button variant="cancel" render={<Link href={BACK} />} className="h-9 cursor-pointer px-4 text-sm">
-            Cancel
+            Cancelar
           </Button>
           <Button
             onClick={handleSave}
@@ -138,7 +138,7 @@ export function AssignmentFormPage({ assignment }: { assignment: Assignment | nu
             className="h-9 cursor-pointer gap-2 border-none bg-theme px-4 text-sm font-semibold text-white shadow-none hover:bg-theme-hover disabled:opacity-70"
           >
             {isPending && <Spinner className="size-4" />}
-            {isPending ? "Saving" : "Save assignment"}
+            {isPending ? "Salvando" : "Salvar atividade"}
           </Button>
         </div>
       </header>
@@ -147,14 +147,14 @@ export function AssignmentFormPage({ assignment }: { assignment: Assignment | nu
         <section className="space-y-5 p-4 sm:p-8 lg:overflow-y-auto lg:border-r lg:border-slate-300 dark:lg:border-neutral-700">
           <div>
             <Label htmlFor={`${uid}-title`} className="mb-1.5 block text-sm font-medium">
-              Title
+              Título
             </Label>
             <Input
               id={`${uid}-title`}
               autoFocus={!assignment}
               value={title}
               onChange={(e) => setTitle(e.target.value)}
-              placeholder="e.g. Build a small job board"
+              placeholder="Ex.: Montar um cardápio digital"
               maxLength={255}
               className={`h-10 ${fieldCls}`}
             />
@@ -162,13 +162,13 @@ export function AssignmentFormPage({ assignment }: { assignment: Assignment | nu
 
           <div>
             <Label htmlFor={`${uid}-description`} className="mb-1.5 block text-sm font-medium">
-              Brief and requirements
+              Descrição e requisitos
             </Label>
             <Textarea
               id={`${uid}-description`}
               value={description}
               onChange={(e) => setDescription(e.target.value)}
-              placeholder={"What should they build?\nWhich stack, what to include, how it will be judged."}
+              placeholder={"O que o candidato deve fazer?\nO que incluir e como será avaliado."}
               rows={12}
               className={`resize-y ${fieldCls}`}
             />
@@ -176,7 +176,7 @@ export function AssignmentFormPage({ assignment }: { assignment: Assignment | nu
 
           <div className="w-52">
             <Label htmlFor={`${uid}-due`} className="mb-1.5 block text-sm font-medium">
-              Days to hand in
+              Dias para entregar
             </Label>
             <Input
               id={`${uid}-due`}
@@ -188,14 +188,14 @@ export function AssignmentFormPage({ assignment }: { assignment: Assignment | nu
               className={`h-10 ${fieldCls}`}
             />
             <p className="mt-1 text-xs text-slate-500 dark:text-neutral-400">
-              Counted from when you send it. After that the link stops accepting work.
+              Contados a partir do envio. Depois disso, o link deixa de aceitar entregas.
             </p>
           </div>
 
           <div>
             <div className="mb-1.5 flex items-center justify-between">
               <Label className="text-sm font-medium">
-                Resource links <span className="font-normal text-slate-400">(optional)</span>
+                Links de apoio <span className="font-normal text-slate-400">(opcional)</span>
               </Label>
               {resources.length < MAX_RESOURCES && (
                 <Button
@@ -205,12 +205,12 @@ export function AssignmentFormPage({ assignment }: { assignment: Assignment | nu
                   onClick={() => setResources((list) => [...list, { label: "", url: "" }])}
                 >
                   <HugeiconsIcon icon={PlusSignIcon} className="size-3.5" />
-                  Add link
+                  Adicionar link
                 </Button>
               )}
             </div>
             <p className="mb-2 text-xs text-slate-500 dark:text-neutral-400">
-              A spec document, a design, or a starter repository. Paste a shared link; files are not uploaded here.
+              Um documento de especificação, um design ou um repositório inicial. Cole um link compartilhado; os arquivos não são enviados aqui.
             </p>
             <div className="space-y-2">
               {resources.map((resource, index) => (
@@ -218,23 +218,23 @@ export function AssignmentFormPage({ assignment }: { assignment: Assignment | nu
                   <Input
                     value={resource.label}
                     onChange={(e) => setResource(index, { label: e.target.value })}
-                    placeholder="Name"
+                    placeholder="Nome"
                     maxLength={120}
-                    aria-label={`Link ${index + 1} name`}
+                    aria-label={`Nome do link ${index + 1}`}
                     className={`h-9 w-36 shrink-0 ${fieldCls}`}
                   />
                   <Input
                     value={resource.url}
                     onChange={(e) => setResource(index, { url: e.target.value })}
                     placeholder="https://"
-                    aria-label={`Link ${index + 1} address`}
+                    aria-label={`Endereço do link ${index + 1}`}
                     className={`h-9 min-w-0 flex-1 ${fieldCls}`}
                   />
                   <Button
                     type="button"
                     variant="cancel"
                     className="h-9 shrink-0 px-2.5"
-                    aria-label={`Remove link ${index + 1}`}
+                    aria-label={`Remover link ${index + 1}`}
                     onClick={() => setResources((list) => list.filter((_, i) => i !== index))}
                   >
                     <HugeiconsIcon icon={Delete02Icon} className="size-4" />
@@ -246,7 +246,7 @@ export function AssignmentFormPage({ assignment }: { assignment: Assignment | nu
 
           <div>
             <div className="mb-1.5 flex items-center justify-between">
-              <Label className="text-sm font-medium">Hand-in form</Label>
+              <Label className="text-sm font-medium">Formulário de entrega</Label>
               {fields.length < MAX_FIELDS && (
                 <Button
                   type="button"
@@ -260,13 +260,13 @@ export function AssignmentFormPage({ assignment }: { assignment: Assignment | nu
                   }
                 >
                   <HugeiconsIcon icon={PlusSignIcon} className="size-3.5" />
-                  Add field
+                  Adicionar campo
                 </Button>
               )}
             </div>
             <p className="mb-2 text-xs text-slate-500 dark:text-neutral-400">
-              What the candidate fills in to hand in their work. Each assignment keeps the form it was sent with, so
-              changing this later does not affect assignments already sent.
+              O que o candidato preenche para entregar o trabalho. Cada atividade mantém o formulário com que foi enviada, então
+              alterar isto depois não afeta atividades já enviadas.
             </p>
             <div className="space-y-3">
               {fields.map((field, index) => (
@@ -278,9 +278,9 @@ export function AssignmentFormPage({ assignment }: { assignment: Assignment | nu
                     <Input
                       value={field.label}
                       onChange={(e) => setField(index, { label: e.target.value })}
-                      placeholder="Label, e.g. Link to your repository"
+                      placeholder="Rótulo, ex.: Link do seu repositório"
                       maxLength={120}
-                      aria-label={`Field ${index + 1} label`}
+                      aria-label={`Rótulo do campo ${index + 1}`}
                       className={`h-9 min-w-0 flex-1 ${fieldCls}`}
                     />
                     <Select
@@ -289,7 +289,7 @@ export function AssignmentFormPage({ assignment }: { assignment: Assignment | nu
                       onValueChange={(value) => value && setField(index, { type: value as SubmissionFieldType })}
                     >
                       <SelectTrigger
-                        aria-label={`Field ${index + 1} type`}
+                        aria-label={`Tipo do campo ${index + 1}`}
                         className="w-40 shrink-0 rounded-md border-slate-300 data-[size=default]:h-9 bg-gray-100 shadow-none dark:border-neutral-600 dark:bg-neutral-800"
                       >
                         <SelectValue />
@@ -306,9 +306,9 @@ export function AssignmentFormPage({ assignment }: { assignment: Assignment | nu
                   <Input
                     value={field.hint ?? ""}
                     onChange={(e) => setField(index, { hint: e.target.value })}
-                    placeholder="Help text under the field (optional)"
+                    placeholder="Texto de ajuda abaixo do campo (opcional)"
                     maxLength={200}
-                    aria-label={`Field ${index + 1} help text`}
+                    aria-label={`Texto de ajuda do campo ${index + 1}`}
                     className={`h-9 ${fieldCls}`}
                   />
                   <div className="flex items-center justify-between gap-2">
@@ -317,7 +317,7 @@ export function AssignmentFormPage({ assignment }: { assignment: Assignment | nu
                         checked={field.required}
                         onCheckedChange={(checked) => setField(index, { required: checked === true })}
                       />
-                      Required
+                      Obrigatório
                     </label>
                     <div className="flex items-center gap-1">
                       <Button
@@ -325,7 +325,7 @@ export function AssignmentFormPage({ assignment }: { assignment: Assignment | nu
                         variant="cancel"
                         className="h-8 px-2"
                         disabled={index === 0}
-                        aria-label={`Move field ${index + 1} up`}
+                        aria-label={`Mover campo ${index + 1} para cima`}
                         onClick={() => moveField(index, -1)}
                       >
                         <HugeiconsIcon icon={ArrowUp01Icon} className="size-4" />
@@ -335,7 +335,7 @@ export function AssignmentFormPage({ assignment }: { assignment: Assignment | nu
                         variant="cancel"
                         className="h-8 px-2"
                         disabled={index === fields.length - 1}
-                        aria-label={`Move field ${index + 1} down`}
+                        aria-label={`Mover campo ${index + 1} para baixo`}
                         onClick={() => moveField(index, 1)}
                       >
                         <HugeiconsIcon icon={ArrowDown01Icon} className="size-4" />
@@ -345,7 +345,7 @@ export function AssignmentFormPage({ assignment }: { assignment: Assignment | nu
                         variant="cancel"
                         className="h-8 px-2"
                         disabled={fields.length === 1}
-                        aria-label={`Remove field ${index + 1}`}
+                        aria-label={`Remover campo ${index + 1}`}
                         onClick={() => setFields((list) => list.filter((_, i) => i !== index))}
                       >
                         <HugeiconsIcon icon={Delete02Icon} className="size-4" />
@@ -360,7 +360,7 @@ export function AssignmentFormPage({ assignment }: { assignment: Assignment | nu
 
         <section className="min-w-0 bg-slate-50 p-4 sm:p-8 lg:overflow-y-auto dark:bg-neutral-900/40">
           <p className="mb-2 text-xs font-semibold uppercase tracking-wide text-slate-400 dark:text-neutral-500">
-            Preview: what the candidate sees
+            Pré-visualização: o que o candidato vê
           </p>
           <AssignmentPreview
             title={title}

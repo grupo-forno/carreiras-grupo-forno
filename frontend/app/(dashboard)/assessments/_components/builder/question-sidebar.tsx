@@ -33,10 +33,10 @@ export function QuestionSidebar({
       {/* Same height as the question bar next to it */}
       <div className="flex h-14 shrink-0 items-center justify-between gap-3 border-b border-slate-300 px-4 dark:border-neutral-700">
         <h2 className="text-sm font-semibold text-slate-900 dark:text-neutral-100">
-          {questions.length} {questions.length === 1 ? "question" : "questions"}
+          {questions.length} {questions.length === 1 ? "pergunta" : "perguntas"}
         </h2>
         <p className="text-sm tabular-nums text-slate-600 dark:text-neutral-400">
-          {totalPoints} {totalPoints === 1 ? "point" : "points"}
+          {totalPoints} {totalPoints === 1 ? "ponto" : "pontos"}
         </p>
       </div>
 
@@ -64,7 +64,7 @@ export function QuestionSidebar({
             className="h-10 w-full cursor-pointer gap-2 rounded-md border-none bg-theme text-sm font-semibold text-white shadow-none hover:bg-theme-hover"
           >
             <HugeiconsIcon icon={PlusSignIcon} className="size-4" strokeWidth={2.5} />
-            Add question
+            Adicionar pergunta
           </Button>
         )}
       </div>

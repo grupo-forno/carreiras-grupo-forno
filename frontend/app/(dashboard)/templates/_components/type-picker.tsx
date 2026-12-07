@@ -22,8 +22,8 @@ const TYPE_ICONS: Record<TemplateType, typeof Mail01Icon> = {
 };
 
 const TYPE_DESCRIPTIONS: Record<TemplateType, string> = {
-  email: "A message sent to a candidate, such as a rejection or an offer letter.",
-  event: "Invite a candidate to pick an interview time, with a meeting link or a location.",
+  email: "Uma mensagem enviada ao candidato, como uma reprovação ou uma carta-proposta.",
+  event: "Convide o candidato para escolher um horário de entrevista, com link de reunião ou endereço.",
 };
 
 interface TemplateTypePickerProps {
@@ -46,16 +46,16 @@ export function TemplateTypePicker({
       <DialogContent className="max-w-[calc(100%-2rem)] gap-0 rounded-xl border-slate-200 bg-white p-6 sm:max-w-[640px] dark:border-neutral-800 dark:bg-neutral-900">
         <DialogHeader className="mb-5 gap-1">
           <DialogTitle className="text-lg font-semibold text-slate-900 dark:text-neutral-100">
-            New template
+            Novo modelo
           </DialogTitle>
           <DialogDescription className="text-sm leading-relaxed text-slate-600 dark:text-neutral-400">
-            Choose what you are building. The type decides which variables you
-            can use in the builder.
+            Escolha o que você vai criar. O tipo define quais variáveis você
+            pode usar no editor.
           </DialogDescription>
         </DialogHeader>
 
         <RadioGroup
-          aria-label="Template type"
+          aria-label="Tipo de modelo"
           value={pickedType ?? ""}
           onValueChange={(v) => onPickType(v || null)}
           className="gap-2.5"
@@ -88,14 +88,14 @@ export function TemplateTypePicker({
 
         <DialogFooter className="mt-6">
           <Button variant="cancel" onClick={onClose} className="h-9 px-4 text-sm">
-            Cancel
+            Cancelar
           </Button>
           <Button
             disabled={!pickedType}
             onClick={onContinue}
             className="h-9 gap-2 border-none bg-theme px-4 text-sm font-semibold text-white hover:bg-theme-hover disabled:opacity-50"
           >
-            Continue
+            Continuar
           </Button>
         </DialogFooter>
       </DialogContent>

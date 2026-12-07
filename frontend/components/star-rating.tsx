@@ -4,7 +4,7 @@ import { HugeiconsIcon } from "@hugeicons/react";
 import { StarIcon } from "@hugeicons/core-free-icons";
 import { cn } from "@/lib/utils";
 
-export const RATING_LABELS = ["Poor", "Below average", "Average", "Good", "Excellent"];
+export const RATING_LABELS = ["Ruim", "Abaixo da média", "Média", "Boa", "Excelente"];
 
 interface StarRatingProps {
   value: number | null;
@@ -28,7 +28,7 @@ export function StarRating({ value, onChange, label, disabled, size = "md" }: St
             role="radio"
             disabled={disabled}
             aria-checked={value === n}
-            aria-label={`${n} of 5, ${RATING_LABELS[n - 1]}`}
+            aria-label={`${n} de 5, ${RATING_LABELS[n - 1]}`}
             title={RATING_LABELS[n - 1]}
             onClick={() => onChange(value === n ? null : n)}
             className="cursor-pointer rounded-md p-0.5 transition-colors hover:bg-amber-50 disabled:cursor-default dark:hover:bg-amber-950/30"

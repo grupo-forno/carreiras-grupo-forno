@@ -140,7 +140,7 @@ describe("applying with answers", () => {
     const res = await apply("skipper", [why()]);
 
     expect(res.status).toBe(400);
-    expect(res.body.error).toBe('Please answer "Right to work?"');
+    expect(res.body.error).toBe('Responda: "Right to work?"');
     expect(await saved("skipper")).toBeUndefined();
   });
 

@@ -55,7 +55,7 @@ export const BoardCard = memo(function BoardCard({
   const [{ isDragging }, dragRef, previewRef] = useDrag<DragItem, unknown, { isDragging: boolean }>(
     {
       type: CARD_TYPE,
-      item: { id: candidate.id, name: candidate.firstName, subtitle: `Applied ${applied}` },
+      item: { id: candidate.id, name: candidate.firstName, subtitle: `Candidatou-se ${applied}` },
       canDrag: !isMoving,
       collect: (monitor) => ({ isDragging: monitor.isDragging() }),
     },
@@ -95,7 +95,7 @@ export const BoardCard = memo(function BoardCard({
       role="button"
       tabIndex={0}
       aria-busy={isMoving}
-      aria-label={`${name}, applied ${applied}. ${selectionMode ? "Toggle selection" : "Open profile"}`}
+      aria-label={`${name}, candidatou-se ${applied}. ${selectionMode ? "Alternar seleção" : "Abrir perfil"}`}
       aria-pressed={selectionMode ? isSelected : undefined}
       onClick={open}
       onKeyDown={openWithKey}
@@ -114,7 +114,7 @@ export const BoardCard = memo(function BoardCard({
       <div className="shrink-0" onClick={(e) => e.stopPropagation()}>
         <Checkbox
           variant="theme"
-          aria-label={`Select ${name}`}
+          aria-label={`Selecionar ${name}`}
           checked={isSelected}
           onCheckedChange={() => onToggleSelect(candidate.id)}
           className="size-5 bg-white dark:bg-neutral-900"
@@ -126,7 +126,7 @@ export const BoardCard = memo(function BoardCard({
           {candidate.firstName}
         </p>
         <p className="truncate text-xs text-slate-500 dark:text-neutral-400">
-          Applied {applied}
+          Candidatou-se {applied}
         </p>
       </div>
 
@@ -146,7 +146,7 @@ export const BoardCard = memo(function BoardCard({
         <>
           <button
             type="button"
-            aria-label={`Flags for ${name}: ${flags.map((f) => f.label).join(", ")}`}
+            aria-label={`Alertas de ${name}: ${flags.map((f) => f.label).join(", ")}`}
             title={flags.map((f) => f.label).join(" · ")}
             onClick={(e) => {
               e.stopPropagation();

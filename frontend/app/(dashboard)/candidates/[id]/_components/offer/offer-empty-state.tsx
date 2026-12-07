@@ -27,12 +27,12 @@ export function OfferEmptyState({
         />
       </div>
       <p className="text-sm font-semibold text-slate-700 dark:text-neutral-300">
-        No offer yet
+        Nenhuma proposta ainda
       </p>
       <p className="mx-auto mt-1 max-w-[320px] text-sm text-slate-500 dark:text-neutral-400">
         {canCreate
-          ? `${candidateName} is at the offer stage. Create a draft to set the salary, start date and letter.`
-          : "Move the candidate to an offer stage to create their offer."}
+          ? `${candidateName} está na etapa de proposta. Crie um rascunho para definir salário, data de início e carta.`
+          : "Mova o candidato para uma etapa de proposta para criar a proposta dele."}
       </p>
       {canCreate && (
         <Button
@@ -41,7 +41,7 @@ export function OfferEmptyState({
           className="mt-4 h-9 gap-2 border-none bg-theme px-4 text-sm font-semibold text-white hover:bg-theme-hover"
         >
           {isCreating && <Spinner className="size-3.5" />}
-          {isCreating ? "Creating" : "Create offer draft"}
+          {isCreating ? "Criando" : "Criar rascunho de proposta"}
         </Button>
       )}
     </div>

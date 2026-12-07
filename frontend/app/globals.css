@@ -47,20 +47,20 @@
   --radius-2xl: calc(var(--radius) + 8px);
   --radius-3xl: calc(var(--radius) + 12px);
   --radius-4xl: calc(var(--radius) + 16px);
-  --color-brand: #355872;
+  --color-brand: #e06e2b;
   --color-theme: var(--theme-color);
   --color-theme-hover: var(--theme-color-hover);
 }
 
 :root {
   --background: oklch(1 0 0);
-  --foreground: oklch(0.145 0 0);
+  --foreground: #120606;
   --card: oklch(1 0 0);
   --card-foreground: oklch(0.145 0 0);
   --popover: oklch(1 0 0);
   --popover-foreground: oklch(0.145 0 0);
-  --primary: oklch(0.38 0.06 200);
-  --primary-foreground: oklch(0.98 0.02 200);
+  --primary: #e06e2b;
+  --primary-foreground: #ffffff;
   --secondary: oklch(0.967 0.001 286.375);
   --secondary-foreground: oklch(0.21 0.006 285.885);
   --muted: oklch(0.97 0 0);
@@ -77,17 +77,17 @@
   --chart-4: oklch(0.6 0.13 163);
   --chart-5: oklch(0.51 0.1 166);
   --radius: 0.625rem;
-  --sidebar: #fdfdfd;
+  --sidebar: #ffffff;
   --sidebar-foreground: #5c5c5c;
   --sidebar-primary: oklch(0.93 0 0);
   --sidebar-primary-foreground: oklch(0.22 0 0);
-  --sidebar-accent: #0e434b;
+  --sidebar-accent: #e06e2b;
   --sidebar-hover: oklch(0 0 0 / 0.055);
   --sidebar-accent-foreground: #ffffff;
   --sidebar-border: #cfcfcf;
   --sidebar-ring: oklch(0.55 0 0);
-  --theme-color: #145962;
-  --theme-color-hover: rgba(20, 89, 98, 0.9);
+  --theme-color: #e06e2b;
+  --theme-color-hover: rgba(224, 110, 43, 0.9);
 }
 
 .dark {

@@ -89,14 +89,14 @@ export function CandidateAiAnalysis({
   cv: CandidateCvAnalysisPayload | null;
 }) {
   if (!hasResume) {
-    return <Notice>No CV on file, so there is nothing for the AI to read.</Notice>;
+    return <Notice>Não há currículo cadastrado, então a IA não tem o que ler.</Notice>;
   }
 
   if (!cv) {
     return (
       <Notice>
-        There is no AI analysis for this candidate. A CV is analysed when a candidate applies, or when
-        their CV is replaced, while AI CV analysis is turned on.
+        Não há análise por IA para este candidato. O currículo é analisado quando o candidato se candidata, ou quando
+        o currículo é substituído, enquanto a análise de currículo por IA estiver ativada.
       </Notice>
     );
   }
@@ -107,10 +107,10 @@ export function CandidateAiAnalysis({
         <Spinner className="size-8" />
         <div>
           <p className="text-[15px] font-semibold text-slate-900 dark:text-neutral-100">
-            Reading the CV
+            Lendo o currículo
           </p>
           <p className="mx-auto mt-1 max-w-[300px] text-sm text-slate-500 dark:text-neutral-400">
-            This usually takes a few seconds.
+            Isso costuma levar alguns segundos.
           </p>
         </div>
       </div>
@@ -124,10 +124,10 @@ export function CandidateAiAnalysis({
         className="rounded-md border border-red-300 bg-red-50 px-4 py-4 dark:border-red-900/50 dark:bg-red-950/25"
       >
         <p className="text-[15px] font-semibold text-red-800 dark:text-red-300">
-          We couldn&apos;t analyse this CV
+          Não foi possível analisar este currículo
         </p>
         <p className="mt-1 text-sm leading-relaxed text-red-800 dark:text-red-200/90">
-          {cv.errorMessage ?? "Something went wrong while reading it."}
+          {cv.errorMessage ?? "Algo deu errado durante a leitura."}
         </p>
       </div>
     );
@@ -142,14 +142,14 @@ export function CandidateAiAnalysis({
     !!summary?.quickSummary || strengths.length > 0 || gaps.length > 0 || found.length > 0 || notFound.length > 0;
 
   if (!hasNotes) {
-    return <Notice>The AI read this CV but had nothing to note.</Notice>;
+    return <Notice>A IA leu este currículo, mas não tinha nada a anotar.</Notice>;
   }
 
   return (
     // Container queries for wide and narrow layouts
     <div className="@container space-y-4">
       {summary?.quickSummary && (
-        <Panel title="Summary">
+        <Panel title="Resumo">
           <p className="text-[15px] leading-relaxed text-slate-800 dark:text-neutral-200">
             {summary.quickSummary}
           </p>
@@ -159,12 +159,12 @@ export function CandidateAiAnalysis({
       {(strengths.length > 0 || gaps.length > 0) && (
         <div className="grid gap-4 @2xl:grid-cols-2">
           {strengths.length > 0 && (
-            <Panel title="Strengths">
+            <Panel title="Pontos fortes">
               <BulletList items={strengths} />
             </Panel>
           )}
           {gaps.length > 0 && (
-            <Panel title="Gaps and things to check">
+            <Panel title="Lacunas e pontos a verificar">
               <BulletList items={gaps} />
             </Panel>
           )}
@@ -172,15 +172,15 @@ export function CandidateAiAnalysis({
       )}
 
       {(found.length > 0 || notFound.length > 0) && (
-        <Panel title="Skills this job asks for">
+        <Panel title="Habilidades que esta vaga pede">
           <div className="space-y-4">
             <SkillGroup
-              title="Found in the CV"
+              title="Encontradas no currículo"
               skills={found}
               chip="border-emerald-300 bg-emerald-50 text-emerald-900 dark:border-emerald-800 dark:bg-emerald-950/30 dark:text-emerald-200"
             />
             <SkillGroup
-              title="Not found in the CV"
+              title="Não encontradas no currículo"
               skills={notFound}
               chip="border-slate-300 bg-slate-50 text-slate-700 dark:border-neutral-700 dark:bg-neutral-800 dark:text-neutral-300"
             />
@@ -189,7 +189,7 @@ export function CandidateAiAnalysis({
       )}
 
       <p className="text-sm text-slate-500 dark:text-neutral-400">
-        These notes can be wrong or miss things. Read the CV yourself before you decide.
+        Estas anotações podem estar erradas ou deixar coisas passarem. Leia o currículo você mesmo antes de decidir.
       </p>
     </div>
   );

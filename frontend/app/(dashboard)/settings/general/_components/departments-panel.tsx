@@ -51,9 +51,9 @@ export function DepartmentsPanel({
       {
         onSuccess: () => {
           setAddOpen(false);
-          toast.success("Department added");
+          toast.success("Filial adicionada");
         },
-        onError: () => toast.error("Failed to add department"),
+        onError: () => toast.error("Não foi possível adicionar a filial"),
       },
     );
 
@@ -64,9 +64,9 @@ export function DepartmentsPanel({
       {
         onSuccess: () => {
           setEditTarget(null);
-          toast.success("Department updated");
+          toast.success("Filial atualizada");
         },
-        onError: () => toast.error("Failed to update department"),
+        onError: () => toast.error("Não foi possível atualizar a filial"),
       },
     );
   };
@@ -76,20 +76,20 @@ export function DepartmentsPanel({
     deleteDept.mutate(deleteTarget.id, {
       onSuccess: () => {
         setDeleteTarget(null);
-        toast.success("Department deleted");
+        toast.success("Filial excluída");
       },
-      onError: () => toast.error("Failed to delete department"),
+      onError: () => toast.error("Não foi possível excluir a filial"),
     });
   };
 
   return (
     <>
       <SettingsSection
-        title="Departments"
+        title="Filiais"
         description={
           departments.length > 0
-            ? `${departments.length} ${departments.length === 1 ? "team" : "teams"} you hire for. Every job belongs to one.`
-            : "The teams you hire for. Every job belongs to one."
+            ? `${departments.length} ${departments.length === 1 ? "filial" : "filiais"} para as quais você contrata. Toda vaga pertence a uma.`
+            : "As filiais para as quais você contrata. Toda vaga pertence a uma."
         }
         action={
           company && !isPending && isSuperAdmin ? (
@@ -99,14 +99,14 @@ export function DepartmentsPanel({
               className="h-8 shrink-0 cursor-pointer gap-1.5 px-3 text-sm"
             >
               <HugeiconsIcon icon={PlusSignIcon} className="size-4" strokeWidth={2} />
-              Add
+              Adicionar
             </Button>
           ) : undefined
         }
       >
         {!company ? (
           <p className="text-sm text-slate-600 dark:text-neutral-400">
-            Save your company profile first, then you can add departments.
+            Salve primeiro o perfil da empresa; depois você poderá adicionar filiais.
           </p>
         ) : isPending ? (
           <div className="space-y-2">
@@ -118,7 +118,7 @@ export function DepartmentsPanel({
           <>
             {departments.length === 0 ? (
               <p className="text-sm text-slate-600 dark:text-neutral-400">
-                No departments yet. Add teams like Engineering or Design to organise your hiring.
+                Nenhuma filial ainda. Adicione filiais para organizar suas contratações.
               </p>
             ) : (
               <ul className="max-h-[22rem] divide-y divide-slate-200 overflow-y-auto rounded-md border border-slate-300 dark:divide-neutral-800 dark:border-neutral-700">
@@ -131,8 +131,8 @@ export function DepartmentsPanel({
                     <div className="flex shrink-0 items-center gap-1">
                       <Button
                         variant="ghost"
-                        aria-label={`Rename ${dept.name}`}
-                        title="Rename"
+                        aria-label={`Renomear ${dept.name}`}
+                        title="Renomear"
                         onClick={() => setEditTarget(dept)}
                         className={iconButton}
                       >
@@ -140,8 +140,8 @@ export function DepartmentsPanel({
                       </Button>
                       <Button
                         variant="ghost"
-                        aria-label={`Delete ${dept.name}`}
-                        title="Delete"
+                        aria-label={`Excluir ${dept.name}`}
+                        title="Excluir"
                         onClick={() => setDeleteTarget(dept)}
                         className={`${iconButton} hover:!bg-red-50 hover:!text-red-700 dark:hover:!bg-red-950/40 dark:hover:!text-red-400`}
                       >
@@ -160,18 +160,18 @@ export function DepartmentsPanel({
 
       <DepartmentNameDialog
         open={addOpen}
-        title="Add department"
-        submitLabel="Add department"
-        pendingLabel="Adding"
+        title="Adicionar filial"
+        submitLabel="Adicionar filial"
+        pendingLabel="Adicionando…"
         isPending={createDept.isPending}
         onClose={() => setAddOpen(false)}
         onSubmit={handleAdd}
       />
       <DepartmentNameDialog
         open={editTarget !== null}
-        title="Rename department"
-        submitLabel="Save"
-        pendingLabel="Saving"
+        title="Renomear filial"
+        submitLabel="Salvar"
+        pendingLabel="Salvando…"
         initialName={editTarget?.name}
         isPending={updateDept.isPending}
         onClose={() => setEditTarget(null)}
@@ -179,11 +179,11 @@ export function DepartmentsPanel({
       />
       <ConfirmDeleteDialog
         open={deleteTarget !== null}
-        title="Delete this department?"
+        title="Excluir esta filial?"
         description={
           <>
-            <ConfirmDeleteName>{deleteTarget?.name}</ConfirmDeleteName> will be
-            permanently deleted. This cannot be undone.
+            <ConfirmDeleteName>{deleteTarget?.name}</ConfirmDeleteName> será
+            excluída permanentemente. Esta ação não pode ser desfeita.
           </>
         }
         isPending={deleteDept.isPending}

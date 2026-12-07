@@ -38,16 +38,16 @@ interface Options {
 
 function showAutomationToasts(automation: StageAutomationFlags | undefined) {
   if (automation?.assessmentInvite === "skipped_active_invite") {
-    toast.message("Assessment invite already active");
+    toast.message("O convite da avaliação já está ativo");
   } else if (automation?.assessmentInvite === "sent") {
-    toast.success("Assessment invite sent");
+    toast.success("Convite da avaliação enviado");
   }
   if (automation?.assignmentInvite === "sent") {
-    toast.success("Assignment sent");
+    toast.success("Atividade enviada");
   } else if (automation?.assignmentInvite === "skipped_active_invite") {
-    toast.message("They already have this assignment");
+    toast.message("O candidato já recebeu esta atividade");
   } else if (automation?.assignmentInvite === "failed") {
-    toast.error("The assignment could not be sent");
+    toast.error("Não foi possível enviar a atividade");
   }
 }
 
@@ -120,12 +120,12 @@ export function useBoardMoves(
           onSuccess: (res) => {
             showAutomationToasts(res.stageAutomation);
             if (!crossesStage) return;
-            const label = `Moved ${fullName(card)} to ${stage.name}`;
+            const label = `${fullName(card)}: movido para ${stage.name}`;
             // No undo once an email is sent
             if (undoable && !hasEffects(effects) && fromStageId !== -1) {
               toast.success(label, {
                 action: {
-                  label: "Undo",
+                  label: "Desfazer",
                   onClick: () => runMoveRef.current(candidateId, fromStageId, fromIndex, false),
                 },
               });
@@ -135,7 +135,7 @@ export function useBoardMoves(
           },
           onError: (error) => {
             queryClient.setQueryData<Board>(key, before);
-            toast.error(error.message || "Couldn't move the candidate. Try again.");
+            toast.error(error.message || "Não foi possível mover o candidato. Tente novamente.");
           },
           onSettled: () => {
             setMoving([candidateId], false);
@@ -170,31 +170,31 @@ export function useBoardMoves(
         {
           onSuccess: ({ data }) => {
             if (data.moved.length > 0) {
-              toast.success(`Moved ${plural(data.moved.length, "candidate", "candidates")} to ${stage.name}`);
+              toast.success(`${plural(data.moved.length, "candidato movido", "candidatos movidos")} para ${stage.name}`);
             }
             if (data.failed.length > 0) {
-              toast.error(`${plural(data.failed.length, "candidate", "candidates")} couldn't be moved`);
+              toast.error(plural(data.failed.length, "candidato não pôde ser movido", "candidatos não puderam ser movidos"));
             }
             if (data.assessmentInvitesSent > 0) {
-              toast.success(`Assessment sent to ${plural(data.assessmentInvitesSent, "candidate", "candidates")}`);
+              toast.success(`Avaliação enviada a ${plural(data.assessmentInvitesSent, "candidato", "candidatos")}`);
             }
             if (data.assessmentInvitesSkipped > 0) {
-              toast.message(`${plural(data.assessmentInvitesSkipped, "candidate", "candidates")} already had the assessment`);
+              toast.message(`${plural(data.assessmentInvitesSkipped, "candidato já tinha", "candidatos já tinham")} a avaliação`);
             }
             if (data.assignmentInvitesSent > 0) {
-              toast.success(`Assignment sent to ${plural(data.assignmentInvitesSent, "candidate", "candidates")}`);
+              toast.success(`Atividade enviada a ${plural(data.assignmentInvitesSent, "candidato", "candidatos")}`);
             }
             if (data.assignmentInvitesSkipped > 0) {
-              toast.message(`${plural(data.assignmentInvitesSkipped, "candidate", "candidates")} already had the assignment`);
+              toast.message(`${plural(data.assignmentInvitesSkipped, "candidato já tinha", "candidatos já tinham")} a atividade`);
             }
             if (data.assignmentInvitesFailed > 0) {
-              toast.error(`Assignment not sent to ${plural(data.assignmentInvitesFailed, "candidate", "candidates")}`);
+              toast.error(`Atividade não enviada a ${plural(data.assignmentInvitesFailed, "candidato", "candidatos")}`);
             }
             onBulkMovedRef.current?.();
           },
           onError: (error) => {
             queryClient.setQueryData<Board>(key, before);
-            toast.error(error.message || "Couldn't move the candidates. Try again.");
+            toast.error(error.message || "Não foi possível mover os candidatos. Tente novamente.");
           },
           onSettled: () => {
             setMoving(candidateIds, false);
@@ -237,7 +237,7 @@ export function useBoardMoves(
         .map((id) => byId.get(id))
         .filter((c): c is BoardCandidate => !!c && stageKeyOf(c) !== toStageId && !movingIds.has(c.id));
       if (candidates.length === 0) {
-        toast.message(`Already in ${stage.name}`);
+        toast.message(`Os candidatos já estão em ${stage.name}`);
         return;
       }
 

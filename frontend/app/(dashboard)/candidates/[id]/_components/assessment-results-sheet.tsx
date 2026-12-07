@@ -35,37 +35,37 @@ const STATE_STYLES: Record<
   { label: string; pill: string; chip: string; icon: typeof CheckmarkCircle02Icon }
 > = {
   correct: {
-    label: "Correct",
+    label: "Correta",
     pill: "bg-green-50 text-green-800 dark:bg-green-950/30 dark:text-green-300",
     chip: "border-green-300 bg-green-50 text-green-800 dark:border-green-800 dark:bg-green-950/30 dark:text-green-300",
     icon: CheckmarkCircle02Icon,
   },
   incorrect: {
-    label: "Incorrect",
+    label: "Incorreta",
     pill: "bg-red-50 text-red-800 dark:bg-red-950/30 dark:text-red-300",
     chip: "border-red-300 bg-red-50 text-red-800 dark:border-red-800 dark:bg-red-950/30 dark:text-red-300",
     icon: CancelCircleIcon,
   },
   partial: {
-    label: "Partly correct",
+    label: "Parcialmente correta",
     pill: "bg-amber-50 text-amber-800 dark:bg-amber-950/30 dark:text-amber-300",
     chip: "border-amber-300 bg-amber-50 text-amber-800 dark:border-amber-800 dark:bg-amber-950/30 dark:text-amber-300",
     icon: CheckmarkCircle01Icon,
   },
   graded: {
-    label: "Graded",
+    label: "Corrigida",
     pill: "bg-green-50 text-green-800 dark:bg-green-950/30 dark:text-green-300",
     chip: "border-green-300 bg-green-50 text-green-800 dark:border-green-800 dark:bg-green-950/30 dark:text-green-300",
     icon: CheckmarkCircle02Icon,
   },
   review: {
-    label: "Needs review",
+    label: "Precisa de correção",
     pill: "bg-amber-50 text-amber-800 dark:bg-amber-950/30 dark:text-amber-300",
     chip: "border-amber-300 bg-amber-50 text-amber-800 dark:border-amber-800 dark:bg-amber-950/30 dark:text-amber-300",
     icon: Alert02Icon,
   },
   unanswered: {
-    label: "Not answered",
+    label: "Não respondida",
     pill: "bg-slate-100 text-slate-700 dark:bg-neutral-800 dark:text-neutral-300",
     chip: "border-slate-300 bg-slate-100 text-slate-700 dark:border-neutral-600 dark:bg-neutral-800 dark:text-neutral-300",
     icon: MinusSignCircleIcon,
@@ -119,10 +119,10 @@ function Summary({ results }: { results: Results }) {
     <section className="space-y-4 px-6 py-5">
       <dl className="grid grid-cols-2 gap-3 sm:grid-cols-[repeat(auto-fit,minmax(150px,1fr))]">
         <Tile
-          label="Score"
+          label="Pontuação"
           sub={
             attempt.scoreRaw !== null && attempt.scoreTotal !== null
-              ? `${attempt.scoreRaw} of ${attempt.scoreTotal} points`
+              ? `${attempt.scoreRaw} de ${attempt.scoreTotal} pontos`
               : null
           }
         >
@@ -139,19 +139,19 @@ function Summary({ results }: { results: Results }) {
                       : "bg-red-50 text-red-800 dark:bg-red-950/30 dark:text-red-300"
                   }`}
                 >
-                  {attempt.passed ? "Passed" : "Failed"}
+                  {attempt.passed ? "Aprovado" : "Reprovado"}
                 </span>
               )}
             </div>
           ) : results.pendingReview > 0 ? (
-            <span className="text-amber-700 dark:text-amber-400">Pending review</span>
+            <span className="text-amber-700 dark:text-amber-400">Correção pendente</span>
           ) : (
-            <span className="text-slate-400">No score</span>
+            <span className="text-slate-400">Sem pontuação</span>
           )}
           {hasScore && (
             <div
               role="progressbar"
-              aria-label="Score"
+              aria-label="Pontuação"
               aria-valuemin={0}
               aria-valuemax={100}
               aria-valuenow={Math.round(score)}
@@ -166,16 +166,16 @@ function Summary({ results }: { results: Results }) {
         </Tile>
 
         {choiceTotal > 0 && (
-          <Tile label="Choice questions">
-            {summary.correct} of {choiceTotal} correct
+          <Tile label="Questões de múltipla escolha">
+            {summary.correct} de {choiceTotal} corretas
           </Tile>
         )}
 
         {results.pendingReview > 0 && (
-          <Tile label="Written answers">{results.pendingReview} to grade</Tile>
+          <Tile label="Respostas escritas">{results.pendingReview} para corrigir</Tile>
         )}
 
-        <Tile label="Completed" sub={duration ? `Took ${duration}` : null}>
+        <Tile label="Concluída em" sub={duration ? `Levou ${duration}` : null}>
           {formatDate(attempt.completedAt)}
         </Tile>
       </dl>
@@ -188,10 +188,10 @@ function Summary({ results }: { results: Results }) {
           />
           <span>
             {results.pendingReview === 1
-              ? "1 written answer is waiting for you to grade it."
-              : `${results.pendingReview} written answers are waiting for you to grade them.`}{" "}
-            The score and the pass or fail result appear once every one is graded, and until then
-            this assessment does not count toward the candidate&apos;s total.
+              ? "1 resposta escrita está aguardando sua correção."
+              : `${results.pendingReview} respostas escritas estão aguardando sua correção.`}{" "}
+            A pontuação e o resultado de aprovação ou reprovação aparecem quando todas forem corrigidas e, até lá,
+            esta avaliação não conta para o total do candidato.
           </span>
         </p>
       )}
@@ -203,11 +203,11 @@ function Summary({ results }: { results: Results }) {
 function QuestionNavigator({ questions }: { questions: ResultQuestion[] }) {
   return (
     <nav
-      aria-label="Jump to a question"
+      aria-label="Ir para uma questão"
       className="sticky top-0 z-10 flex flex-wrap items-center gap-1.5 border-y border-slate-300 bg-white px-6 py-3 dark:border-neutral-700 dark:bg-neutral-900"
     >
       <span className="mr-1.5 text-sm font-medium text-slate-600 dark:text-neutral-400">
-        Questions
+        Questões
       </span>
       {questions.map((q, idx) => {
         const state = getQuestionState(q);
@@ -215,8 +215,8 @@ function QuestionNavigator({ questions }: { questions: ResultQuestion[] }) {
           <button
             key={q.id}
             type="button"
-            aria-label={`Question ${idx + 1}, ${STATE_STYLES[state].label}`}
-            title={`Question ${idx + 1}: ${STATE_STYLES[state].label}`}
+            aria-label={`Questão ${idx + 1}, ${STATE_STYLES[state].label}`}
+            title={`Questão ${idx + 1}: ${STATE_STYLES[state].label}`}
             onClick={() =>
               document
                 .getElementById(`question-${q.id}`)
@@ -255,7 +255,7 @@ function OptionRow({
         className="size-5 shrink-0 text-green-600 dark:text-green-400"
       />
     );
-    tag = "Candidate's answer";
+    tag = "Resposta do candidato";
   } else if (isSelected) {
     box =
       "border-red-300 bg-red-50 text-red-900 dark:border-red-800 dark:bg-red-950/30 dark:text-red-200";
@@ -265,7 +265,7 @@ function OptionRow({
         className="size-5 shrink-0 text-red-600 dark:text-red-400"
       />
     );
-    tag = "Candidate's answer";
+    tag = "Resposta do candidato";
   } else if (isCorrect) {
     box =
       "border-green-300 bg-white text-slate-900 dark:border-green-800 dark:bg-neutral-900 dark:text-neutral-100";
@@ -275,7 +275,7 @@ function OptionRow({
         className="size-5 shrink-0 text-green-600 dark:text-green-400"
       />
     );
-    tag = "Correct answer";
+    tag = "Resposta correta";
   }
 
   return (
@@ -308,8 +308,8 @@ function GradeForm({ attemptId, question }: { attemptId: number; question: Resul
     grade.mutate(
       { questionId: question.id, points },
       {
-        onSuccess: () => toast.success("Grade saved"),
-        onError: (e) => toast.error(e.message || "Failed to save the grade"),
+        onSuccess: () => toast.success("Nota salva"),
+        onError: (e) => toast.error(e.message || "Falha ao salvar a nota"),
       },
     );
   };
@@ -323,7 +323,7 @@ function GradeForm({ attemptId, question }: { attemptId: number; question: Resul
       className="flex flex-wrap items-center gap-2"
     >
       <label htmlFor={`grade-${question.id}`} className="text-sm font-medium text-slate-800 dark:text-neutral-200">
-        Points
+        Pontos
       </label>
       <Input
         id={`grade-${question.id}`}
@@ -336,18 +336,18 @@ function GradeForm({ attemptId, question }: { attemptId: number; question: Resul
         onChange={(e) => setValue(e.target.value)}
         className="h-9 w-24 rounded-md border-slate-300 bg-gray-100 text-sm shadow-none dark:border-neutral-600 dark:bg-neutral-800"
       />
-      <span className="text-sm text-slate-500 dark:text-neutral-400">out of {question.points}</span>
+      <span className="text-sm text-slate-500 dark:text-neutral-400">de {question.points}</span>
       <Button
         type="submit"
         disabled={!valid || grade.isPending}
         className="h-9 gap-2 border-none bg-theme px-4 text-sm font-semibold text-white hover:bg-theme-hover"
       >
         {grade.isPending && <Spinner className="size-3.5" />}
-        {saved === null || saved === undefined ? "Save grade" : "Update grade"}
+        {saved === null || saved === undefined ? "Salvar nota" : "Atualizar nota"}
       </Button>
       {!valid && value.trim() !== "" && (
         <span className="text-xs font-medium text-red-600 dark:text-red-400">
-          Enter 0 to {question.points}.
+          Informe de 0 a {question.points}.
         </span>
       )}
     </form>
@@ -377,7 +377,7 @@ function QuestionCard({
     >
       <header className="flex items-center justify-between gap-3 px-5 pt-4">
         <span className="text-sm font-medium text-slate-500 dark:text-neutral-400">
-          Question {index + 1}
+          Questão {index + 1}
         </span>
         <div className="flex items-center gap-2.5">
           {(!isWritten || state === "graded") && (
@@ -409,12 +409,12 @@ function QuestionCard({
         {isWritten ? (
           <div className="rounded-md border border-slate-300 bg-slate-50 px-4 py-3 dark:border-neutral-700 dark:bg-neutral-950/40">
             <p className="text-xs font-medium text-slate-500 dark:text-neutral-400">
-              Candidate&apos;s response
+              Resposta do candidato
             </p>
             <p className="mt-1.5 whitespace-pre-wrap text-[15px] leading-relaxed text-slate-900 dark:text-neutral-100">
               {question.answer?.answerText?.trim() || (
                 <span className="italic text-slate-500 dark:text-neutral-400">
-                  No answer submitted
+                  Nenhuma resposta enviada
                 </span>
               )}
             </p>
@@ -457,7 +457,7 @@ export function AssessmentResultsSheetContent({
       <div className="flex flex-1 flex-col items-center justify-center gap-2 py-20">
         <Spinner className="size-6" />
         <p className="text-sm font-medium text-slate-500 dark:text-neutral-400">
-          Loading answers…
+          Carregando respostas…
         </p>
       </div>
     );
@@ -467,7 +467,7 @@ export function AssessmentResultsSheetContent({
     return (
       <div className="flex flex-1 flex-col items-center justify-center gap-3 p-6 text-center">
         <p className="text-sm font-medium text-slate-900 dark:text-neutral-100">
-          We couldn&apos;t load these answers.
+          Não foi possível carregar estas respostas.
         </p>
         <Button
           variant="cancel"
@@ -475,7 +475,7 @@ export function AssessmentResultsSheetContent({
           disabled={isFetching}
           className="h-9 px-4 text-sm"
         >
-          Try again
+          Tentar novamente
         </Button>
       </div>
     );

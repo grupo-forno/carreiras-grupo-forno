@@ -14,14 +14,7 @@ export function SiteHeader() {
           href="/"
           className="flex items-center gap-2 text-2xl font-semibold leading-none tracking-tight text-black dark:text-white select-none"
         >
-          <Image
-            src="/assets/openats-logo.png"
-            alt="OpenATS"
-            width={32}
-            height={32}
-            className="size-8 object-contain dark:brightness-0 dark:invert"
-          />
-          OpenATS
+          <Image src="/assets/grupo-forno-logo.jpg" alt="Grupo Forno" width={160} height={44} className="h-11 w-auto object-contain" />
         </Link>
 
         <div className="flex shrink-0 items-center gap-2">

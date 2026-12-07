@@ -3,14 +3,14 @@ import Link from "next/link";
 export type AssessmentsTab = "assessments" | "assignments";
 
 const TABS: { value: AssessmentsTab; label: string; href: string }[] = [
-  { value: "assessments", label: "Assessments", href: "/assessments" },
-  { value: "assignments", label: "Assignments", href: "/assessments?tab=assignments" },
+  { value: "assessments", label: "Avaliações", href: "/assessments" },
+  { value: "assignments", label: "Atividades", href: "/assessments?tab=assignments" },
 ];
 
 /** Question-based assessments and take-home assignments */
 export function AssessmentsTabs({ tab }: { tab: AssessmentsTab }) {
   return (
-    <nav aria-label="Assessment kinds" className="flex shrink-0 gap-6 border-b border-slate-300 px-6 dark:border-neutral-700">
+    <nav aria-label="Tipos de avaliação" className="flex shrink-0 gap-6 border-b border-slate-300 px-6 dark:border-neutral-700">
       {TABS.map((item) => {
         const active = item.value === tab;
         return (

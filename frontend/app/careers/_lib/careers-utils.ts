@@ -11,11 +11,11 @@ export type CareerJobRow = {
 };
 
 export const EMPLOYMENT_LABELS: Record<Job["employmentType"], string> = {
-  full_time: "Full-time",
-  part_time: "Part-time",
-  contract: "Contract",
-  internship: "Internship",
-  freelance: "Freelance",
+  full_time: "Tempo integral",
+  part_time: "Meio período",
+  contract: "Contrato",
+  internship: "Estágio",
+  freelance: "Freelancer",
 };
 
 export function employmentLabel(type: Job["employmentType"]) {
@@ -34,16 +34,16 @@ export function postedLabel(createdAt: string, now: number): string | null {
   if (Number.isNaN(created)) return null;
 
   const days = Math.round((startOfDay(now) - startOfDay(created)) / 86_400_000);
-  if (days <= 0) return "Posted today";
-  if (days === 1) return "Posted yesterday";
-  if (days < 7) return `Posted ${days} days ago`;
+  if (days <= 0) return "Publicada hoje";
+  if (days === 1) return "Publicada ontem";
+  if (days < 7) return `Publicada há ${days} dias`;
   if (days < 30) {
     const weeks = Math.floor(days / 7);
-    return `Posted ${weeks} ${weeks === 1 ? "week" : "weeks"} ago`;
+    return `Publicada há ${weeks} ${weeks === 1 ? "semana" : "semanas"}`;
   }
-  return `Posted ${new Date(created).toLocaleDateString("en-US", {
-    month: "short",
-    day: "numeric",
+  return `Publicada em ${new Date(created).toLocaleDateString("pt-BR", {
+    day: "2-digit",
+    month: "2-digit",
     year: "numeric",
   })}`;
 }

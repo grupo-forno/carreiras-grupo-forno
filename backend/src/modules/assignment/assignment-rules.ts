@@ -15,10 +15,10 @@ const webUrl = z
     } catch {
       return false;
     }
-  }, "Must be a web address starting with http:// or https://");
+  }, "Informe um endereço web começando com http:// ou https://");
 
 export const resourceSchema = z.object({
-  label: z.string().trim().min(1, "Give each link a name").max(120),
+  label: z.string().trim().min(1, "Dê um nome a cada link").max(120),
   url: webUrl,
 });
 
@@ -26,8 +26,8 @@ export const MAX_FIELDS = 10;
 const MAX_LENGTH = { link: 2000, short_text: 500, long_text: 5000 } as const;
 
 export const fieldSchema = z.object({
-  id: z.string().regex(/^[a-z0-9_-]{1,40}$/, "Invalid field id"),
-  label: z.string().trim().min(1, "Give each field a label").max(120),
+  id: z.string().regex(/^[a-z0-9_-]{1,40}$/, "ID de campo inválido"),
+  label: z.string().trim().min(1, "Dê um nome a cada campo").max(120),
   type: z.enum(["link", "short_text", "long_text"]),
   required: z.boolean(),
   hint: z.string().trim().max(200).optional(),
@@ -36,9 +36,9 @@ export const fieldSchema = z.object({
 /** The form a candidate fills in: at least one question, ids that are not repeated. */
 export const fieldsSchema = z
   .array(fieldSchema)
-  .min(1, "Add at least one field to the hand-in form")
+  .min(1, "Adicione ao menos um campo ao formulário de entrega")
   .max(MAX_FIELDS)
-  .refine((fields) => new Set(fields.map((f) => f.id)).size === fields.length, "Field ids must be different");
+  .refine((fields) => new Set(fields.map((f) => f.id)).size === fields.length, "Os IDs dos campos devem ser diferentes");
 
 export const answersSchema = z.record(z.string(), z.string());
 
@@ -65,12 +65,12 @@ export function checkAnswers(
   for (const field of fields) {
     const value = (answers[field.id] ?? "").trim();
     if (!value) {
-      if (field.required) return { ok: false, error: `${field.label} is required` };
+      if (field.required) return { ok: false, error: `${field.label} é obrigatório` };
       continue;
     }
-    if (value.length > MAX_LENGTH[field.type]) return { ok: false, error: `${field.label} is too long` };
+    if (value.length > MAX_LENGTH[field.type]) return { ok: false, error: `${field.label} está muito longo` };
     if (field.type === "link" && !isWebUrl(value)) {
-      return { ok: false, error: `${field.label} must be a web address starting with http:// or https://` };
+      return { ok: false, error: `${field.label} deve ser um endereço web começando com http:// ou https://` };
     }
     kept[field.id] = value;
   }

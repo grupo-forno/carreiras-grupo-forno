@@ -36,7 +36,7 @@ interface InterviewFeedbackDialogProps {
 }
 
 function formatFeedbackDate(iso: string) {
-  return new Date(iso).toLocaleDateString("en-US", {
+  return new Date(iso).toLocaleDateString("pt-BR", {
     month: "short",
     day: "numeric",
     year: "numeric",
@@ -44,10 +44,10 @@ function formatFeedbackDate(iso: string) {
 }
 
 export const RECOMMENDATIONS: { value: Recommendation; label: string; tone: string }[] = [
-  { value: "strong_no", label: "Strong no", tone: "bg-red-50 text-red-700 dark:bg-red-950/40 dark:text-red-400" },
-  { value: "no", label: "No", tone: "bg-orange-50 text-orange-700 dark:bg-orange-950/40 dark:text-orange-400" },
-  { value: "yes", label: "Yes", tone: "bg-green-50 text-green-700 dark:bg-green-950/40 dark:text-green-400" },
-  { value: "strong_yes", label: "Strong yes", tone: "bg-emerald-50 text-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-300" },
+  { value: "strong_no", label: "Não, com certeza", tone: "bg-red-50 text-red-700 dark:bg-red-950/40 dark:text-red-400" },
+  { value: "no", label: "Não", tone: "bg-orange-50 text-orange-700 dark:bg-orange-950/40 dark:text-orange-400" },
+  { value: "yes", label: "Sim", tone: "bg-green-50 text-green-700 dark:bg-green-950/40 dark:text-green-400" },
+  { value: "strong_yes", label: "Sim, com certeza", tone: "bg-emerald-50 text-emerald-800 dark:bg-emerald-950/40 dark:text-emerald-300" },
 ];
 
 const recommendationOf = (value: Recommendation | null) =>
@@ -84,8 +84,8 @@ function SubmittedScorecard({
         {canDelete && (
           <Button
             variant="ghost"
-            aria-label={`Delete scorecard from ${card.authorName}`}
-            title="Delete"
+            aria-label={`Excluir ficha de avaliação de ${card.authorName}`}
+            title="Excluir"
             onClick={onDelete}
             className="-mr-1.5 -mt-1 size-7 shrink-0 rounded-md p-0 text-slate-400 hover:bg-red-50 hover:text-red-700 dark:hover:bg-red-950/40 dark:hover:text-red-400"
           >
@@ -170,8 +170,8 @@ export function InterviewFeedbackDialog({
         ratings,
       },
       {
-        onSuccess: () => toast.success(mine ? "Scorecard updated" : "Scorecard submitted"),
-        onError: () => toast.error("Failed to submit the scorecard"),
+        onSuccess: () => toast.success(mine ? "Ficha de avaliação atualizada" : "Ficha de avaliação enviada"),
+        onError: () => toast.error("Falha ao enviar a ficha de avaliação"),
       },
     );
   };
@@ -181,10 +181,10 @@ export function InterviewFeedbackDialog({
       <DialogContent className="max-h-[calc(100dvh-2rem)] gap-5 overflow-y-auto border-slate-200 bg-white p-6 sm:max-w-2xl dark:border-neutral-800 dark:bg-neutral-900">
         <DialogHeader>
           <DialogTitle className="text-base font-semibold text-slate-900 dark:text-neutral-100">
-            Interview scorecard
+            Ficha de avaliação da entrevista
           </DialogTitle>
           <DialogDescription>
-            {interviewName}. Scorecards are only visible to your team.
+            {interviewName}. As fichas de avaliação são visíveis apenas para sua equipe.
           </DialogDescription>
         </DialogHeader>
 
@@ -197,13 +197,13 @@ export function InterviewFeedbackDialog({
             <p className="flex items-center gap-2.5 rounded-md border border-dashed border-slate-300 px-4 py-6 text-sm text-slate-600 dark:border-neutral-700 dark:text-neutral-300">
               <HugeiconsIcon icon={LockIcon} className="size-4 shrink-0" />
               {hiddenCount === 1
-                ? "1 scorecard is hidden"
-                : `${hiddenCount} scorecards are hidden`}{" "}
-              until you submit your own, so nobody&apos;s view sways another&apos;s.
+                ? "1 ficha de avaliação está oculta"
+                : `${hiddenCount} fichas de avaliação estão ocultas`}{" "}
+              até você enviar a sua, para que a opinião de um não influencie a de outro.
             </p>
           ) : cards.length === 0 ? (
             <p className="rounded-md border border-dashed border-slate-300 px-4 py-8 text-center text-sm text-slate-500 dark:border-neutral-700 dark:text-neutral-400">
-              No scorecards yet. Be the first to submit one.
+              Nenhuma ficha de avaliação ainda. Seja o primeiro a enviar.
             </p>
           ) : (
             cards.map((card) => (
@@ -215,8 +215,8 @@ export function InterviewFeedbackDialog({
                   deleteFeedback.mutate(
                     { interviewId, feedbackId: card.id },
                     {
-                      onSuccess: () => toast.success("Scorecard deleted"),
-                      onError: () => toast.error("Failed to delete the scorecard"),
+                      onSuccess: () => toast.success("Ficha de avaliação excluída"),
+                      onError: () => toast.error("Falha ao excluir a ficha de avaliação"),
                     },
                   )
                 }
@@ -227,7 +227,7 @@ export function InterviewFeedbackDialog({
 
         <div className="space-y-4 border-t border-slate-200 pt-4 dark:border-neutral-800">
           <h3 className="text-sm font-medium text-slate-800 dark:text-neutral-200">
-            {mine ? "Your scorecard" : "Fill in your scorecard"}
+            {mine ? "Sua ficha de avaliação" : "Preencha sua ficha de avaliação"}
           </h3>
 
           {criteria.length > 0 ? (
@@ -251,18 +251,18 @@ export function InterviewFeedbackDialog({
             </ul>
           ) : (
             <div className="flex flex-wrap items-center justify-between gap-2">
-              <span className="text-sm text-slate-800 dark:text-neutral-200">Overall</span>
+              <span className="text-sm text-slate-800 dark:text-neutral-200">Geral</span>
               <span className="flex items-center gap-2">
-                <StarRating label="Overall rating" size="sm" value={overall} onChange={setOverall} />
+                <StarRating label="Nota geral" size="sm" value={overall} onChange={setOverall} />
                 <span className="w-24 text-xs text-slate-500 dark:text-neutral-400">
-                  {overall ? RATING_LABELS[overall - 1] : "Optional"}
+                  {overall ? RATING_LABELS[overall - 1] : "Opcional"}
                 </span>
               </span>
             </div>
           )}
 
-          <div role="radiogroup" aria-label="Recommendation" className="flex flex-wrap items-center gap-2">
-            <span className="mr-1 text-sm text-slate-800 dark:text-neutral-200">Recommendation</span>
+          <div role="radiogroup" aria-label="Recomendação" className="flex flex-wrap items-center gap-2">
+            <span className="mr-1 text-sm text-slate-800 dark:text-neutral-200">Recomendação</span>
             {RECOMMENDATIONS.map((r) => (
               <button
                 key={r.value}
@@ -286,7 +286,7 @@ export function InterviewFeedbackDialog({
               htmlFor={`feedback-${interviewId}`}
               className="text-sm text-slate-800 dark:text-neutral-200"
             >
-              Notes
+              Observações
             </label>
             <Textarea
               id={`feedback-${interviewId}`}
@@ -295,7 +295,7 @@ export function InterviewFeedbackDialog({
               onKeyDown={(e) => {
                 if (e.key === "Enter" && (e.metaKey || e.ctrlKey)) handleSubmit();
               }}
-              placeholder="How did the interview go? Strengths and concerns."
+              placeholder="Como foi a entrevista? Pontos fortes e preocupações."
               rows={4}
               className="min-h-24 resize-y border-slate-300 bg-gray-100 text-sm shadow-none dark:border-neutral-600 dark:bg-neutral-800"
             />
@@ -303,11 +303,11 @@ export function InterviewFeedbackDialog({
 
           <div className="flex items-center justify-between gap-2">
             <span className="hidden text-xs text-slate-500 sm:block dark:text-neutral-400">
-              Ctrl/⌘ + Enter to submit
+              Ctrl/⌘ + Enter para enviar
             </span>
             <div className="ml-auto flex gap-2">
               <Button variant="cancel" onClick={() => onOpenChange(false)} className="h-9 px-4 text-sm">
-                Close
+                Fechar
               </Button>
               <Button
                 onClick={handleSubmit}
@@ -315,7 +315,7 @@ export function InterviewFeedbackDialog({
                 className="h-9 gap-2 border-none bg-theme px-4 text-sm font-semibold text-white hover:bg-theme-hover"
               >
                 {addFeedback.isPending && <Spinner className="size-3.5" />}
-                {addFeedback.isPending ? "Saving" : mine ? "Update scorecard" : "Submit scorecard"}
+                {addFeedback.isPending ? "Salvando" : mine ? "Atualizar ficha de avaliação" : "Enviar ficha de avaliação"}
               </Button>
             </div>
           </div>

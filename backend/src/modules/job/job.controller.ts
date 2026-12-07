@@ -41,8 +41,8 @@ const weightsValid = (d: Partial<Record<keyof typeof scoreWeightsShape, number |
 
 const createJobSchema = z
   .object({
-    title: z.string().min(1, "Title is required").max(255),
-    departmentId: z.number().int().positive("Department is required"),
+    title: z.string().min(1, "Informe o título").max(255),
+    departmentId: z.number().int().positive("Informe a filial"),
     employmentType: employmentTypeEnum,
     location: z.string().max(255).optional().nullable(),
     description: z.string().optional().nullable(),
@@ -58,7 +58,7 @@ const createJobSchema = z
       .optional(),
     ...scoreWeightsShape,
   })
-  .refine(weightsValid, { message: "Send all four score weights, at least one above 0" })
+  .refine(weightsValid, { message: "Envie os quatro pesos da pontuação, com ao menos um acima de 0" })
   .refine(
     (data) => {
       if (data.salaryType && (!data.currency || !data.payFrequency))
@@ -71,7 +71,7 @@ const createJobSchema = z
       return true;
     },
     {
-      message: "Invalid salary configuration",
+      message: "Configuração de salário inválida",
     },
   );
 
@@ -96,7 +96,7 @@ const updateJobSchema = z
     .enum(["draft", "inactive", "published", "closed", "archived"])
     .optional(),
   })
-  .refine(weightsValid, { message: "Send all four score weights, at least one above 0" });
+  .refine(weightsValid, { message: "Envie os quatro pesos da pontuação, com ao menos um acima de 0" });
 
 export const listPublishedCareersJobs = async (
   _req: Request,
@@ -107,7 +107,7 @@ export const listPublishedCareersJobs = async (
     res.status(200).json({ data: result });
   } catch (error) {
     logger.error(`Failed to fetch published careers jobs: ${getErrorMessage(error)}`);
-    res.status(500).json({ error: "Failed to fetch jobs" });
+    res.status(500).json({ error: "Não foi possível carregar as vagas" });
   }
 };
 
@@ -136,7 +136,7 @@ export const getAllJobs = async (req: Request, res: Response) => {
     res.status(200).json({ data: result });
   } catch (error) {
     logger.error(`Failed to fetch all jobs: ${getErrorMessage(error)}`);
-    res.status(500).json({ error: "Failed to fetch jobs" });
+    res.status(500).json({ error: "Não foi possível carregar as vagas" });
   }
 };
 
@@ -150,17 +150,17 @@ export const getJobDeleteSummary = async (req: Request, res: Response) => {
   try {
     const parsed = deleteSummarySchema.safeParse(String(req.query.ids ?? "").split(",").map(Number));
     if (!parsed.success) {
-      res.status(400).json({ error: "Validation failed" });
+      res.status(400).json({ error: "Dados inválidos" });
       return;
     }
     if (!(await canViewJobs(req.user, parsed.data))) {
-      res.status(403).json({ error: "You can only delete jobs you are on the hiring team of" });
+      res.status(403).json({ error: "Você só pode excluir vagas em que está na equipe de contratação" });
       return;
     }
     res.status(200).json({ data: await jobService.getDeleteSummary(parsed.data) });
   } catch (error) {
     logger.error(`Failed to fetch job delete summary - user ${req.user?.id}: ${getErrorMessage(error)}`);
-    res.status(500).json({ error: "Failed to count what the delete would remove" });
+    res.status(500).json({ error: "Não foi possível contar o que a exclusão removeria" });
   }
 };
 
@@ -168,12 +168,12 @@ export const bulkDeleteJobs = async (req: Request, res: Response) => {
   try {
     const parsed = bulkDeleteJobsSchema.safeParse(req.body);
     if (!parsed.success) {
-      res.status(400).json({ error: "Validation failed", details: parsed.error.flatten().fieldErrors });
+      res.status(400).json({ error: "Dados inválidos", details: parsed.error.flatten().fieldErrors });
       return;
     }
     if (!(await canViewJobs(req.user, parsed.data.ids))) {
       logger.warn(`[access] user ${req.user.id} denied bulk deleting jobs ${parsed.data.ids.join(",")}`);
-      res.status(403).json({ error: "You can only delete jobs you are on the hiring team of" });
+      res.status(403).json({ error: "Você só pode excluir vagas em que está na equipe de contratação" });
       return;
     }
     logger.warn(`Bulk job deletion requested: ids=${parsed.data.ids.join(",")} by user ${req.user?.id}`);
@@ -181,7 +181,7 @@ export const bulkDeleteJobs = async (req: Request, res: Response) => {
     res.status(200).json({ data: deleted, count: deleted.length });
   } catch (error) {
     logger.error(`Failed to bulk delete jobs - user ${req.user?.id}: ${getErrorMessage(error)}`);
-    res.status(500).json({ error: "Failed to delete jobs" });
+    res.status(500).json({ error: "Não foi possível excluir as vagas" });
   }
 };
 
@@ -189,25 +189,25 @@ export const getJobById = async (req: Request, res: Response) => {
   try {
     const id = parseInt((req.params.id ?? "").toString());
     if (isNaN(id)) {
-      res.status(400).json({ error: "Invalid job ID" });
+      res.status(400).json({ error: "ID de vaga inválido" });
       return;
     }
 
     const result = await jobService.getById(id);
     if (!result) {
-      res.status(404).json({ error: "Job not found" });
+      res.status(404).json({ error: "Vaga não encontrada" });
       return;
     }
 
     if (!(await canViewJob(req.user, id))) {
-      res.status(403).json({ error: "Access restricted to assigned jobs" });
+      res.status(403).json({ error: "Acesso restrito às vagas em que você atua" });
       return;
     }
 
     res.status(200).json({ data: result });
   } catch (error) {
     logger.error(`Failed to fetch job id=${req.params.id}: ${getErrorMessage(error)}`);
-    res.status(500).json({ error: "Failed to fetch job" });
+    res.status(500).json({ error: "Não foi possível carregar a vaga" });
   }
 };
 
@@ -215,13 +215,13 @@ export const getPublicJobById = async (req: Request, res: Response) => {
   try {
     const id = parseInt((req.params.id ?? "").toString());
     if (isNaN(id)) {
-      res.status(400).json({ error: "Invalid job ID" });
+      res.status(400).json({ error: "ID de vaga inválido" });
       return;
     }
 
     const result = await jobService.getPublishedById(id);
     if (!result) {
-      res.status(404).json({ error: "Job not found" });
+      res.status(404).json({ error: "Vaga não encontrada" });
       return;
     }
 
@@ -252,7 +252,7 @@ export const getPublicJobById = async (req: Request, res: Response) => {
     });
   } catch (error) {
     logger.error(`Failed to fetch public job id=${req.params.id}: ${getErrorMessage(error)}`);
-    res.status(500).json({ error: "Failed to fetch job" });
+    res.status(500).json({ error: "Não foi possível carregar a vaga" });
   }
 };
 
@@ -260,22 +260,22 @@ export const getJobBySlug = async (req: Request, res: Response) => {
   try {
     const { slug } = req.params;
     if (typeof slug !== "string" || !slug) {
-      res.status(400).json({ error: "Invalid job slug" });
+      res.status(400).json({ error: "Endereço da vaga inválido" });
       return;
     }
     const result = await jobService.getBySlug(slug);
     if (!result) {
-      res.status(404).json({ error: "Job not found" });
+      res.status(404).json({ error: "Vaga não encontrada" });
       return;
     }
     if (!(await canViewJob(req.user, result.id))) {
-      res.status(403).json({ error: "Access restricted to assigned jobs" });
+      res.status(403).json({ error: "Acesso restrito às vagas em que você atua" });
       return;
     }
     res.status(200).json({ data: result });
   } catch (error) {
     logger.error(`Failed to fetch job by slug="${req.params.slug}": ${getErrorMessage(error)}`);
-    res.status(500).json({ error: "Failed to fetch job" });
+    res.status(500).json({ error: "Não foi possível carregar a vaga" });
   }
 };
 
@@ -285,7 +285,7 @@ export const createJob = async (req: Request, res: Response) => {
     if (!parsed.success) {
       logger.warn(`Job creation validation failed - user ${req.user?.id}: ${JSON.stringify(parsed.error.flatten().fieldErrors)}`);
       res.status(400).json({
-        error: "Validation failed",
+        error: "Dados inválidos",
         details: parsed.error.flatten().fieldErrors,
       });
       return;
@@ -310,11 +310,11 @@ export const createJob = async (req: Request, res: Response) => {
     res.status(201).json({ data: result });
   } catch (error) {
     if (getErrorCode(error) === "23503") {
-      res.status(400).json({ error: "Department not found" });
+      res.status(400).json({ error: "Filial não encontrada" });
       return;
     }
     logger.error(`Failed to create job - user ${req.user?.id}: ${getErrorMessage(error)}`);
-    res.status(500).json({ error: "Failed to create job" });
+    res.status(500).json({ error: "Não foi possível criar a vaga" });
   }
 };
 
@@ -322,7 +322,7 @@ export const updateJob = async (req: Request, res: Response) => {
   try {
     const id = parseInt((req.params.id ?? "").toString());
     if (isNaN(id)) {
-      res.status(400).json({ error: "Invalid job ID" });
+      res.status(400).json({ error: "ID de vaga inválido" });
       return;
     }
 
@@ -330,7 +330,7 @@ export const updateJob = async (req: Request, res: Response) => {
     if (!parsed.success) {
       logger.warn(`Job update validation failed - id=${id}, user ${req.user?.id}: ${JSON.stringify(parsed.error.flatten().fieldErrors)}`);
       res.status(400).json({
-        error: "Validation failed",
+        error: "Dados inválidos",
         details: parsed.error.flatten().fieldErrors,
       });
       return;
@@ -339,7 +339,7 @@ export const updateJob = async (req: Request, res: Response) => {
     const filteredData = clean(parsed.data);
     const result = await jobService.update(id, filteredData);
     if (!result) {
-      res.status(404).json({ error: "Job not found" });
+      res.status(404).json({ error: "Vaga não encontrada" });
       return;
     }
 
@@ -353,11 +353,11 @@ export const updateJob = async (req: Request, res: Response) => {
     res.status(200).json({ data: result });
   } catch (error) {
     if (getErrorCode(error) === "23503") {
-      res.status(400).json({ error: "Department not found" });
+      res.status(400).json({ error: "Filial não encontrada" });
       return;
     }
     logger.error(`Failed to update job id=${req.params.id} - user ${req.user?.id}: ${getErrorMessage(error)}`);
-    res.status(500).json({ error: "Failed to update job" });
+    res.status(500).json({ error: "Não foi possível atualizar a vaga" });
   }
 };
 
@@ -365,14 +365,14 @@ export const deleteJob = async (req: Request, res: Response) => {
   try {
     const id = parseInt((req.params.id ?? "").toString());
     if (isNaN(id)) {
-      res.status(400).json({ error: "Invalid job ID" });
+      res.status(400).json({ error: "ID de vaga inválido" });
       return;
     }
 
     logger.warn(`Job deletion requested: id=${id} by user ${req.user?.id}`);
     const result = await jobService.delete(id);
     if (!result) {
-      res.status(404).json({ error: "Job not found" });
+      res.status(404).json({ error: "Vaga não encontrada" });
       return;
     }
 
@@ -387,7 +387,7 @@ export const deleteJob = async (req: Request, res: Response) => {
       return;
     }
     logger.error(`Failed to delete job id=${req.params.id} - user ${req.user?.id}: ${getErrorMessage(error)}`);
-    res.status(500).json({ error: "Failed to delete job" });
+    res.status(500).json({ error: "Não foi possível excluir a vaga" });
   }
 };
 
@@ -395,14 +395,14 @@ export const getAssessments = async (req: Request, res: Response) => {
   try {
     const jobId = parseInt((req.params.id ?? "").toString());
     if (isNaN(jobId)) {
-      res.status(400).json({ error: "Invalid job ID" });
+      res.status(400).json({ error: "ID de vaga inválido" });
       return;
     }
     const result = await jobService.getAssessments(jobId);
     res.status(200).json({ data: result });
   } catch (error) {
     logger.error(`Failed to fetch assessments for job id=${req.params.id}: ${getErrorMessage(error)}`);
-    res.status(500).json({ error: "Failed to fetch job assessments" });
+    res.status(500).json({ error: "Não foi possível carregar as avaliações da vaga" });
   }
 };
 
@@ -414,19 +414,19 @@ export const updateAssessmentPassMark = async (req: Request, res: Response) => {
     const attachmentId = parseInt((req.params.attachmentId ?? "").toString());
     const parsed = z.object({ passMark: z.number().int().min(0).max(100) }).safeParse(req.body);
     if (isNaN(jobId) || isNaN(attachmentId) || !parsed.success) {
-      res.status(400).json({ error: "A pass mark between 0 and 100 is required" });
+      res.status(400).json({ error: "Informe uma nota de corte entre 0 e 100" });
       return;
     }
     const result = await jobService.updateAttachmentPassMark(jobId, attachmentId, parsed.data.passMark);
     if (!result) {
-      res.status(404).json({ error: "Attachment not found" });
+      res.status(404).json({ error: "Anexo não encontrado" });
       return;
     }
     void scoringService.regradeJob(jobId).catch((e) => logger.error(`Failed to regrade job ${jobId}: ${getErrorMessage(e)}`));
     res.status(200).json({ data: result });
   } catch (error) {
     logger.error(`Failed to update pass mark - user ${req.user?.id}: ${getErrorMessage(error)}`);
-    res.status(500).json({ error: "Failed to update pass mark" });
+    res.status(500).json({ error: "Não foi possível atualizar a nota de corte" });
   }
 };
 
@@ -434,7 +434,7 @@ export const attachAssessment = async (req: Request, res: Response) => {
   try {
     const jobId = parseInt((req.params.id ?? "").toString());
     if (isNaN(jobId)) {
-      res.status(400).json({ error: "Invalid job ID" });
+      res.status(400).json({ error: "ID de vaga inválido" });
       return;
     }
 
@@ -442,7 +442,7 @@ export const attachAssessment = async (req: Request, res: Response) => {
     if (!assessmentId || !triggerStageId) {
       res
         .status(400)
-        .json({ error: "assessmentId and triggerStageId are required" });
+        .json({ error: "Informe a avaliação e a etapa de disparo" });
       return;
     }
 
@@ -458,12 +458,12 @@ export const attachAssessment = async (req: Request, res: Response) => {
   } catch (error) {
     if (getErrorCode(error) === "23505") {
       res.status(409).json({
-        error: "An assessment is already attached to this stage for this job",
+        error: "Já há uma avaliação anexada a esta etapa nesta vaga",
       });
       return;
     }
     logger.error(`Failed to attach assessment to job id=${req.params.id} - user ${req.user?.id}: ${getErrorMessage(error)}`);
-    res.status(500).json({ error: "Failed to attach assessment" });
+    res.status(500).json({ error: "Não foi possível anexar a avaliação" });
   }
 };
 
@@ -471,18 +471,18 @@ export const detachAssessment = async (req: Request, res: Response) => {
   try {
     const attachmentId = parseInt((req.params.attachmentId ?? "").toString());
     if (isNaN(attachmentId)) {
-      res.status(400).json({ error: "Invalid attachment ID" });
+      res.status(400).json({ error: "ID de anexo inválido" });
       return;
     }
     const result = await jobService.detachAssessment(attachmentId);
     if (!result) {
-      res.status(404).json({ error: "Attachment not found" });
+      res.status(404).json({ error: "Anexo não encontrado" });
       return;
     }
     logger.info(`Assessment detached: attachmentId=${attachmentId} by user ${req.user?.id}`);
     res.status(200).json({ data: result });
   } catch (error) {
     logger.error(`Failed to detach assessment attachmentId=${req.params.attachmentId} - user ${req.user?.id}: ${getErrorMessage(error)}`);
-    res.status(500).json({ error: "Failed to detach assessment" });
+    res.status(500).json({ error: "Não foi possível desanexar a avaliação" });
   }
 };

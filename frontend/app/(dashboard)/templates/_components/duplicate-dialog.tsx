@@ -56,20 +56,20 @@ function DuplicateForm({
     >
       <DialogHeader>
         <DialogTitle className="text-lg font-semibold text-slate-900 dark:text-neutral-100">
-          Duplicate template
+          Duplicar modelo
         </DialogTitle>
         <DialogDescription className="text-sm leading-relaxed text-slate-600 dark:text-neutral-400">
-          Make a copy of{" "}
+          Criar uma cópia de{" "}
           <strong className="font-semibold text-slate-800 dark:text-neutral-100">
             {template.name}
           </strong>
-          . The copy keeps the same type, subject and content, and you can edit
-          it afterwards.
+          . A cópia mantém o mesmo tipo, assunto e conteúdo, e você pode editá-la
+          depois.
         </DialogDescription>
       </DialogHeader>
 
       <FormField
-        label="Name of the copy"
+        label="Nome da cópia"
         htmlFor="duplicate-name"
         required
         error={showError ? error : null}
@@ -94,7 +94,7 @@ function DuplicateForm({
           disabled={isPending}
           className="h-9 px-4 text-sm"
         >
-          Cancel
+          Cancelar
         </Button>
         <Button
           type="submit"
@@ -102,7 +102,7 @@ function DuplicateForm({
           className="h-9 gap-2 border-none bg-theme px-4 text-sm font-semibold text-white hover:bg-theme-hover"
         >
           {isPending && <Spinner className="size-3.5" />}
-          {isPending ? "Creating" : "Create copy"}
+          {isPending ? "Criando" : "Criar cópia"}
         </Button>
       </DialogFooter>
     </form>

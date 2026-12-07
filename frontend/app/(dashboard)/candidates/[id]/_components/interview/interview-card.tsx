@@ -76,7 +76,7 @@ export function InterviewCard({
   const { data: feedbackData } = useInterviewFeedback(interview.id);
   const feedbackCount = feedbackData?.data?.length ?? 0;
 
-  const name = interview.eventName ?? stageName ?? `Interview #${interview.id}`;
+  const name = interview.eventName ?? stageName ?? `Entrevista #${interview.id}`;
   const status = STATUS_CONFIG[interview.status] ?? STATUS_CONFIG.pending_schedule;
   const outcome =
     interview.outcome && interview.outcome !== "pending"
@@ -118,39 +118,39 @@ export function InterviewCard({
 
       <dl className="grid gap-x-6 gap-y-4 px-5 py-4 sm:grid-cols-3">
         <Fact
-          label="When"
+          label="Quando"
           sub={interview.scheduledAt ? relativeDay(interview.scheduledAt, now) : null}
         >
           {interview.scheduledAt ? (
             formatInterviewTime(interview.scheduledAt)
           ) : (
             <span className="text-slate-500 dark:text-neutral-400">
-              Not scheduled yet
+              Ainda não agendada
             </span>
           )}
         </Fact>
-        <Fact label="Format">
+        <Fact label="Formato">
           {isVirtual ? (
             meetingUrl ? (
               meetingProvider(meetingUrl)
             ) : (
               <span className="text-slate-500 dark:text-neutral-400">
-                No meeting link yet
+                Ainda sem link da reunião
               </span>
             )
           ) : (
-            "On site"
+            "Presencial"
           )}
         </Fact>
         {interview.durationMinutes ? (
-          <Fact label="Duration">{interview.durationMinutes} minutes</Fact>
+          <Fact label="Duração">{interview.durationMinutes} minutos</Fact>
         ) : null}
       </dl>
 
       {awaitingSlot && proposedSlots.length > 0 && (
         <div className="border-t border-slate-300 px-5 py-4 dark:border-neutral-700">
           <p className="text-sm font-medium text-slate-900 dark:text-neutral-100">
-            Waiting for the candidate to choose a time
+            Aguardando o candidato escolher um horário
           </p>
           <ul className="mt-2 flex flex-wrap gap-2">
             {proposedSlots.map((slot) => (
@@ -168,7 +168,7 @@ export function InterviewCard({
       {interview.notes && (
         <div className="border-t border-slate-300 px-5 py-4 dark:border-neutral-700">
           <p className="text-xs font-medium text-slate-500 dark:text-neutral-400">
-            Notes
+            Observações
           </p>
           <p className="mt-1 whitespace-pre-line text-[15px] leading-relaxed text-slate-800 dark:text-neutral-200">
             {interview.notes}
@@ -183,7 +183,7 @@ export function InterviewCard({
           className="h-9 gap-2 px-3.5 text-sm"
         >
           <HugeiconsIcon icon={Message02Icon} className="size-4" strokeWidth={1.75} />
-          {feedbackCount > 0 ? `Feedback (${feedbackCount})` : "Add feedback"}
+          {feedbackCount > 0 ? `Avaliação (${feedbackCount})` : "Adicionar avaliação"}
         </Button>
 
         <div className="flex items-center gap-2">
@@ -193,13 +193,13 @@ export function InterviewCard({
               className="h-9 gap-2 border-none bg-theme px-4 text-sm font-semibold text-white hover:bg-theme-hover"
             >
               <HugeiconsIcon icon={Video01Icon} className="size-4" strokeWidth={1.75} />
-              Join meeting
+              Entrar na reunião
             </Button>
           )}
           <Button
             variant="ghost"
-            aria-label={`Delete ${name}`}
-            title="Delete interview"
+            aria-label={`Excluir ${name}`}
+            title="Excluir entrevista"
             onClick={() => setDeleteOpen(true)}
             disabled={deleteInterviewMutation.isPending}
             className="size-9 rounded-md p-0 text-slate-500 hover:bg-red-50 hover:text-red-700 dark:text-neutral-400 dark:hover:bg-red-950/40 dark:hover:text-red-400"
@@ -219,19 +219,19 @@ export function InterviewCard({
 
       <ConfirmDeleteDialog
         open={deleteOpen}
-        title="Delete this interview?"
+        title="Excluir esta entrevista?"
         description={
           <>
-            <ConfirmDeleteName>{name}</ConfirmDeleteName> will be permanently
-            deleted. This cannot be undone.
+            <ConfirmDeleteName>{name}</ConfirmDeleteName> será excluída
+            permanentemente. Esta ação não pode ser desfeita.
           </>
         }
         isPending={deleteInterviewMutation.isPending}
         onClose={() => setDeleteOpen(false)}
         onConfirm={() =>
           deleteInterviewMutation.mutate(interview.id, {
-            onSuccess: () => toast.success("Interview deleted"),
-            onError: (error) => toast.error(error.message || "Failed to delete the interview"),
+            onSuccess: () => toast.success("Entrevista excluída"),
+            onError: (error) => toast.error(error.message || "Falha ao excluir a entrevista"),
             onSettled: () => setDeleteOpen(false),
           })
         }

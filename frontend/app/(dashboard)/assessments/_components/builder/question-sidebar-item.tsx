@@ -53,7 +53,7 @@ export function QuestionSidebarItem({
       {!readOnly && (
         <span
           aria-hidden
-          title="Drag to reorder"
+          title="Arraste para reordenar"
           className="flex cursor-grab items-center pl-2 text-slate-400 active:cursor-grabbing dark:text-neutral-500"
         >
           <HugeiconsIcon icon={DragDropVerticalIcon} className="size-4" />
@@ -81,7 +81,7 @@ export function QuestionSidebarItem({
                 : "text-slate-500 dark:text-neutral-400"
             }`}
           >
-            {question.title.trim() || "Untitled question"}
+            {question.title.trim() || "Pergunta sem título"}
           </span>
           <span className="mt-0.5 flex items-center gap-1.5 text-xs text-slate-600 dark:text-neutral-400">
             {questionTypeLabel(question.type)}
@@ -99,8 +99,8 @@ export function QuestionSidebarItem({
         <button
           type="button"
           onClick={onRemove}
-          aria-label={`Delete question ${index + 1}`}
-          title="Delete question"
+          aria-label={`Excluir a pergunta ${index + 1}`}
+          title="Excluir pergunta"
           className="flex cursor-pointer items-center rounded-r-md px-2 text-slate-500 opacity-0 transition-opacity hover:text-red-600 focus-visible:opacity-100 group-hover:opacity-100 dark:text-neutral-400"
         >
           <HugeiconsIcon icon={Delete02Icon} className="size-4" strokeWidth={1.75} />

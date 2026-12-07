@@ -21,13 +21,13 @@ export function CandidateDeleteDialog({
   return (
     <ConfirmDeleteDialog
       open={isOpen}
-      title="Delete this candidate?"
+      title="Excluir este candidato?"
       description={
         <>
           <ConfirmDeleteName>
             {candidate?.firstName} {candidate?.lastName}
           </ConfirmDeleteName>{" "}
-          will be permanently deleted. This cannot be undone.
+          será excluído permanentemente. Esta ação não pode ser desfeita.
         </>
       }
       isPending={isPending}

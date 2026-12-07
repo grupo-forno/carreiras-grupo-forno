@@ -27,18 +27,18 @@ export function EmailPreviewDialog({
     <EmailMessageDialog
       open={open}
       onOpenChange={onOpenChange}
-      title="Email preview"
-      description={`How ${candidateName} will see this message.`}
+      title="Pré-visualização do e-mail"
+      description={`Como ${candidateName} verá esta mensagem.`}
       rows={[
-        { label: "To", value: toAddress },
-        ...(replyTo ? [{ label: "Reply to", value: replyTo }] : []),
+        { label: "Para", value: toAddress },
+        ...(replyTo ? [{ label: "Responder para", value: replyTo }] : []),
         {
-          label: "Subject",
+          label: "Assunto",
           value: subject.trim() ? (
             <span className="font-semibold">{subject.trim()}</span>
           ) : (
             <span className="italic text-slate-500 dark:text-neutral-400">
-              No subject yet
+              Sem assunto ainda
             </span>
           ),
         },
@@ -46,7 +46,7 @@ export function EmailPreviewDialog({
     >
       <div className="space-y-4 px-5 py-5 text-[15px] leading-relaxed text-slate-800 dark:text-neutral-200">
         {paragraphs.length === 0 ? (
-          <p className="italic text-slate-500 dark:text-neutral-400">No message yet</p>
+          <p className="italic text-slate-500 dark:text-neutral-400">Nenhuma mensagem ainda</p>
         ) : (
           paragraphs.map((lines, i) => (
             <p key={i}>

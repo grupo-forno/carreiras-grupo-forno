@@ -15,13 +15,13 @@ export default function ErrorState({ message }: { message: string }) {
           />
         </div>
         <h1 className="text-2xl font-semibold text-slate-900 dark:text-neutral-100">
-          Something went wrong
+          Algo deu errado
         </h1>
         <p className="mt-2 text-sm leading-relaxed text-slate-500 dark:text-neutral-400">
-          {message || "This link is invalid or has expired."}
+          {message || "Este link é inválido ou expirou."}
         </p>
         <p className="mt-8 text-xs text-slate-400 dark:text-neutral-500">
-          Powered by OpenATS
+          Desenvolvido com OpenATS
         </p>
       </div>
     </div>

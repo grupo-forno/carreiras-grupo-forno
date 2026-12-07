@@ -31,7 +31,7 @@ export function LogoField({
           // eslint-disable-next-line @next/next/no-img-element
           <img
             src={logoSrc}
-            alt={`${companyName || "Company"} logo`}
+            alt={`Logotipo de ${companyName || "empresa"}`}
             className="h-full w-full object-contain"
           />
         ) : initial ? (
@@ -75,7 +75,7 @@ export function LogoField({
                 strokeWidth={1.75}
               />
             )}
-            {logoSrc ? "Replace logo" : "Upload logo"}
+            {logoSrc ? "Trocar logotipo" : "Enviar logotipo"}
           </Button>
           {logoSrc && (
             <Button
@@ -85,12 +85,12 @@ export function LogoField({
               onClick={onRemove}
               className="h-8 px-3 text-sm font-medium text-slate-600 hover:bg-red-50 hover:text-red-700 dark:text-neutral-300 dark:hover:bg-red-950/40 dark:hover:text-red-400"
             >
-              Remove
+              Remover
             </Button>
           )}
         </div>
         <p className="mt-2 text-xs text-slate-500 dark:text-neutral-400">
-          Square images work best. PNG, JPG, WebP, GIF or SVG, up to 10 MB.
+          Imagens quadradas funcionam melhor. PNG, JPG, WebP, GIF ou SVG, até 10 MB.
         </p>
       </div>
     </div>

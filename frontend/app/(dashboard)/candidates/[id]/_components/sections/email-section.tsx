@@ -16,10 +16,10 @@ export function EmailSection({ candidate }: EmailSectionProps) {
     <div className="p-5 sm:p-6">
       <div className="mb-6">
         <h3 className="text-sm font-bold text-slate-900 dark:text-neutral-100">
-          Send Email
+          Enviar e-mail
         </h3>
         <p className="mt-0.5 text-sm text-slate-500 dark:text-neutral-400">
-          Compose and send a message to the candidate
+          Escreva e envie uma mensagem ao candidato
         </p>
       </div>
 
@@ -38,8 +38,8 @@ export function EmailSection({ candidate }: EmailSectionProps) {
 
       {!isManager && (
         <p className="mt-4 text-sm text-slate-500 dark:text-neutral-400">
-          Only hiring managers can email candidates. You can see what has been
-          sent.
+          Somente gestores de contratação podem enviar e-mails aos candidatos. Você pode ver o que já foi
+          enviado.
         </p>
       )}
     </div>

@@ -22,7 +22,7 @@ export function EmailBuilder({
 }: EmailBuilderProps) {
   return (
     <div className="space-y-1.5">
-      <p className="text-sm font-medium text-slate-800 dark:text-neutral-200">Email</p>
+      <p className="text-sm font-medium text-slate-800 dark:text-neutral-200">E-mail</p>
       <div
         className={`overflow-hidden rounded-xl border bg-white transition-colors focus-within:border-theme dark:bg-neutral-950 ${
           subjectError ? "border-red-500" : "border-slate-300 dark:border-neutral-600"
@@ -43,8 +43,8 @@ export function EmailBuilder({
       ) : (
         !readOnly && (
           <p className="text-[13px] text-slate-500 dark:text-neutral-400">
-            Type <kbd className="rounded border border-slate-300 bg-slate-100 px-1 font-mono text-xs dark:border-neutral-600 dark:bg-neutral-800">/</kbd>{" "}
-            in the body for headings, lists, buttons and variables.
+            Digite <kbd className="rounded border border-slate-300 bg-slate-100 px-1 font-mono text-xs dark:border-neutral-600 dark:bg-neutral-800">/</kbd>{" "}
+            no corpo para inserir títulos, listas, botões e variáveis.
           </p>
         )
       )}

@@ -1,6 +1,6 @@
-/** e.g. "45 minutes", "1 hour", "1.5 hours" */
+/** e.g. "45 minutos", "1 hora", "1,5 hora" */
 export function formatDuration(minutes: number): string {
-  if (minutes < 60) return `${minutes} minutes`;
+  if (minutes < 60) return `${minutes} minutos`;
   const hours = minutes / 60;
-  return hours === 1 ? "1 hour" : `${hours} hours`;
+  return hours === 1 ? "1 hora" : `${String(hours).replace(".", ",")} horas`;
 }

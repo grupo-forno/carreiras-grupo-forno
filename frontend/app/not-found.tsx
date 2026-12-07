@@ -6,14 +6,14 @@ export default function NotFound() {
   return (
     <NotFoundState
       fullPage
-      title="Page not found"
-      description="This page does not exist, or the link is old or mistyped."
+      title="Página não encontrada"
+      description="Esta página não existe, ou o link está desatualizado ou foi digitado errado."
     >
       <Button size="lg" render={<Link href="/" />}>
-        Go to the dashboard
+        Ir para o painel
       </Button>
       <Button size="lg" variant="cancel" render={<Link href="/careers" />}>
-        See open roles
+        Ver vagas abertas
       </Button>
     </NotFoundState>
   );

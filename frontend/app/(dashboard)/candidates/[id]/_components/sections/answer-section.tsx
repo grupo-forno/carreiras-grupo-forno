@@ -20,7 +20,7 @@ function AnswerCard({ item, number }: { item: AnswerItem; number: number }) {
     <article className="overflow-hidden rounded-md border border-slate-300 bg-white dark:border-neutral-700 dark:bg-neutral-900">
       <header className="px-5 pt-4">
         <p className="text-sm font-medium text-slate-500 dark:text-neutral-400">
-          Question {number}
+          Pergunta {number}
         </p>
         <h4 className="mt-0.5 text-[15px] font-semibold leading-snug text-slate-900 dark:text-neutral-100">
           {item.title}
@@ -42,7 +42,7 @@ function AnswerCard({ item, number }: { item: AnswerItem; number: number }) {
               strokeWidth={2}
               aria-hidden
             />
-            <span className="sr-only">(opens in a new tab)</span>
+            <span className="sr-only">(abre em uma nova aba)</span>
           </a>
         )}
 
@@ -55,7 +55,7 @@ function AnswerCard({ item, number }: { item: AnswerItem; number: number }) {
         )}
 
         {item.options.length > 0 && (
-          <ul className="flex flex-wrap gap-2" aria-label="Chosen options">
+          <ul className="flex flex-wrap gap-2" aria-label="Opções escolhidas">
             {item.options.map((option) => (
               <li
                 key={option.id}
@@ -74,7 +74,7 @@ function AnswerCard({ item, number }: { item: AnswerItem; number: number }) {
 
         {!answered && (
           <p className="text-[15px] italic text-slate-500 dark:text-neutral-400">
-            No answer given
+            Sem resposta
           </p>
         )}
       </div>
@@ -93,10 +93,10 @@ export function AnswersSection({ candidate }: { candidate: CandidateDetail }) {
     <div className="p-5 sm:p-6">
       <div className="mb-6">
         <h3 className="text-sm font-bold text-slate-900 dark:text-neutral-100">
-          Candidate Answers
+          Respostas do candidato
         </h3>
         <p className="mt-0.5 text-sm text-slate-500 dark:text-neutral-400">
-          Responses to custom application questions
+          Respostas às perguntas da candidatura
         </p>
       </div>
 
@@ -109,19 +109,19 @@ export function AnswersSection({ candidate }: { candidate: CandidateDetail }) {
             />
           </div>
           <p className="text-sm font-semibold text-slate-700 dark:text-neutral-300">
-            No answers submitted
+            Nenhuma resposta enviada
           </p>
           <p className="mx-auto mt-1 max-w-[320px] text-sm text-slate-500 dark:text-neutral-400">
-            This job had no custom questions, or {candidate.firstName} didn&apos;t
-            answer any of them.
+            Esta vaga não tinha perguntas da candidatura, ou {candidate.firstName} não respondeu
+            a nenhuma delas.
           </p>
         </div>
       ) : (
         <>
           <p className="mb-4 text-sm text-slate-600 dark:text-neutral-400">
-            {answeredCount} of {items.length}{" "}
-            {items.length === 1 ? "question" : "questions"} answered
-            {candidate.appliedAt && ` · Submitted ${formatDate(candidate.appliedAt)}`}
+            {answeredCount} de {items.length}{" "}
+            {items.length === 1 ? "pergunta respondida" : "perguntas respondidas"}
+            {candidate.appliedAt && ` · Enviada em ${formatDate(candidate.appliedAt)}`}
           </p>
           <div className="space-y-4">
             {items.map((item, i) => (

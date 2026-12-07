@@ -32,9 +32,9 @@ const templateTypeEnum = z.enum(["email", "event"]);
 const bodyJsonSchema = z.union([z.string(), z.array(contentBlockSchema)]);
 
 const createTemplateSchema = z.object({
-  name: z.string().min(1, "Name is required").max(255),
+  name: z.string().min(1, "Informe o nome").max(255),
   type: templateTypeEnum,
-  subject: z.string().min(1, "Subject is required").max(500),
+  subject: z.string().min(1, "Informe o assunto").max(500),
   bodyJson: bodyJsonSchema.default([]),
 });
 
@@ -75,7 +75,7 @@ export const getAllTemplates = async (req: Request, res: Response) => {
     res.status(200).json({ data: result });
   } catch (error) {
     logger.error(`Failed to fetch templates: ${getErrorMessage(error)}`);
-    res.status(500).json({ error: "Failed to fetch templates" });
+    res.status(500).json({ error: "Não foi possível carregar os modelos" });
   }
 };
 
@@ -83,7 +83,7 @@ export const bulkDeleteTemplates = async (req: Request, res: Response) => {
   try {
     const parsed = bulkDeleteTemplatesSchema.safeParse(req.body);
     if (!parsed.success) {
-      res.status(400).json({ error: "Validation failed", details: parsed.error.flatten().fieldErrors });
+      res.status(400).json({ error: "Dados inválidos", details: parsed.error.flatten().fieldErrors });
       return;
     }
     logger.warn(`Bulk template deletion: ids=${parsed.data.ids.join(",")} by user ${req.user?.id}`);
@@ -91,7 +91,7 @@ export const bulkDeleteTemplates = async (req: Request, res: Response) => {
     res.status(200).json({ data: deleted, count: deleted.length });
   } catch (error) {
     logger.error(`Failed to bulk delete templates - user ${req.user?.id}: ${getErrorMessage(error)}`);
-    res.status(500).json({ error: "Failed to delete templates" });
+    res.status(500).json({ error: "Não foi possível excluir os modelos" });
   }
 };
 
@@ -99,13 +99,13 @@ export const getTemplateById = async (req: Request, res: Response) => {
   try {
     const id = parseInt((req.params.id ?? "").toString());
     if (isNaN(id)) {
-      res.status(400).json({ error: "Invalid template ID" });
+      res.status(400).json({ error: "ID de modelo inválido" });
       return;
     }
 
     const result = await templateService.getById(id);
     if (!result) {
-      res.status(404).json({ error: "Template not found" });
+      res.status(404).json({ error: "Modelo não encontrado" });
       return;
     }
 
@@ -114,7 +114,7 @@ export const getTemplateById = async (req: Request, res: Response) => {
     logger.error(
       `Failed to fetch template id=${req.params.id}: ${getErrorMessage(error)}`,
     );
-    res.status(500).json({ error: "Failed to fetch template" });
+    res.status(500).json({ error: "Não foi possível carregar o modelo" });
   }
 };
 
@@ -126,7 +126,7 @@ export const createTemplate = async (req: Request, res: Response) => {
         `Template creation validation failed - user ${req.user?.id}: ${JSON.stringify(parsed.error.flatten().fieldErrors)}`,
       );
       res.status(400).json({
-        error: "Validation failed",
+        error: "Dados inválidos",
         details: parsed.error.flatten().fieldErrors,
       });
       return;
@@ -142,13 +142,13 @@ export const createTemplate = async (req: Request, res: Response) => {
     res.status(201).json({ data: result });
   } catch (error) {
     if (getErrorCode(error) === "23503") {
-      res.status(400).json({ error: "User not found" });
+      res.status(400).json({ error: "Usuário não encontrado" });
       return;
     }
     logger.error(
       `Failed to create template - user ${req.user?.id}: ${getErrorMessage(error)}`,
     );
-    res.status(500).json({ error: "Failed to create template" });
+    res.status(500).json({ error: "Não foi possível criar o modelo" });
   }
 };
 
@@ -156,14 +156,14 @@ export const updateTemplate = async (req: Request, res: Response) => {
   try {
     const id = parseInt((req.params.id ?? "").toString());
     if (isNaN(id)) {
-      res.status(400).json({ error: "Invalid template ID" });
+      res.status(400).json({ error: "ID de modelo inválido" });
       return;
     }
 
     const parsed = updateTemplateSchema.safeParse(req.body);
     if (!parsed.success) {
       res.status(400).json({
-        error: "Validation failed",
+        error: "Dados inválidos",
         details: parsed.error.flatten().fieldErrors,
       });
       return;
@@ -171,7 +171,7 @@ export const updateTemplate = async (req: Request, res: Response) => {
 
     const result = await templateService.update(id, parsed.data);
     if (!result) {
-      res.status(404).json({ error: "Template not found" });
+      res.status(404).json({ error: "Modelo não encontrado" });
       return;
     }
 
@@ -183,7 +183,7 @@ export const updateTemplate = async (req: Request, res: Response) => {
     logger.error(
       `Failed to update template id=${req.params.id} - user ${req.user?.id}: ${getErrorMessage(error)}`,
     );
-    res.status(500).json({ error: "Failed to update template" });
+    res.status(500).json({ error: "Não foi possível atualizar o modelo" });
   }
 };
 
@@ -191,7 +191,7 @@ export const deleteTemplate = async (req: Request, res: Response) => {
   try {
     const id = parseInt((req.params.id ?? "").toString());
     if (isNaN(id)) {
-      res.status(400).json({ error: "Invalid template ID" });
+      res.status(400).json({ error: "ID de modelo inválido" });
       return;
     }
 
@@ -200,7 +200,7 @@ export const deleteTemplate = async (req: Request, res: Response) => {
     );
     const result = await templateService.delete(id);
     if (!result) {
-      res.status(404).json({ error: "Template not found" });
+      res.status(404).json({ error: "Modelo não encontrado" });
       return;
     }
 
@@ -212,7 +212,7 @@ export const deleteTemplate = async (req: Request, res: Response) => {
     logger.error(
       `Failed to delete template id=${req.params.id} - user ${req.user?.id}: ${getErrorMessage(error)}`,
     );
-    res.status(500).json({ error: "Failed to delete template" });
+    res.status(500).json({ error: "Não foi possível excluir o modelo" });
   }
 };
 
@@ -220,13 +220,13 @@ export const previewTemplate = async (req: Request, res: Response) => {
   try {
     const id = parseInt((req.params.id ?? "").toString());
     if (isNaN(id)) {
-      res.status(400).json({ error: "Invalid template ID" });
+      res.status(400).json({ error: "ID de modelo inválido" });
       return;
     }
 
     const template = await templateService.getById(id);
     if (!template) {
-      res.status(404).json({ error: "Template not found" });
+      res.status(404).json({ error: "Modelo não encontrado" });
       return;
     }
 
@@ -242,13 +242,13 @@ export const previewTemplate = async (req: Request, res: Response) => {
     logger.error(
       `Failed to preview template id=${req.params.id} - user ${req.user?.id}: ${getErrorMessage(error)}`,
     );
-    res.status(500).json({ error: "Failed to preview template" });
+    res.status(500).json({ error: "Não foi possível pré-visualizar o modelo" });
   }
 };
 
 const systemEmailSchema = z.object({
-  subject: z.string().trim().min(1, "Subject is required").max(500),
-  bodyHtml: z.string().trim().min(1, "Message is required").max(50_000),
+  subject: z.string().trim().min(1, "Informe o assunto").max(500),
+  bodyHtml: z.string().trim().min(1, "Escreva a mensagem").max(50_000),
 });
 
 // Looser than saving: a half-written email, even an empty one, can still be previewed.
@@ -262,19 +262,19 @@ export const listSystemEmails = async (_req: Request, res: Response) => {
     res.status(200).json({ data: await systemEmailService.list() });
   } catch (error) {
     logger.error(`Failed to list system emails: ${getErrorMessage(error)}`);
-    res.status(500).json({ error: "Failed to load the automatic emails" });
+    res.status(500).json({ error: "Não foi possível carregar os e-mails automáticos" });
   }
 };
 
 export const saveSystemEmail = async (req: Request, res: Response) => {
   const purpose = String(req.params.purpose ?? "");
   if (!isSystemEmailPurpose(purpose)) {
-    res.status(404).json({ error: "No such automatic email" });
+    res.status(404).json({ error: "Esse e-mail automático não existe" });
     return;
   }
   const parsed = systemEmailSchema.safeParse(req.body);
   if (!parsed.success) {
-    res.status(400).json({ error: parsed.error.issues[0]?.message ?? "Validation failed" });
+    res.status(400).json({ error: parsed.error.issues[0]?.message ?? "Dados inválidos" });
     return;
   }
   try {
@@ -286,7 +286,7 @@ export const saveSystemEmail = async (req: Request, res: Response) => {
       return;
     }
     logger.error(`Failed to save system email ${purpose}: ${getErrorMessage(error)}`);
-    res.status(500).json({ error: "Failed to save the email" });
+    res.status(500).json({ error: "Não foi possível salvar o e-mail" });
   }
 };
 
@@ -298,12 +298,12 @@ export const saveSystemEmail = async (req: Request, res: Response) => {
 export const previewSystemEmailHandler = async (req: Request, res: Response) => {
   const purpose = String(req.params.purpose ?? "");
   if (!isSystemEmailPurpose(purpose)) {
-    res.status(404).json({ error: "No such automatic email" });
+    res.status(404).json({ error: "Esse e-mail automático não existe" });
     return;
   }
   const parsed = systemEmailPreviewSchema.safeParse(req.body);
   if (!parsed.success) {
-    res.status(400).json({ error: parsed.error.issues[0]?.message ?? "Validation failed" });
+    res.status(400).json({ error: parsed.error.issues[0]?.message ?? "Dados inválidos" });
     return;
   }
   try {
@@ -311,14 +311,14 @@ export const previewSystemEmailHandler = async (req: Request, res: Response) => 
     res.status(200).json({ data: email });
   } catch (error) {
     logger.error(`Failed to preview system email ${purpose}: ${getErrorMessage(error)}`);
-    res.status(500).json({ error: "Failed to build the preview" });
+    res.status(500).json({ error: "Não foi possível gerar a pré-visualização" });
   }
 };
 
 export const resetSystemEmail = async (req: Request, res: Response) => {
   const purpose = String(req.params.purpose ?? "");
   if (!isSystemEmailPurpose(purpose)) {
-    res.status(404).json({ error: "No such automatic email" });
+    res.status(404).json({ error: "Esse e-mail automático não existe" });
     return;
   }
   try {
@@ -326,6 +326,6 @@ export const resetSystemEmail = async (req: Request, res: Response) => {
     res.status(200).json({ data: { purpose } });
   } catch (error) {
     logger.error(`Failed to reset system email ${purpose}: ${getErrorMessage(error)}`);
-    res.status(500).json({ error: "Failed to reset the email" });
+    res.status(500).json({ error: "Não foi possível restaurar o e-mail" });
   }
 };

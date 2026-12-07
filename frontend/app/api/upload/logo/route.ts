@@ -7,7 +7,7 @@ export async function POST(req: Request) {
   try {
     const token = await getApiToken();
     if (!token) {
-      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+      return NextResponse.json({ error: "Não autorizado" }, { status: 401 });
     }
     const formData = await req.formData();
 
@@ -17,10 +17,10 @@ export async function POST(req: Request) {
       body: formData,
     });
 
-    const json = await res.json().catch(() => ({ error: "Request failed" }));
+    const json = await res.json().catch(() => ({ error: "Falha na requisição" }));
     return NextResponse.json(json, { status: res.status });
   } catch (error: unknown) {
-    const message = error instanceof Error ? error.message : "Upload failed";
+    const message = error instanceof Error ? error.message : "Não foi possível enviar o arquivo";
     return NextResponse.json({ error: message }, { status: 500 });
   }
 }

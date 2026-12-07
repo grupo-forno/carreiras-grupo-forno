@@ -4,10 +4,10 @@ import { useState } from "react";
 import { ChevronDown, ChevronLeft, ChevronRight } from "lucide-react";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 
-const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+const MONTHS = ["Jan", "Fev", "Mar", "Abr", "Mai", "Jun", "Jul", "Ago", "Set", "Out", "Nov", "Dez"];
 const MONTH_NAMES = [
-  "January", "February", "March", "April", "May", "June",
-  "July", "August", "September", "October", "November", "December",
+  "Janeiro", "Fevereiro", "Março", "Abril", "Maio", "Junho",
+  "Julho", "Agosto", "Setembro", "Outubro", "Novembro", "Dezembro",
 ];
 
 const stepCls =
@@ -39,7 +39,7 @@ export function MonthYearPicker({
       }}
     >
       <PopoverTrigger
-        aria-label={`${MONTH_NAMES[month]} ${year}. Choose another month`}
+        aria-label={`${MONTH_NAMES[month]} ${year}. Escolher outro mês`}
         className="-ml-2 flex cursor-pointer items-center gap-1.5 rounded-md px-2 py-1 text-lg font-semibold text-slate-900 transition-colors hover:bg-theme/10 aria-expanded:bg-theme/10 dark:text-neutral-100"
       >
         <span aria-live="polite">
@@ -50,13 +50,13 @@ export function MonthYearPicker({
 
       <PopoverContent align="start" className="w-72 gap-3 p-3">
         <div className="flex items-center justify-between">
-          <button type="button" aria-label="Previous year" onClick={() => setViewYear((y) => y - 1)} className={stepCls}>
+          <button type="button" aria-label="Ano anterior" onClick={() => setViewYear((y) => y - 1)} className={stepCls}>
             <ChevronLeft className="size-4" strokeWidth={2} />
           </button>
           <span aria-live="polite" className="text-[15px] font-semibold tabular-nums text-slate-900 dark:text-neutral-100">
             {viewYear}
           </span>
-          <button type="button" aria-label="Next year" onClick={() => setViewYear((y) => y + 1)} className={stepCls}>
+          <button type="button" aria-label="Próximo ano" onClick={() => setViewYear((y) => y + 1)} className={stepCls}>
             <ChevronRight className="size-4" strokeWidth={2} />
           </button>
         </div>

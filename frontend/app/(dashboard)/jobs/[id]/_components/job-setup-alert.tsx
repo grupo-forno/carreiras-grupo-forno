@@ -16,11 +16,11 @@ export function JobSetupAlert({ onAddQuestions, onSetUpScoring, onDismiss }: Job
   return (
     <Alert className="mb-4 border-green-300 bg-green-50 pr-12 text-green-950 dark:border-green-900 dark:bg-green-950/30 dark:text-green-100">
       <HugeiconsIcon icon={CheckmarkCircle01Icon} className="text-green-700 dark:text-green-400" />
-      <AlertTitle>Job created</AlertTitle>
+      <AlertTitle>Vaga criada</AlertTitle>
       <AlertDescription className="text-green-900/80 dark:text-green-200/80">
         <p>
-          Add application questions to score candidates as they apply. You can give each answer points and
-          mark an answer as a knockout.
+          Adicione perguntas da candidatura para pontuar os candidatos assim que se candidatarem. Você pode dar pontos
+          a cada resposta e marcar uma resposta como eliminatória.
         </p>
         <div className="mt-3 flex flex-wrap gap-2">
           <Button
@@ -28,17 +28,17 @@ export function JobSetupAlert({ onAddQuestions, onSetUpScoring, onDismiss }: Job
             onClick={onAddQuestions}
             className="h-8 cursor-pointer border-none bg-theme px-3 text-sm font-semibold text-white shadow-none hover:bg-theme-hover"
           >
-            Add questions
+            Adicionar perguntas
           </Button>
           <Button type="button" variant="cancel" onClick={onSetUpScoring} className="h-8 px-3 text-sm">
-            Set up scoring
+            Configurar pontuação
           </Button>
         </div>
       </AlertDescription>
       <Button
         type="button"
         variant="ghost"
-        aria-label="Dismiss"
+        aria-label="Dispensar"
         onClick={onDismiss}
         className="absolute right-2 top-2 size-8 rounded-md p-0 text-green-900 hover:bg-green-100 dark:text-green-200 dark:hover:bg-green-900/40"
       >

@@ -9,7 +9,7 @@ const updateUserSchema = z.object({
   lastName: z.string().min(1).max(100).optional(),
   avatarUrl: z
     .string()
-    .url("Invalid avatar URL")
+    .url("Endereço da foto inválido")
     .max(1000)
     .optional()
     .nullable(),
@@ -26,7 +26,7 @@ export const getAllUsers = async (req: Request, res: Response) => {
     res.status(200).json({ data: result });
   } catch (error) {
     logger.error(`Failed to fetch users: ${getErrorMessage(error)}`);
-    res.status(500).json({ error: "Failed to fetch users" });
+    res.status(500).json({ error: "Não foi possível carregar os usuários" });
   }
 };
 
@@ -34,20 +34,20 @@ export const getUserById = async (req: Request, res: Response) => {
   try {
     const id = parseInt((req.params.id ?? "").toString());
     if (isNaN(id)) {
-      res.status(400).json({ error: "Invalid user ID" });
+      res.status(400).json({ error: "ID de usuário inválido" });
       return;
     }
 
     const result = await userService.getById(id);
     if (!result) {
-      res.status(404).json({ error: "User not found" });
+      res.status(404).json({ error: "Usuário não encontrado" });
       return;
     }
 
     res.status(200).json({ data: result });
   } catch (error) {
     logger.error(`Failed to fetch user: ${getErrorMessage(error)}`);
-    res.status(500).json({ error: "Failed to fetch user" });
+    res.status(500).json({ error: "Não foi possível carregar o usuário" });
   }
 };
 
@@ -55,7 +55,7 @@ export const updateUser = async (req: Request, res: Response) => {
   try {
     const id = parseInt((req.params.id ?? "").toString());
     if (isNaN(id)) {
-      res.status(400).json({ error: "Invalid user ID" });
+      res.status(400).json({ error: "ID de usuário inválido" });
       return;
     }
 
@@ -63,14 +63,14 @@ export const updateUser = async (req: Request, res: Response) => {
     const isSuperAdmin = req.user.role === "super_admin";
 
     if (!isSelf && !isSuperAdmin) {
-      res.status(403).json({ error: "Only a super admin can edit other users" });
+      res.status(403).json({ error: "Só um administrador pode editar outros usuários" });
       return;
     }
 
     const parsed = updateUserSchema.safeParse(req.body);
     if (!parsed.success) {
       res.status(400).json({
-        error: "Validation failed",
+        error: "Dados inválidos",
         details: parsed.error.flatten().fieldErrors,
       });
       return;
@@ -79,51 +79,51 @@ export const updateUser = async (req: Request, res: Response) => {
     if (parsed.data.isActive !== undefined && !isSuperAdmin) {
       res
         .status(403)
-        .json({ error: "Only a super admin can change account status" });
+        .json({ error: "Só um administrador pode alterar o status da conta" });
       return;
     }
 
     const result = await userService.update(id, parsed.data);
 
     if (!result) {
-      res.status(404).json({ error: "User not found" });
+      res.status(404).json({ error: "Usuário não encontrado" });
       return;
     }
 
     res.status(200).json({ data: result });
   } catch (error) {
     logger.error(`[updateUser] error:`, error);
-    res.status(500).json({ error: "Failed to update user" });
+    res.status(500).json({ error: "Não foi possível atualizar o usuário" });
   }
 };
 
 export const deactivateUser = async (req: Request, res: Response) => {
   try {
     if (req.user.role !== "super_admin") {
-      res.status(403).json({ error: "Only a super admin can remove users" });
+      res.status(403).json({ error: "Só um administrador pode remover usuários" });
       return;
     }
 
     const id = parseInt((req.params.id ?? "").toString());
     if (isNaN(id)) {
-      res.status(400).json({ error: "Invalid user ID" });
+      res.status(400).json({ error: "ID de usuário inválido" });
       return;
     }
 
     if (req.user.id === id) {
-      res.status(400).json({ error: "You cannot remove your own account" });
+      res.status(400).json({ error: "Você não pode remover a sua própria conta" });
       return;
     }
 
     const result = await userService.deactivate(id);
     if (!result) {
-      res.status(404).json({ error: "User not found" });
+      res.status(404).json({ error: "Usuário não encontrado" });
       return;
     }
 
     res.status(200).json({ data: result });
   } catch (error) {
     logger.error(`[deactivateUser] error:`, error);
-    res.status(500).json({ error: "Failed to remove user" });
+    res.status(500).json({ error: "Não foi possível remover o usuário" });
   }
 };

@@ -42,9 +42,9 @@ interface HiringTeamTabProps {
 }
 
 const ROLE_LABELS: Record<string, string> = {
-  super_admin: "Super Admin",
-  hiring_manager: "Hiring Manager",
-  interviewer: "Interviewer",
+  super_admin: "Administrador",
+  hiring_manager: "Gestor de contratação",
+  interviewer: "Entrevistador",
 };
 
 /** Max users shown in the add dialog */
@@ -115,10 +115,10 @@ export function HiringTeamTabView({
     if (!removeTarget) return;
     removeTeamMemberMutation.mutate(removeTarget.userId, {
       onSuccess: () => {
-        toast.success(`${fullName(removeTarget)} removed from the team`);
+        toast.success(`${fullName(removeTarget)} foi removido(a) da equipe`);
         setRemoveTarget(null);
       },
-      onError: (error) => toast.error(error.message || "Failed to remove the member"),
+      onError: (error) => toast.error(error.message || "Não foi possível remover o membro"),
     });
   };
 
@@ -129,7 +129,7 @@ export function HiringTeamTabView({
       className={`h-9 shrink-0 cursor-pointer gap-2 border-none bg-theme px-4 text-sm font-semibold text-white shadow-none hover:bg-theme-hover ${extra}`}
     >
       <HugeiconsIcon icon={PlusSignIcon} className="size-4" strokeWidth={2.5} />
-      Add member
+      Adicionar membro
     </Button>
   );
 
@@ -137,9 +137,9 @@ export function HiringTeamTabView({
     <div className="flex flex-col gap-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 className="text-lg font-semibold text-slate-900 dark:text-neutral-100">Hiring team</h2>
+          <h2 className="text-lg font-semibold text-slate-900 dark:text-neutral-100">Equipe de contratação</h2>
           <p className="mt-0.5 text-sm text-slate-500 dark:text-neutral-400">
-            The people who can see this job and its candidates. Super Admins can always see it.
+            As pessoas que podem ver esta vaga e seus candidatos. Administradores sempre podem vê-la.
           </p>
         </div>
         {isManager && team.length > 0 && addButton()}
@@ -158,13 +158,13 @@ export function HiringTeamTabView({
               </div>
               <RoleTag role={member.role} />
               {member.isJobCreator ? (
-                <span className="text-sm text-slate-500 dark:text-neutral-400">Created this job</span>
+                <span className="text-sm text-slate-500 dark:text-neutral-400">Criou esta vaga</span>
               ) : isManager ? (
                 <RowDeleteButton
-                  aria-label={`Remove ${fullName(member)} from the team`}
+                  aria-label={`Remover ${fullName(member)} da equipe`}
                   onClick={() => setRemoveTarget(member)}
                 >
-                  Remove
+                  Remover
                 </RowDeleteButton>
               ) : null}
             </li>
@@ -172,9 +172,9 @@ export function HiringTeamTabView({
         </ul>
       ) : (
         <div className="rounded-lg border border-dashed border-slate-300 bg-white px-6 py-12 text-center dark:border-neutral-700 dark:bg-neutral-900">
-          <p className="text-[15px] font-semibold text-slate-900 dark:text-neutral-100">No one is on this team yet</p>
+          <p className="text-[15px] font-semibold text-slate-900 dark:text-neutral-100">Ninguém está nesta equipe ainda</p>
           <p className="mx-auto mt-1 max-w-sm text-sm text-slate-500 dark:text-neutral-400">
-            Add the hiring managers and interviewers who will work on this job.
+            Adicione os gestores de contratação e entrevistadores que vão trabalhar nesta vaga.
           </p>
           {isManager && addButton("mt-4")}
         </div>
@@ -184,17 +184,17 @@ export function HiringTeamTabView({
         <DialogContent className="max-w-[calc(100%-2rem)] gap-0 overflow-hidden rounded-xl border-slate-200 bg-white p-0 sm:max-w-[520px] dark:border-neutral-800 dark:bg-neutral-900">
           <DialogHeader className="px-6 pt-6">
             <DialogTitle className="text-lg font-semibold text-slate-900 dark:text-neutral-100">
-              Add a team member
+              Adicionar membro à equipe
             </DialogTitle>
             <DialogDescription className="text-sm text-slate-600 dark:text-neutral-400">
-              They will be able to see this job and its candidates. What they can do depends on their role.
+              A pessoa poderá ver esta vaga e seus candidatos. O que ela pode fazer depende do perfil dela.
             </DialogDescription>
           </DialogHeader>
 
           <div className="space-y-3 px-6 py-5">
             {candidates.length === 0 ? (
               <p className="rounded-md border border-dashed border-slate-300 px-4 py-8 text-center text-sm text-slate-600 dark:border-neutral-700 dark:text-neutral-400">
-                Everyone is already on this team. New users are created under Settings, in User management.
+                Todos já estão nesta equipe. Novos usuários são criados em Configurações, em Usuários.
               </p>
             ) : (
               <>
@@ -206,8 +206,8 @@ export function HiringTeamTabView({
                   <Input
                     type="search"
                     autoFocus
-                    aria-label="Search people by name or email"
-                    placeholder="Search by name or email"
+                    aria-label="Buscar pessoas por nome ou e-mail"
+                    placeholder="Buscar por nome ou e-mail"
                     value={search}
                     onChange={(e) => setSearch(e.target.value)}
                     className="h-10 rounded-md border border-slate-300 bg-gray-100 pl-9 text-sm shadow-none focus-visible:border-theme focus-visible:ring-0 dark:border-neutral-600 dark:bg-neutral-800"
@@ -216,12 +216,12 @@ export function HiringTeamTabView({
 
                 {shown.length === 0 ? (
                   <p className="px-1 py-4 text-sm text-slate-600 dark:text-neutral-400">
-                    No one matches &quot;{search.trim()}&quot;.
+                    Ninguém corresponde a &quot;{search.trim()}&quot;.
                   </p>
                 ) : (
                   <ul
                     role="listbox"
-                    aria-label="People you can add"
+                    aria-label="Pessoas que você pode adicionar"
                     className="divide-y divide-slate-200 overflow-hidden rounded-md border border-slate-300 dark:divide-neutral-800 dark:border-neutral-700"
                   >
                     {shown.map((user) => {
@@ -257,9 +257,9 @@ export function HiringTeamTabView({
 
                 <p aria-live="polite" className="px-1 text-[13px] text-slate-500 dark:text-neutral-400">
                   {matches.length > shown.length
-                    ? `Showing ${shown.length} of ${matches.length}. Search to find someone else.`
+                    ? `Exibindo ${shown.length} de ${matches.length}. Use a busca para encontrar outra pessoa.`
                     : picked && !shown.includes(picked)
-                      ? `${fullName(picked)} is selected.`
+                      ? `${fullName(picked)} está selecionado(a).`
                       : ""}
                 </p>
               </>
@@ -274,7 +274,7 @@ export function HiringTeamTabView({
               disabled={addTeamMemberMutationPending}
               className="h-9 px-4 text-sm"
             >
-              Cancel
+              Cancelar
             </Button>
             <Button
               type="button"
@@ -283,7 +283,7 @@ export function HiringTeamTabView({
               className="h-9 gap-2 border-none bg-theme px-4 text-sm font-semibold text-white hover:bg-theme-hover disabled:opacity-50"
             >
               {addTeamMemberMutationPending && <Spinner className="size-3.5" />}
-              {addTeamMemberMutationPending ? "Adding" : "Add member"}
+              {addTeamMemberMutationPending ? "Adicionando" : "Adicionar membro"}
             </Button>
           </DialogFooter>
         </DialogContent>
@@ -291,15 +291,15 @@ export function HiringTeamTabView({
 
       <ConfirmDeleteDialog
         open={removeTarget !== null}
-        title="Remove from the team?"
+        title="Remover da equipe?"
         description={
           <>
-            <ConfirmDeleteName>{removeTarget ? fullName(removeTarget) : ""}</ConfirmDeleteName> will no longer see
-            this job or its candidates, unless they are a Super Admin. Their notes and scorecards are kept.
+            <ConfirmDeleteName>{removeTarget ? fullName(removeTarget) : ""}</ConfirmDeleteName> não poderá mais ver
+            esta vaga nem seus candidatos, a menos que seja Administrador. As anotações e fichas de avaliação dessa pessoa serão mantidas.
           </>
         }
-        confirmLabel="Remove"
-        pendingLabel="Removing"
+        confirmLabel="Remover"
+        pendingLabel="Removendo"
         isPending={removeTeamMemberMutation.isPending}
         onClose={() => setRemoveTarget(null)}
         onConfirm={handleRemove}
@@ -325,9 +325,9 @@ export function HiringTeamTab({ jobId }: { jobId: number }) {
         onSuccess: () => {
           setAddTeamMemberOpen(false);
           setNewMemberId("");
-          toast.success("Added to the hiring team");
+          toast.success("Adicionado(a) à equipe de contratação");
         },
-        onError: (error) => toast.error(error.message || "Failed to add the member"),
+        onError: (error) => toast.error(error.message || "Não foi possível adicionar o membro"),
       },
     );
   };

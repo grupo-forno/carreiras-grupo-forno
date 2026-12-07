@@ -64,9 +64,9 @@ export function JobsPageClient() {
       if (ids.length === 0) return false;
       try {
         await bulkDeleteMutation.mutateAsync(ids);
-        toast.success(`Deleted ${ids.length} ${ids.length === 1 ? "job" : "jobs"}`);
+        toast.success(`${ids.length} ${ids.length === 1 ? "vaga excluída" : "vagas excluídas"}`);
       } catch (error) {
-        toast.error(error instanceof Error ? error.message : "Failed to delete the jobs");
+        toast.error(error instanceof Error ? error.message : "Não foi possível excluir as vagas");
         return false;
       }
     },
@@ -77,10 +77,10 @@ export function JobsPageClient() {
     if (!deleteTarget) return;
     deleteMutation.mutate(deleteTarget.id, {
       onSuccess: () => {
-        toast.success("Job deleted");
+        toast.success("Vaga excluída");
         setDeleteTarget(null);
       },
-      onError: (error) => toast.error(error.message || "Failed to delete the job"),
+      onError: (error) => toast.error(error.message || "Não foi possível excluir a vaga"),
     });
   };
 
@@ -103,7 +103,7 @@ export function JobsPageClient() {
     <div className="flex flex-1 flex-col bg-white dark:bg-neutral-950">
       <div className="px-6 pt-4 pb-3 flex items-center justify-between">
         <h1 className="text-2xl font-medium text-slate-900 dark:text-neutral-100 leading-none">
-          Manage Jobs
+          Gerenciar vagas
         </h1>
       </div>
 

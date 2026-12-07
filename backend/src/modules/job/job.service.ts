@@ -273,7 +273,7 @@ export const jobService = {
       const [job] = await tx.insert(jobs).values(newJob).returning();
 
       if (!job) {
-        throw new Error("Failed to create job");
+        throw new Error("Não foi possível criar a vaga");
       }
 
       if (skills && skills.length > 0) {

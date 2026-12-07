@@ -24,7 +24,7 @@ export function usePublicOffer(token: string) {
         setLoading(false);
       })
       .catch((err) => {
-        setError((err as Error).message || "Failed to load offer");
+        setError((err as Error).message || "Não foi possível carregar a proposta");
         setLoading(false);
       });
   }, [token]);
@@ -48,7 +48,7 @@ export function usePublicOffer(token: string) {
       await (answer === "accepted" ? acceptPublicOffer(token) : declinePublicOffer(token));
       setOffer((prev) => (prev ? { ...prev, status: answer } : prev));
     } catch (err) {
-      const fallback = answer === "accepted" ? "Failed to accept offer" : "Failed to decline offer";
+      const fallback = answer === "accepted" ? "Não foi possível aceitar a proposta" : "Não foi possível recusar a proposta";
       setActionError((err as Error).message || fallback);
       await reload();
     } finally {

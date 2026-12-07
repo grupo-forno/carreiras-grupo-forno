@@ -101,20 +101,20 @@ export function OfferEditForm({
 
   const missing = new Set(getMissingFields(values));
   const errorFor = (key: OfferFieldKey) =>
-    showErrors && missing.has(key) ? `${OFFER_FIELD_LABELS[key]} is required to send.` : null;
+    showErrors && missing.has(key) ? `${OFFER_FIELD_LABELS[key]}: obrigatório para enviar.` : null;
 
   const busy = isSaving || isSending;
   const isDraft = offer.status === "draft";
 
   const templateItems = [
-    { value: "", label: "No template" },
+    { value: "", label: "Sem modelo" },
     ...emailTemplates.map((t) => ({ value: String(t.id), label: t.name })),
   ];
 
   const handleSend = () => {
     setShowErrors(true);
     if (missing.size > 0) {
-      toast.error("Fill in the highlighted fields before sending.");
+      toast.error("Preencha os campos destacados antes de enviar.");
       return;
     }
     onSend(values);
@@ -129,9 +129,9 @@ export function OfferEditForm({
         { method: "POST", body: JSON.stringify({ candidateId }) },
       );
       set("offerLetterHtml", res.data.html);
-      toast.success("Letter generated from the template");
+      toast.success("Carta gerada a partir do modelo");
     } catch {
-      toast.error("Could not generate the letter from this template");
+      toast.error("Não foi possível gerar a carta a partir deste modelo");
     } finally {
       setIsGenerating(false);
     }
@@ -142,12 +142,12 @@ export function OfferEditForm({
       <header className="flex flex-wrap items-start justify-between gap-3 px-5 py-4">
         <div>
           <h3 className="text-base font-semibold text-slate-900 dark:text-neutral-100">
-            {isDraft ? "Edit offer" : "Edit sent offer"}
+            {isDraft ? "Editar proposta" : "Editar proposta enviada"}
           </h3>
           <p className="mt-0.5 text-sm text-slate-500 dark:text-neutral-400">
             {isDraft
-              ? "Fields marked * are needed before the offer can be sent."
-              : "The candidate already has this offer. Changes are saved but not re-sent."}
+              ? "Os campos marcados com * são necessários antes de enviar a proposta."
+              : "O candidato já recebeu esta proposta. As alterações são salvas, mas não são reenviadas."}
           </p>
         </div>
         {values.offerLetterHtml.trim() && (
@@ -158,7 +158,7 @@ export function OfferEditForm({
             className="h-9 gap-2 px-3.5 text-sm"
           >
             <HugeiconsIcon icon={File01Icon} className="size-4" strokeWidth={1.75} />
-            View offer letter
+            Ver carta-proposta
           </Button>
         )}
       </header>
@@ -169,9 +169,9 @@ export function OfferEditForm({
         candidateName={candidateName}
       />
 
-      <Section title="Compensation" description="What the candidate will be paid.">
+      <Section title="Remuneração" description="O que o candidato receberá.">
         <div className="grid gap-4 sm:grid-cols-2">
-          <FormField label="Salary" htmlFor={`${uid}-salary`} required error={errorFor("salary")}>
+          <FormField label="Salário" htmlFor={`${uid}-salary`} required error={errorFor("salary")}>
             <div className="flex gap-2">
               <CurrencySelect
                 value={values.currency}
@@ -190,7 +190,7 @@ export function OfferEditForm({
             </div>
           </FormField>
 
-          <FormField label="Employment type" htmlFor={`${uid}-type`} required>
+          <FormField label="Tipo de contrato" htmlFor={`${uid}-type`} required>
             <Select
               items={EMPLOYMENT_ITEMS}
               value={values.employmentType}
@@ -211,9 +211,9 @@ export function OfferEditForm({
         </div>
       </Section>
 
-      <Section title="Role details" description="When the candidate starts, and how long the offer stays open. After the respond-by date it can no longer be accepted.">
+      <Section title="Detalhes da vaga" description="Quando o candidato começa e por quanto tempo a proposta fica aberta. Após a data limite de resposta, ela não pode mais ser aceita.">
         <div className="grid gap-4 sm:grid-cols-2">
-          <FormField label="Start date" htmlFor={`${uid}-start`} required error={errorFor("startDate")}>
+          <FormField label="Data de início" htmlFor={`${uid}-start`} required error={errorFor("startDate")}>
             <Input
               id={`${uid}-start`}
               type="date"
@@ -222,7 +222,7 @@ export function OfferEditForm({
               className={inputCls}
             />
           </FormField>
-          <FormField label="Respond by (optional)" htmlFor={`${uid}-expires`} error={errorFor("expiresOn")}>
+          <FormField label="Responder até (opcional)" htmlFor={`${uid}-expires`} error={errorFor("expiresOn")}>
             <Input
               id={`${uid}-expires`}
               type="date"
@@ -233,7 +233,7 @@ export function OfferEditForm({
             />
           </FormField>
           <FormField
-            label="Reporting manager"
+            label="Gestor responsável"
             htmlFor={`${uid}-manager`}
             required
             error={errorFor("reportingManager")}
@@ -242,35 +242,35 @@ export function OfferEditForm({
               id={`${uid}-manager`}
               value={values.reportingManager}
               onChange={(e) => set("reportingManager", e.target.value)}
-              placeholder="e.g. Jane Smith"
+              placeholder="ex.: Maria Silva"
               className={inputCls}
             />
           </FormField>
         </div>
-        <FormField label="Benefits" htmlFor={`${uid}-benefits`} required error={errorFor("benefits")}>
+        <FormField label="Benefícios" htmlFor={`${uid}-benefits`} required error={errorFor("benefits")}>
           <Textarea
             id={`${uid}-benefits`}
             value={values.benefits}
             onChange={(e) => set("benefits", e.target.value)}
-            placeholder="e.g. Health insurance, 20 days paid leave, monthly allowance"
+            placeholder="ex.: Vale-refeição, vale-transporte, plano de saúde"
             className="min-h-24 resize-y border-slate-300 bg-gray-100 text-sm shadow-none dark:border-neutral-600 dark:bg-neutral-800"
           />
         </FormField>
       </Section>
 
       <Section
-        title="Offer letter"
-        description="Pick a template and generate the letter, then read it before sending."
+        title="Carta-proposta"
+        description="Escolha um modelo e gere a carta; leia-a antes de enviar."
       >
         <div className="flex flex-wrap items-end gap-3">
-          <FormField label="Template" htmlFor={`${uid}-template`} className="min-w-56 flex-1">
+          <FormField label="Modelo" htmlFor={`${uid}-template`} className="min-w-56 flex-1">
             <Select
               items={templateItems}
               value={values.templateId}
               onValueChange={(v) => set("templateId", v ?? "")}
             >
               <SelectTrigger id={`${uid}-template`} className={selectTriggerCls}>
-                <SelectValue placeholder="Select a template" />
+                <SelectValue placeholder="Selecione um modelo" />
               </SelectTrigger>
               <SelectContent>
                 {templateItems.map((t) => (
@@ -289,7 +289,7 @@ export function OfferEditForm({
             className="h-10 gap-2 px-4 text-sm"
           >
             {isGenerating && <Spinner className="size-3.5" />}
-            {isGenerating ? "Generating" : "Generate letter"}
+            {isGenerating ? "Gerando" : "Gerar carta"}
           </Button>
         </div>
 
@@ -301,8 +301,8 @@ export function OfferEditForm({
 
         <p className="rounded-md border border-slate-300 px-4 py-3 text-sm text-slate-600 dark:border-neutral-700 dark:text-neutral-400">
           {values.offerLetterHtml.trim()
-            ? "A letter is ready. Use View offer letter at the top to read it."
-            : "No letter yet. Choose a template and select Generate letter."}
+            ? "A carta está pronta. Use Ver carta-proposta, no topo, para lê-la."
+            : "Nenhuma carta ainda. Escolha um modelo e selecione Gerar carta."}
         </p>
 
         <div>
@@ -311,14 +311,14 @@ export function OfferEditForm({
             onClick={() => setShowSource((s) => !s)}
             className="cursor-pointer text-sm font-medium text-slate-700 underline-offset-4 hover:underline dark:text-neutral-300"
           >
-            {showSource ? "Hide HTML source" : "Edit HTML source"}
+            {showSource ? "Ocultar código HTML" : "Editar código HTML"}
           </button>
           {showSource && (
             <Textarea
-              aria-label="Offer letter HTML source"
+              aria-label="Código HTML da carta-proposta"
               value={values.offerLetterHtml}
               onChange={(e) => set("offerLetterHtml", e.target.value)}
-              placeholder="<p>Dear candidate...</p>"
+              placeholder="<p>Prezado candidato...</p>"
               className="mt-2 min-h-48 resize-y border-slate-300 bg-gray-100 font-mono text-xs shadow-none dark:border-neutral-600 dark:bg-neutral-800"
             />
           )}
@@ -332,7 +332,7 @@ export function OfferEditForm({
           disabled={busy}
           className="h-9 px-4 text-sm"
         >
-          Cancel
+          Cancelar
         </Button>
         <Button
           variant="cancel"
@@ -341,7 +341,7 @@ export function OfferEditForm({
           className="h-9 gap-2 px-4 text-sm"
         >
           {isSaving && !isSending && <Spinner className="size-3.5" />}
-          {isDraft ? "Save draft" : "Save changes"}
+          {isDraft ? "Salvar rascunho" : "Salvar alterações"}
         </Button>
         {isDraft && (
           <Button
@@ -354,7 +354,7 @@ export function OfferEditForm({
             ) : (
               <HugeiconsIcon icon={SentIcon} className="size-4 -rotate-45" strokeWidth={2} />
             )}
-            {isSending ? "Sending" : "Send offer"}
+            {isSending ? "Enviando" : "Enviar proposta"}
           </Button>
         )}
       </footer>

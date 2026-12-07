@@ -51,7 +51,7 @@ export const SlashMenu = forwardRef<SlashMenuRef, SlashMenuProps>(
     if (props.items.length === 0) {
       return (
         <div className="w-56 rounded-lg border border-slate-200 dark:border-neutral-700 bg-white dark:bg-neutral-900 shadow-lg p-3 text-xs text-slate-400 dark:text-neutral-500">
-          No results
+          Nenhum resultado
         </div>
       );
     }

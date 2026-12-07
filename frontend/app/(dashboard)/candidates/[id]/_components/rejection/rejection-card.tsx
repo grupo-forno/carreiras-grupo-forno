@@ -46,7 +46,7 @@ export function RejectionCard({
     <article className="overflow-hidden rounded-md border border-slate-300 bg-white dark:border-neutral-700 dark:bg-neutral-900">
       <header className="flex flex-wrap items-center justify-between gap-3 px-5 pt-4">
         <h4 className="text-[15px] font-semibold text-slate-900 dark:text-neutral-100">
-          {stageName ? `Rejected from ${stageName}` : "Rejected"}
+          {stageName ? `Reprovado em ${stageName}` : "Reprovado"}
         </h4>
         <span
           className={`inline-flex items-center rounded-full px-2.5 py-1 text-xs font-semibold ${
@@ -55,19 +55,19 @@ export function RejectionCard({
               : "bg-slate-100 text-slate-700 dark:bg-neutral-800 dark:text-neutral-300"
           }`}
         >
-          {isCurrent ? "Current" : "Restored"}
+          {isCurrent ? "Atual" : "Restaurada"}
         </span>
       </header>
 
       <dl className="grid gap-x-6 gap-y-4 px-5 py-4 sm:grid-cols-3">
-        <Fact label="Reason">{rejection.reason || "No reason given"}</Fact>
-        <Fact label="When">
+        <Fact label="Motivo">{rejection.reason || "Nenhum motivo informado"}</Fact>
+        <Fact label="Quando">
           {formatDateTime(rejection.rejectedAt)}
           <span className="mt-0.5 block text-sm font-normal text-slate-500 dark:text-neutral-400">
             {timeAgo(rejection.rejectedAt)}
           </span>
         </Fact>
-        {rejectedByName && <Fact label="Rejected by">{rejectedByName}</Fact>}
+        {rejectedByName && <Fact label="Reprovado por">{rejectedByName}</Fact>}
       </dl>
 
       <div className="border-t border-slate-300 px-5 py-3 dark:border-neutral-700">
@@ -76,7 +76,7 @@ export function RejectionCard({
           {email.label}
           {email.tone === "sent" && rejection.sentAt && (
             <span className="text-slate-500 dark:text-neutral-400">
-              on {formatDateTime(rejection.sentAt)}
+              em {formatDateTime(rejection.sentAt)}
             </span>
           )}
         </p>
@@ -85,7 +85,7 @@ export function RejectionCard({
       {rejection.internalNote && (
         <div className="border-t border-slate-300 px-5 py-4 dark:border-neutral-700">
           <p className="text-xs font-medium text-slate-500 dark:text-neutral-400">
-            Internal note (not shown to the candidate)
+            Observação interna (não exibida ao candidato)
           </p>
           <p className="mt-1 whitespace-pre-line text-[15px] leading-relaxed text-slate-800 dark:text-neutral-200">
             {rejection.internalNote}

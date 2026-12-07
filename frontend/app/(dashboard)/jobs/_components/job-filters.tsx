@@ -52,7 +52,7 @@ export function JobFilters({
           className="pointer-events-none absolute left-3 top-1/2 z-10 size-3.5 -translate-y-1/2 text-slate-400 dark:text-neutral-500"
         />
         <Input
-          placeholder="Search"
+          placeholder="Buscar"
           value={searchTerm}
           onChange={(e) => onSearchChange(e.target.value)}
           className="pl-9 h-8! bg-gray-100 dark:bg-neutral-800 border border-slate-300 dark:border-neutral-600 shadow-none rounded-md text-sm placeholder:text-slate-400 dark:placeholder:text-neutral-500 focus-visible:ring-0"
@@ -68,15 +68,15 @@ export function JobFilters({
         <SelectTrigger className="w-40 h-8! bg-gray-100 cursor-pointer dark:bg-neutral-800 border border-slate-300 dark:border-neutral-600 shadow-none rounded-md text-slate-800 dark:text-neutral-200 text-sm focus:ring-0 focus-visible:ring-0 px-3">
           <SelectValue>
             {filterDept === "all"
-              ? "All Departments"
-              : (departmentNameById.get(Number(filterDept)) ?? "Department")}
+              ? "Todas as filiais"
+              : (departmentNameById.get(Number(filterDept)) ?? "Filial")}
           </SelectValue>
         </SelectTrigger>
         <SelectContent
           align="start"
           className="w-60 rounded-lg shadow-lg border-slate-300 dark:border-neutral-700 bg-white dark:bg-neutral-900"
         >
-          <SelectItem value="all">All Departments</SelectItem>
+          <SelectItem value="all">Todas as filiais</SelectItem>
           {departments.map((dept) => (
             <SelectItem key={dept.id} value={String(dept.id)}>
               {dept.name}
@@ -94,7 +94,7 @@ export function JobFilters({
         <SelectTrigger className="w-40 h-8! cursor-pointer bg-gray-100 dark:bg-neutral-800 border border-slate-300 dark:border-neutral-600 shadow-none rounded-md text-slate-800 dark:text-neutral-200 text-sm focus:ring-0 focus-visible:ring-0 px-3">
           <SelectValue>
             {filterType === "all"
-              ? "All Types"
+              ? "Todos os tipos"
               : (EMPLOYMENT_TYPE_LABELS[
                   filterType as keyof typeof EMPLOYMENT_TYPE_LABELS
                 ] ?? filterType)}
@@ -104,7 +104,7 @@ export function JobFilters({
           align="start"
           className="rounded-lg shadow-lg border-slate-300 dark:border-neutral-700 bg-white dark:bg-neutral-900"
         >
-          <SelectItem value="all">All Types</SelectItem>
+          <SelectItem value="all">Todos os tipos</SelectItem>
           {(
             Object.keys(EMPLOYMENT_TYPE_LABELS) as Array<
               keyof typeof EMPLOYMENT_TYPE_LABELS
@@ -126,7 +126,7 @@ export function JobFilters({
         <SelectTrigger className="w-40 h-8! bg-gray-100 cursor-pointer dark:bg-neutral-800 border border-slate-300 dark:border-neutral-600 shadow-none rounded-md text-slate-800 dark:text-neutral-200 text-sm focus:ring-0 focus-visible:ring-0 px-3">
           <SelectValue>
             {filterStatus === "all"
-              ? "All Status"
+              ? "Todos os status"
               : (STATUS_LABELS[filterStatus as keyof typeof STATUS_LABELS] ??
                 filterStatus)}
           </SelectValue>
@@ -135,7 +135,7 @@ export function JobFilters({
           align="start"
           className="rounded-lg shadow-lg border-slate-300 dark:border-neutral-700 bg-white dark:bg-neutral-900"
         >
-          <SelectItem value="all">All Status</SelectItem>
+          <SelectItem value="all">Todos os status</SelectItem>
           {(
             Object.keys(STATUS_LABELS) as Array<keyof typeof STATUS_LABELS>
           ).map((status) => (
@@ -150,7 +150,7 @@ export function JobFilters({
         onClick={onClear}
         className="ml-2 h-8 rounded-md border border-slate-300 dark:border-neutral-600 bg-transparent hover:bg-slate-50 dark:hover:bg-neutral-900/50 px-4 text-sm font-semibold leading-none text-slate-700 dark:text-neutral-300 shadow-none cursor-pointer"
       >
-        Clear All
+        Limpar tudo
       </Button>
 
       {isManager && (
@@ -164,7 +164,7 @@ export function JobFilters({
               className="size-4"
               strokeWidth={2.5}
             />
-            <span>Create New Job</span>
+            <span>Criar nova vaga</span>
           </Button>
         </div>
       )}

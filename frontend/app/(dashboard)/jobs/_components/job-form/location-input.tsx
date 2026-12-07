@@ -12,12 +12,12 @@ export function LocationInput({ value, onChange }: LocationInputProps) {
   return (
     <div className="space-y-2.5">
       <Label className="text-sm font-semibold text-slate-700 dark:text-neutral-300">
-        Location
+        Localização
       </Label>
       <Input
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        placeholder="For example Colombo, Sri Lanka, or Remote"
+        placeholder="Por exemplo: São Paulo, SP, ou Remoto"
         className="h-10! bg-gray-100 dark:bg-neutral-800 border border-slate-300 dark:border-neutral-600 shadow-none rounded-lg placeholder:text-slate-400 dark:placeholder:text-neutral-500 focus-visible:ring-0"
       />
     </div>

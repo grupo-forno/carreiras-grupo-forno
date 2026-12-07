@@ -91,7 +91,7 @@ function RejectForm({
       );
       setPreview(res.data);
     } catch {
-      toast.error("Could not preview this email");
+      toast.error("Não foi possível pré-visualizar este e-mail");
     } finally {
       setIsPreviewing(false);
     }
@@ -114,15 +114,15 @@ function RejectForm({
       {
         onSuccess: (res) => {
           if (res.data.emailFailed) {
-            toast.warning(`${fullName} was rejected, but the email could not be sent.`);
+            toast.warning(`${fullName} foi reprovado, mas o e-mail não pôde ser enviado.`);
           } else {
             toast.success(
-              sendEmail ? `${fullName} rejected and emailed` : `${fullName} rejected`,
+              sendEmail ? `${fullName} reprovado e notificado por e-mail` : `${fullName} reprovado`,
             );
           }
           onClose();
         },
-        onError: (error) => toast.error(error.message || "Failed to reject the candidate"),
+        onError: (error) => toast.error(error.message || "Falha ao reprovar o candidato"),
       },
     );
   };
@@ -131,19 +131,19 @@ function RejectForm({
     <>
       <DialogHeader>
         <DialogTitle className="text-lg font-semibold text-slate-900 dark:text-neutral-100">
-          Reject {fullName}?
+          Reprovar {fullName}?
         </DialogTitle>
         <DialogDescription className="text-sm text-slate-600 dark:text-neutral-400">
           {[candidate.jobTitle, stageName].filter(Boolean).join(" · ") ||
-            "This candidate"}
-          . They will leave the pipeline, and you can restore them later from
-          this tab.
+            "Este candidato"}
+          . Ele sai do funil de seleção, e você pode restaurá-lo depois nesta
+          aba.
         </DialogDescription>
       </DialogHeader>
 
       <div className="space-y-4">
         <FormField
-          label="Reason"
+          label="Motivo"
           htmlFor="reject-reason"
           required
           error={showErrors ? errors.reason : null}
@@ -154,7 +154,7 @@ function RejectForm({
             onValueChange={(v) => setReason(v ?? "")}
           >
             <SelectTrigger id="reject-reason" className={selectTriggerCls}>
-              <SelectValue placeholder="Choose a reason" />
+              <SelectValue placeholder="Escolha um motivo" />
             </SelectTrigger>
             <SelectContent>
               {REASON_ITEMS.map((r) => (
@@ -167,10 +167,10 @@ function RejectForm({
         </FormField>
 
         <FormField
-          label={noteRequired ? "Internal note" : "Internal note (optional)"}
+          label={noteRequired ? "Observação interna" : "Observação interna (opcional)"}
           htmlFor="reject-note"
           required={noteRequired}
-          hint={`Only your team sees this. ${note.length}/${INTERNAL_NOTE_MAX}`}
+          hint={`Somente sua equipe vê isto. ${note.length}/${INTERNAL_NOTE_MAX}`}
           error={showErrors ? errors.note : null}
         >
           <Textarea
@@ -178,7 +178,7 @@ function RejectForm({
             value={note}
             maxLength={INTERNAL_NOTE_MAX}
             onChange={(e) => setNote(e.target.value)}
-            placeholder="Anything the team should remember about this decision"
+            placeholder="Algo que a equipe deve lembrar sobre esta decisão"
             rows={3}
             className="resize-none border-slate-300 bg-gray-100 text-sm shadow-none dark:border-neutral-600 dark:bg-neutral-800"
           />
@@ -191,12 +191,12 @@ function RejectForm({
                 htmlFor="reject-email"
                 className="text-sm font-medium text-slate-900 dark:text-neutral-100"
               >
-                Email the candidate
+                Enviar e-mail ao candidato
               </label>
               <p className="mt-0.5 text-sm text-slate-500 dark:text-neutral-400">
                 {hasTemplates
-                  ? "Sent as soon as you confirm. It can't be unsent."
-                  : "Add an email template under Templates to send one."}
+                  ? "Enviado assim que você confirmar. Não é possível desfazer o envio."
+                  : "Adicione um modelo de e-mail em Modelos para enviar um."}
               </p>
             </div>
             <Switch
@@ -212,7 +212,7 @@ function RejectForm({
             <div className="mt-4 space-y-3 border-t border-slate-200 pt-4 dark:border-neutral-800">
               <div className="flex items-end gap-2">
                 <FormField
-                  label="Email template"
+                  label="Modelo de e-mail"
                   htmlFor="reject-template"
                   required
                   error={showErrors ? errors.template : null}
@@ -227,7 +227,7 @@ function RejectForm({
                     }}
                   >
                     <SelectTrigger id="reject-template" className={selectTriggerCls}>
-                      <SelectValue placeholder="Choose a template" />
+                      <SelectValue placeholder="Escolha um modelo" />
                     </SelectTrigger>
                     <SelectContent>
                       {templateItems.map((t) => (
@@ -246,21 +246,21 @@ function RejectForm({
                   className="h-10 gap-2 px-4 text-sm"
                 >
                   {isPreviewing && <Spinner className="size-3.5" />}
-                  Preview
+                  Pré-visualizar
                 </Button>
               </div>
 
               {preview && (
                 <div className="space-y-2">
                   <p className="text-sm text-slate-600 dark:text-neutral-400">
-                    Subject:{" "}
+                    Assunto:{" "}
                     <span className="font-medium text-slate-900 dark:text-neutral-100">
                       {preview.subject}
                     </span>
                   </p>
                   <SandboxedHtmlPreview
                     html={preview.html}
-                    title="Rejection email preview"
+                    title="Pré-visualização do e-mail de reprovação"
                     className="h-56"
                   />
                 </div>
@@ -277,7 +277,7 @@ function RejectForm({
           disabled={rejectMutation.isPending}
           className="h-9 px-4 text-sm"
         >
-          Cancel
+          Cancelar
         </Button>
         <Button
           onClick={handleSubmit}
@@ -286,10 +286,10 @@ function RejectForm({
         >
           {rejectMutation.isPending && <Spinner className="size-3.5" />}
           {rejectMutation.isPending
-            ? "Rejecting"
+            ? "Reprovando"
             : sendEmail
-              ? "Reject and send email"
-              : "Reject candidate"}
+              ? "Reprovar e enviar e-mail"
+              : "Reprovar candidato"}
         </Button>
       </div>
     </>

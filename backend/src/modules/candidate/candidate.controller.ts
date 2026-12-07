@@ -34,17 +34,17 @@ const customAnswerSchema = z.object({
 });
 
 const candidateApplySchema = z.object({
-  firstName: z.string().min(1, "First name is required").max(100),
-  lastName: z.string().min(1, "Last name is required").max(100),
-  email: z.string().email("Invalid email address").max(255),
+  firstName: z.string().min(1, "Informe o nome").max(100),
+  lastName: z.string().min(1, "Informe o sobrenome").max(100),
+  email: z.string().email("E-mail inválido").max(255),
   phone: z.string().max(50).optional().nullable(),
   // The id POST /public/upload/resume gave back for the uploaded file. Never a URL or a key.
-  resumeUploadId: z.string().uuid("Upload the CV again").optional().nullable(),
+  resumeUploadId: z.string().uuid("Envie o currículo novamente").optional().nullable(),
   customAnswers: z.array(customAnswerSchema).optional(),
 });
 
 const moveStageSchema = z.object({
-  newStageId: z.number().int().positive("Target stage ID is required"),
+  newStageId: z.number().int().positive("Informe a etapa de destino"),
   // Where the card lands in the column (0 is the top). Omitted means the end.
   position: z.number().int().min(0).optional(),
 });
@@ -52,16 +52,16 @@ const moveStageSchema = z.object({
 const bulkMoveSchema = z.object({
   candidateIds: z
     .array(z.number().int().positive())
-    .min(1, "Pick at least one candidate")
-    .max(200, "Move at most 200 candidates at a time")
-    .refine((ids) => new Set(ids).size === ids.length, "Candidate ids must be unique"),
-  newStageId: z.number().int().positive("Target stage ID is required"),
+    .min(1, "Escolha ao menos um candidato")
+    .max(200, "Mova no máximo 200 candidatos por vez")
+    .refine((ids) => new Set(ids).size === ids.length, "Os candidatos não podem se repetir"),
+  newStageId: z.number().int().positive("Informe a etapa de destino"),
 });
 
 const updateCandidateBasicSchema = z.object({
-  firstName: z.string().min(1, "First name is required").max(100).optional(),
-  lastName: z.string().min(1, "Last name is required").max(100).optional(),
-  email: z.string().email("Invalid email address").max(255).optional(),
+  firstName: z.string().min(1, "Informe o nome").max(100).optional(),
+  lastName: z.string().min(1, "Informe o sobrenome").max(100).optional(),
+  email: z.string().email("E-mail inválido").max(255).optional(),
   phone: z.union([z.string().max(50), z.null()]).optional(),
 });
 
@@ -73,20 +73,20 @@ const bulkDeleteCandidatesSchema = z.union([
     .object({
       candidateIds: z
         .array(z.number().int().positive())
-        .min(1, "Pick at least one candidate")
-        .max(200, "Delete at most 200 candidates at a time")
-        .refine((ids) => new Set(ids).size === ids.length, "Candidate ids must be unique"),
+        .min(1, "Escolha ao menos um candidato")
+        .max(200, "Exclua no máximo 200 candidatos por vez")
+        .refine((ids) => new Set(ids).size === ids.length, "Os candidatos não podem se repetir"),
     })
     .strict(),
   z
     .object({
-      jobId: z.number().int().positive("A job is required"),
+      jobId: z.number().int().positive("Informe a vaga"),
       stageId: z.number().int().positive().optional(),
       search: z.string().trim().optional(),
       status: z
         .enum(["active", "rejected", "offered", "hired", "withdrawn"])
         .optional(),
-      expectedCount: z.number().int().positive("Confirm how many candidates will be deleted"),
+      expectedCount: z.number().int().positive("Confirme quantos candidatos serão excluídos"),
     })
     .strict(),
 ]);
@@ -108,20 +108,20 @@ export const applyForJob = async (req: Request, res: Response) => {
   try {
     const jobId = parseInt((req.params.jobId ?? "").toString());
     if (isNaN(jobId)) {
-      res.status(400).json({ error: "Invalid job ID" });
+      res.status(400).json({ error: "ID de vaga inválido" });
       return;
     }
 
     const job = await jobService.getPublishedById(jobId);
     if (!job) {
-      res.status(404).json({ error: "Job not found" });
+      res.status(404).json({ error: "Vaga não encontrada" });
       return;
     }
 
     const parsed = candidateApplySchema.safeParse(req.body);
     if (!parsed.success) {
       res.status(400).json({
-        error: "Validation failed",
+        error: "Dados inválidos",
         details: parsed.error.flatten().fieldErrors,
       });
       return;
@@ -180,7 +180,7 @@ export const applyForJob = async (req: Request, res: Response) => {
       // No email address here: logs are kept after a candidate asks to be deleted.
       logger.warn(`Duplicate application attempt: jobId=${req.params.jobId}`);
       res.status(409).json({
-        error: "You have already applied to this job with this email.",
+        error: "Você já se candidatou a esta vaga com este e-mail.",
         code: "DUPLICATE_APPLICATION",
       });
       return;
@@ -188,7 +188,7 @@ export const applyForJob = async (req: Request, res: Response) => {
     logger.error(
       `Failed to submit application for jobId=${req.params.jobId}: ${getErrorMessage(error)}`,
     );
-    res.status(500).json({ error: "Failed to submit application" });
+    res.status(500).json({ error: "Não foi possível enviar a candidatura. Tente novamente." });
   }
 };
 
@@ -196,7 +196,7 @@ export const getPipelineBoard = async (req: Request, res: Response) => {
   try {
     const jobId = parseInt((req.params.jobId ?? "").toString());
     if (isNaN(jobId)) {
-      res.status(400).json({ error: "Invalid job ID" });
+      res.status(400).json({ error: "ID de vaga inválido" });
       return;
     }
     const data = await candidateService.getBoard(jobId);
@@ -205,7 +205,7 @@ export const getPipelineBoard = async (req: Request, res: Response) => {
     logger.error(
       `Failed to load pipeline board for jobId=${req.params.jobId}: ${getErrorMessage(error)}`,
     );
-    res.status(500).json({ error: "Failed to load the pipeline board" });
+    res.status(500).json({ error: "Não foi possível carregar o quadro do funil" });
   }
 };
 
@@ -215,7 +215,7 @@ export const getCandidates = async (req: Request, res: Response) => {
     const jobId = jobIdParam ? parseInt(String(jobIdParam)) : undefined;
 
     if (jobIdParam && isNaN(jobId!)) {
-      res.status(400).json({ error: "Invalid job ID" });
+      res.status(400).json({ error: "ID de vaga inválido" });
       return;
     }
 
@@ -229,7 +229,7 @@ export const getCandidates = async (req: Request, res: Response) => {
     ]);
 
     if (statusParam && !allowedStatuses.has(statusParam)) {
-      res.status(400).json({ error: "Invalid candidate status" });
+      res.status(400).json({ error: "Status de candidato inválido" });
       return;
     }
 
@@ -287,7 +287,7 @@ export const getCandidates = async (req: Request, res: Response) => {
     logger.error(
       `Failed to fetch candidates${req.params.jobId ? ` for jobId=${req.params.jobId}` : ""}: ${getErrorMessage(error)}`,
     );
-    res.status(500).json({ error: "Failed to fetch candidates" });
+    res.status(500).json({ error: "Não foi possível carregar os candidatos" });
   }
 };
 
@@ -295,7 +295,7 @@ export const getCandidateById = async (req: Request, res: Response) => {
   try {
     const id = parseInt((req.params.id ?? "").toString());
     if (isNaN(id)) {
-      res.status(400).json({ error: "Invalid candidate ID" });
+      res.status(400).json({ error: "ID de candidato inválido" });
       return;
     }
 
@@ -307,14 +307,14 @@ export const getCandidateById = async (req: Request, res: Response) => {
         logger.warn(`[access] user ${req.user.id} denied candidate ${id}`);
         res
           .status(403)
-          .json({ error: "You do not have access to this resource" });
+          .json({ error: "Você não tem acesso a este recurso" });
         return;
       }
     }
 
     const result = await candidateService.getById(id);
     if (!result) {
-      res.status(404).json({ error: "Candidate not found" });
+      res.status(404).json({ error: "Candidato não encontrado" });
       return;
     }
 
@@ -333,7 +333,7 @@ export const getCandidateById = async (req: Request, res: Response) => {
     logger.error(
       `Failed to fetch candidate id=${req.params.id}: ${getErrorMessage(error)}`,
     );
-    res.status(500).json({ error: "Failed to fetch candidate" });
+    res.status(500).json({ error: "Não foi possível carregar o candidato" });
   }
 };
 
@@ -342,19 +342,19 @@ export const getCandidateCvText = async (req: Request, res: Response) => {
   try {
     const id = parseInt((req.params.id ?? "").toString());
     if (isNaN(id)) {
-      res.status(400).json({ error: "Invalid candidate ID" });
+      res.status(400).json({ error: "ID de candidato inválido" });
       return;
     }
 
     if (!(await canViewCandidate(req.user, id))) {
       logger.warn(`[access] user ${req.user.id} denied candidate ${id}`);
-      res.status(403).json({ error: "You do not have access to this resource" });
+      res.status(403).json({ error: "Você não tem acesso a este recurso" });
       return;
     }
 
     const cvText = await cvTextService.getForCandidate(id);
     if (!cvText) {
-      res.status(404).json({ error: "This candidate has no CV text" });
+      res.status(404).json({ error: "Este candidato não tem texto de currículo" });
       return;
     }
     // One section on its own, for a reader that does not need the whole CV.
@@ -370,7 +370,7 @@ export const getCandidateCvText = async (req: Request, res: Response) => {
     logger.error(
       `Failed to fetch CV text for candidate id=${req.params.id} - user ${req.user?.id}: ${getErrorMessage(error)}`,
     );
-    res.status(500).json({ error: "Failed to fetch CV text" });
+    res.status(500).json({ error: "Não foi possível carregar o texto do currículo" });
   }
 };
 
@@ -378,12 +378,12 @@ export const getCandidateResume = async (req: Request, res: Response) => {
   try {
     const id = parseInt((req.params.id ?? "").toString());
     if (isNaN(id)) {
-      res.status(400).json({ error: "Invalid candidate ID" });
+      res.status(400).json({ error: "ID de candidato inválido" });
       return;
     }
 
     if (!(await canViewCandidate(req.user, id))) {
-      res.status(403).json({ error: "You do not have access to this resource" });
+      res.status(403).json({ error: "Você não tem acesso a este recurso" });
       return;
     }
 
@@ -392,7 +392,7 @@ export const getCandidateResume = async (req: Request, res: Response) => {
     const file = await candidateService.getResumeFile(id);
     const resume = file ? await r2Service.getResume(file.resumeKey) : null;
     if (!file || !resume) {
-      res.status(404).json({ error: "Resume not found" });
+      res.status(404).json({ error: "Currículo não encontrado" });
       return;
     }
 
@@ -407,7 +407,7 @@ export const getCandidateResume = async (req: Request, res: Response) => {
     logger.error(
       `Failed to stream candidate resume id=${req.params.id}: ${getErrorMessage(error)}`,
     );
-    res.status(500).json({ error: "Failed to load resume" });
+    res.status(500).json({ error: "Não foi possível carregar o currículo" });
   }
 };
 
@@ -415,14 +415,14 @@ export const moveCandidateStage = async (req: Request, res: Response) => {
   try {
     const id = parseInt((req.params.id ?? "").toString());
     if (isNaN(id)) {
-      res.status(400).json({ error: "Invalid candidate ID" });
+      res.status(400).json({ error: "ID de candidato inválido" });
       return;
     }
 
     const parsed = moveStageSchema.safeParse(req.body);
     if (!parsed.success) {
       res.status(400).json({
-        error: "Validation failed",
+        error: "Dados inválidos",
         details: parsed.error.flatten().fieldErrors,
       });
       return;
@@ -452,27 +452,27 @@ export const moveCandidateStage = async (req: Request, res: Response) => {
     );
     res
       .status(400)
-      .json({ error: safeErrorMessage(error, "Failed to move candidate") });
+      .json({ error: safeErrorMessage(error, "Não foi possível mover o candidato") });
   }
 };
 
 export const bulkMoveCandidates = async (req: Request, res: Response) => {
   try {
     if (!req.user) {
-      res.status(401).json({ error: "Unauthorized" });
+      res.status(401).json({ error: "Não autorizado" });
       return;
     }
     const parsed = bulkMoveSchema.safeParse(req.body);
     if (!parsed.success) {
       res.status(400).json({
-        error: "Validation failed",
+        error: "Dados inválidos",
         details: parsed.error.flatten().fieldErrors,
       });
       return;
     }
 
     if (!(await canViewCandidates(req.user, parsed.data.candidateIds))) {
-      res.status(403).json({ error: "You do not have access to some of these candidates" });
+      res.status(403).json({ error: "Você não tem acesso a alguns destes candidatos" });
       return;
     }
 
@@ -494,7 +494,7 @@ export const bulkMoveCandidates = async (req: Request, res: Response) => {
     res.status(200).json({ data: result });
   } catch (error) {
     logger.error(`Failed bulk stage move: ${getErrorMessage(error)}`);
-    res.status(500).json({ error: "Failed to move the candidates" });
+    res.status(500).json({ error: "Não foi possível mover os candidatos" });
   }
 };
 
@@ -503,7 +503,7 @@ export const bulkDeleteCandidates = async (req: Request, res: Response) => {
     const parsed = bulkDeleteCandidatesSchema.safeParse(req.body);
     if (!parsed.success) {
       res.status(400).json({
-        error: "Say which candidates to delete: a list of candidates, or a job and the number to delete",
+        error: "Diga quais candidatos excluir: uma lista de candidatos, ou uma vaga e o número a excluir",
       });
       return;
     }
@@ -514,7 +514,7 @@ export const bulkDeleteCandidates = async (req: Request, res: Response) => {
         : await canViewJob(req.user, parsed.data.jobId);
     if (!allowed) {
       logger.warn(`[access] user ${req.user.id} denied a bulk candidate deletion`);
-      res.status(403).json({ error: "You do not have access to some of these candidates" });
+      res.status(403).json({ error: "Você não tem acesso a alguns destes candidatos" });
       return;
     }
 
@@ -555,7 +555,7 @@ export const bulkDeleteCandidates = async (req: Request, res: Response) => {
     logger.error(
       `Failed to bulk delete candidates - user ${req.user?.id}: ${getErrorMessage(error)}`,
     );
-    res.status(500).json({ error: "Failed to delete candidates" });
+    res.status(500).json({ error: "Não foi possível excluir os candidatos" });
   }
 };
 
@@ -563,7 +563,7 @@ export const deleteCandidate = async (req: Request, res: Response) => {
   try {
     const id = parseInt((req.params.id ?? "").toString());
     if (isNaN(id)) {
-      res.status(400).json({ error: "Invalid candidate ID" });
+      res.status(400).json({ error: "ID de candidato inválido" });
       return;
     }
 
@@ -572,7 +572,7 @@ export const deleteCandidate = async (req: Request, res: Response) => {
     );
     const result = await candidateService.delete(id);
     if (!result) {
-      res.status(404).json({ error: "Candidate not found" });
+      res.status(404).json({ error: "Candidato não encontrado" });
       return;
     }
 
@@ -584,7 +584,7 @@ export const deleteCandidate = async (req: Request, res: Response) => {
     logger.error(
       `Failed to delete candidate id=${req.params.id} - user ${req.user?.id}: ${getErrorMessage(error)}`,
     );
-    res.status(500).json({ error: "Failed to delete candidate" });
+    res.status(500).json({ error: "Não foi possível excluir o candidato" });
   }
 };
 
@@ -595,13 +595,13 @@ export const updateCandidateBasicDetails = async (
   try {
     const id = parseInt((req.params.id ?? "").toString());
     if (isNaN(id)) {
-      res.status(400).json({ error: "Invalid candidate ID" });
+      res.status(400).json({ error: "ID de candidato inválido" });
       return;
     }
 
     const existing = await candidateService.getById(id);
     if (!existing) {
-      res.status(404).json({ error: "Candidate not found" });
+      res.status(404).json({ error: "Candidato não encontrado" });
       return;
     }
     const oldResumeKey = (await candidateService.getResumeFile(id))?.resumeKey ?? null;
@@ -621,7 +621,7 @@ export const updateCandidateBasicDetails = async (
     const parsed = updateCandidateBasicSchema.safeParse(normalizedBody);
     if (!parsed.success) {
       res.status(400).json({
-        error: "Validation failed",
+        error: "Dados inválidos",
         details: parsed.error.flatten().fieldErrors,
       });
       return;
@@ -632,7 +632,7 @@ export const updateCandidateBasicDetails = async (
     );
     if (!hasAnyBodyField && !req.file) {
       res.status(400).json({
-        error: "Provide at least one field or upload a resume PDF",
+        error: "Preencha ao menos um campo ou envie um currículo em PDF",
       });
       return;
     }
@@ -640,7 +640,7 @@ export const updateCandidateBasicDetails = async (
     let newResumeKey: string | undefined;
     if (req.file) {
       if (req.file.mimetype !== "application/pdf") {
-        res.status(400).json({ error: "Only PDF files are allowed" });
+        res.status(400).json({ error: "Só são aceitos arquivos PDF" });
         return;
       }
 
@@ -656,7 +656,7 @@ export const updateCandidateBasicDetails = async (
       if (newResumeKey) {
         await r2Service.deleteResume(newResumeKey).catch(() => undefined);
       }
-      res.status(404).json({ error: "Candidate not found" });
+      res.status(404).json({ error: "Candidato não encontrado" });
       return;
     }
 
@@ -695,6 +695,6 @@ export const updateCandidateBasicDetails = async (
     );
     res
       .status(500)
-      .json({ error: safeErrorMessage(error, "Failed to update candidate details") });
+      .json({ error: safeErrorMessage(error, "Não foi possível atualizar os dados do candidato") });
   }
 };

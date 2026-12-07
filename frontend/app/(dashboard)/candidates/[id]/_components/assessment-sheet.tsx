@@ -38,12 +38,12 @@ export function AssessmentSheet({ attemptId, onClose }: AssessmentSheetProps) {
         <SheetHeader className="flex-row items-start justify-between gap-4 border-b border-slate-300 px-6 py-5 dark:border-neutral-700 shrink-0">
           <div className="min-w-0">
             <SheetTitle className="truncate text-lg font-semibold leading-tight text-slate-900 dark:text-neutral-100">
-              {attempt?.assessmentTitle ?? "Assessment answers"}
+              {attempt?.assessmentTitle ?? "Respostas da avaliação"}
             </SheetTitle>
             <SheetDescription className="mt-1 truncate text-sm text-slate-600 dark:text-neutral-400">
               {attempt
                 ? `${attempt.candidateName} · ${attempt.candidateEmail}`
-                : "Loading…"}
+                : "Carregando…"}
             </SheetDescription>
           </div>
           <Button
@@ -51,7 +51,7 @@ export function AssessmentSheet({ attemptId, onClose }: AssessmentSheetProps) {
             variant="ghost"
             size="icon-sm"
             onClick={onClose}
-            aria-label="Close"
+            aria-label="Fechar"
             className="-mr-2 shrink-0 rounded-full text-slate-500 hover:bg-slate-100 hover:text-slate-900 dark:text-neutral-400 dark:hover:bg-neutral-800 dark:hover:text-neutral-100"
           >
             <HugeiconsIcon icon={Cancel01Icon} className="size-5" />

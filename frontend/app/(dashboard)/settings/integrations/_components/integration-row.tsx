@@ -14,15 +14,15 @@ interface IntegrationRowProps {
 
 const PILL: Record<IntegrationState, { label: string; cls: string }> = {
   connected: {
-    label: "Connected",
+    label: "Conectado",
     cls: "border-emerald-300 bg-emerald-50 text-emerald-800 dark:border-emerald-800 dark:bg-emerald-950/30 dark:text-emerald-300",
   },
   not_connected: {
-    label: "Not connected",
+    label: "Não conectado",
     cls: "border-slate-300 bg-slate-50 text-slate-700 dark:border-neutral-700 dark:bg-neutral-800 dark:text-neutral-300",
   },
   coming_soon: {
-    label: "Coming soon",
+    label: "Em breve",
     cls: "border-amber-300 bg-amber-50 text-amber-800 dark:border-amber-800 dark:bg-amber-950/30 dark:text-amber-300",
   },
 };
@@ -61,7 +61,7 @@ export function IntegrationRow({
         <p className="mt-1 text-sm text-slate-600 dark:text-neutral-400">{integration.description}</p>
         {state === "connected" && accountEmail && (
           <p className="mt-1 text-sm text-slate-600 dark:text-neutral-400">
-            Connected as{" "}
+            Conectado como{" "}
             <span className="font-medium text-slate-900 dark:text-neutral-100">{accountEmail}</span>
           </p>
         )}
@@ -75,7 +75,7 @@ export function IntegrationRow({
             onClick={onDisconnect}
             className="h-9 px-4 text-sm"
           >
-            Disconnect
+            Desconectar
           </Button>
         ) : state === "not_connected" ? (
           <Button
@@ -85,11 +85,11 @@ export function IntegrationRow({
             className="h-9 gap-2 border-none bg-theme px-4 text-sm font-semibold text-white shadow-none hover:bg-theme-hover disabled:opacity-60"
           >
             {isConnecting && <Spinner className="size-3.5" />}
-            {isConnecting ? "Opening Google" : "Connect"}
+            {isConnecting ? "Abrindo o Google…" : "Conectar"}
           </Button>
         ) : (
           <Button type="button" variant="cancel" disabled className="h-9 px-4 text-sm">
-            Not available yet
+            Ainda não disponível
           </Button>
         )}
       </div>

@@ -28,8 +28,8 @@ interface QuestionTypeSelectorProps {
 export function QuestionTypeSelector({ question, onChangeType, readOnly }: QuestionTypeSelectorProps) {
   return (
     <fieldset disabled={readOnly}>
-      <legend className="mb-2 text-sm font-medium text-slate-700 dark:text-neutral-300">Answer type</legend>
-      <div role="radiogroup" aria-label="Answer type" className="grid grid-cols-2 gap-2 sm:grid-cols-3 xl:grid-cols-5">
+      <legend className="mb-2 text-sm font-medium text-slate-700 dark:text-neutral-300">Tipo de resposta</legend>
+      <div role="radiogroup" aria-label="Tipo de resposta" className="grid grid-cols-2 gap-2 sm:grid-cols-3 xl:grid-cols-5">
         {QUESTION_TYPES.map(({ type, label, hint }) => {
           const chosen = question.type === type;
           return (

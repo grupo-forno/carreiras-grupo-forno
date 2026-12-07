@@ -12,20 +12,20 @@ interface SubmittedScreenProps {
 
 export function SubmittedScreen({ attempt, total, answered }: SubmittedScreenProps) {
   return (
-    <MessageScreen icon={CheckmarkCircle02Icon} tone="success" title="Assessment submitted">
+    <MessageScreen icon={CheckmarkCircle02Icon} tone="success" title="Avaliação enviada">
       <p>
-        Thank you{attempt ? `, ${attempt.candidate.firstName}` : ""}. Your answers
-        {attempt ? ` for ${attempt.assessment.title}` : ""} have been received.
+        Obrigado(a){attempt ? `, ${attempt.candidate.firstName}` : ""}. Suas respostas
+        {attempt ? ` de ${attempt.assessment.title}` : ""} foram recebidas.
       </p>
       <p className="rounded-md border border-slate-300 px-4 py-3 text-slate-900 dark:border-neutral-700 dark:text-neutral-100">
-        You answered <span className="font-semibold">{answered}</span> of{" "}
-        <span className="font-semibold">{total}</span> question{total === 1 ? "" : "s"}.
+        Você respondeu <span className="font-semibold">{answered}</span> de{" "}
+        <span className="font-semibold">{total}</span> {total === 1 ? "questão" : "questões"}.
       </p>
       <p>
-        The hiring team will review your result and contact you about the next steps.
-        {attempt && <> A confirmation has been sent to {attempt.candidate.email}.</>}
+        A equipe de contratação vai analisar seu resultado e entrar em contato sobre os próximos passos.
+        {attempt && <> Enviamos uma confirmação para {attempt.candidate.email}.</>}
       </p>
-      <p className="text-sm">You can close this page.</p>
+      <p className="text-sm">Você já pode fechar esta página.</p>
     </MessageScreen>
   );
 }

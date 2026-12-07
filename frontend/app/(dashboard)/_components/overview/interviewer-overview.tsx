@@ -100,16 +100,16 @@ export function InterviewerOverview() {
       <div className="flex flex-col gap-6 px-4 py-6 sm:px-8 sm:py-8">
         <div>
           <h1 className="text-2xl font-semibold leading-none text-slate-900 dark:text-neutral-100">
-            {me?.data?.firstName ? `Welcome back, ${me.data.firstName}` : "Welcome back"} <span aria-hidden>👋</span>
+            {me?.data?.firstName ? `Olá, ${me.data.firstName}` : "Olá"} <span aria-hidden>👋</span>
           </h1>
-          <p className="mt-2 text-sm text-slate-500 dark:text-neutral-400">Your interviews and the scorecards waiting on you.</p>
+          <p className="mt-2 text-sm text-slate-500 dark:text-neutral-400">Suas entrevistas e as fichas de avaliação que aguardam você.</p>
         </div>
 
         {isError && !data ? (
           <div role="alert" className={`${cardCls} flex flex-wrap items-center justify-between gap-3 px-5 py-4`}>
-            <p className="text-sm font-medium text-red-700 dark:text-red-400">Your interviews could not be loaded.</p>
+            <p className="text-sm font-medium text-red-700 dark:text-red-400">Não foi possível carregar suas entrevistas.</p>
             <Button variant="cancel" className="h-8 px-3 text-sm" onClick={() => refetch()}>
-              Try again
+              Tentar novamente
             </Button>
           </div>
         ) : isLoading || !me ? (
@@ -117,28 +117,28 @@ export function InterviewerOverview() {
         ) : (
           <>
             <div className="grid gap-4 sm:grid-cols-3">
-              <Count label="Interviews today" value={today} />
-              <Count label="Next 7 days" value={upcoming.length} />
-              <Count label="Scorecards due" value={due.length} tone="amber" />
+              <Count label="Entrevistas hoje" value={today} />
+              <Count label="Próximos 7 dias" value={upcoming.length} />
+              <Count label="Fichas pendentes" value={due.length} tone="amber" />
             </div>
 
             <div className="grid gap-4 lg:grid-cols-2">
-              <Card title="Scorecards to submit" subtitle="Interviews you ran that still need your scorecard">
+              <Card title="Fichas de avaliação a enviar" subtitle="Entrevistas que você realizou e ainda precisam da sua ficha">
                 {due.length === 0 ? (
-                  <Empty text="You're all caught up." />
+                  <Empty text="Você está em dia." />
                 ) : (
                   <ul className="divide-y divide-slate-200 dark:divide-neutral-800">
                     {due.map((interview) => (
                       <Row
                         key={interview.id}
                         interview={interview}
-                        meta={`${daysAgo(interview.scheduledAt!, now) === 0 ? "Today" : `${daysAgo(interview.scheduledAt!, now)}d ago`}`}
+                        meta={`${daysAgo(interview.scheduledAt!, now) === 0 ? "Hoje" : `há ${daysAgo(interview.scheduledAt!, now)} d`}`}
                         action={
                           <Button
                             render={<Link href={candidateHref(interview)} />}
                             className="h-8 border-none bg-theme px-3 text-sm font-medium text-white hover:bg-theme-hover"
                           >
-                            Submit scorecard
+                            Enviar ficha
                           </Button>
                         }
                       />
@@ -148,16 +148,16 @@ export function InterviewerOverview() {
               </Card>
 
               <Card
-                title="Upcoming interviews"
-                subtitle="The next 7 days"
+                title="Próximas entrevistas"
+                subtitle="Os próximos 7 dias"
                 action={
                   <Link href="/interviews" className="shrink-0 text-sm font-medium text-theme hover:underline dark:text-primary">
-                    All interviews
+                    Todas as entrevistas
                   </Link>
                 }
               >
                 {upcoming.length === 0 ? (
-                  <Empty text="Nothing booked for the next 7 days." />
+                  <Empty text="Nada agendado para os próximos 7 dias." />
                 ) : (
                   <ul className="divide-y divide-slate-200 dark:divide-neutral-800">
                     {upcoming.map((interview) => (
@@ -173,7 +173,7 @@ export function InterviewerOverview() {
                               className="h-8 gap-1.5 px-3 text-sm"
                             >
                               <HugeiconsIcon icon={Video01Icon} className="size-4" />
-                              Join
+                              Entrar
                             </Button>
                           ) : null
                         }

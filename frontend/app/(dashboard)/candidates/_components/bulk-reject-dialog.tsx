@@ -14,7 +14,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 
-export const DEFAULT_BULK_REJECT_REASON = "Did not meet the requirements";
+export const DEFAULT_BULK_REJECT_REASON = "Não atendeu aos requisitos";
 
 interface BulkRejectDialogProps {
   open: boolean;
@@ -38,7 +38,7 @@ export function BulkRejectDialog({ open, count, isPending, onClose, onConfirm }:
 function Form({ count, isPending, onClose, onConfirm }: Omit<BulkRejectDialogProps, "open">) {
   const [reason, setReason] = useState(DEFAULT_BULK_REJECT_REASON);
   const trimmed = reason.trim();
-  const noun = count === 1 ? "candidate" : "candidates";
+  const noun = count === 1 ? "candidato" : "candidatos";
 
   return (
     <form
@@ -49,15 +49,15 @@ function Form({ count, isPending, onClose, onConfirm }: Omit<BulkRejectDialogPro
     >
       <DialogHeader className="px-6 pt-6">
         <DialogTitle className="text-lg font-semibold text-slate-900 dark:text-neutral-100">
-          Reject {count} {noun}?
+          Reprovar {count} {noun}?
         </DialogTitle>
         <DialogDescription className="text-sm text-slate-600 dark:text-neutral-400">
-          They move to Rejected with the reason below. No email is sent, and you can restore any of them
-          later.
+          Eles passam para Reprovados com o motivo abaixo. Nenhum e-mail é enviado, e você pode restaurar
+          qualquer um deles depois.
         </DialogDescription>
       </DialogHeader>
       <div className="px-6 py-5">
-        <FormField label="Reason" htmlFor="bulk-reject-reason" required>
+        <FormField label="Motivo" htmlFor="bulk-reject-reason" required>
           <Input
             id="bulk-reject-reason"
             autoFocus
@@ -70,7 +70,7 @@ function Form({ count, isPending, onClose, onConfirm }: Omit<BulkRejectDialogPro
       </div>
       <DialogFooter className="border-t border-slate-300 bg-slate-50 px-6 py-4 dark:border-neutral-700 dark:bg-neutral-950/50">
         <Button type="button" variant="cancel" onClick={onClose} disabled={isPending} className="h-9 px-4 text-sm">
-          Cancel
+          Cancelar
         </Button>
         <Button
           type="submit"
@@ -79,7 +79,7 @@ function Form({ count, isPending, onClose, onConfirm }: Omit<BulkRejectDialogPro
           className="h-9 gap-2 px-4 text-sm font-semibold"
         >
           {isPending && <Spinner className="size-3.5" />}
-          {isPending ? "Rejecting" : `Reject ${noun}`}
+          {isPending ? "Reprovando" : `Reprovar ${noun}`}
         </Button>
       </DialogFooter>
     </form>

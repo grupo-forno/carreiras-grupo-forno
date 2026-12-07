@@ -9,7 +9,7 @@ import { parseOwnProfile } from "@/lib/users/rules";
 export async function PATCH(req: NextRequest) {
   try {
     const session = await getSession();
-    if (!session) return badRequest("You are not signed in.", 401);
+    if (!session) return badRequest("Você não está conectado.", 401);
 
     const parsed = parseOwnProfile(await req.json().catch(() => null));
     if (!parsed.ok) return badRequest(parsed.error);

@@ -38,8 +38,8 @@ export function summarize(html: string | null): string {
 }
 
 export function jobMetadata(job: Job, company: CompanyInfo | null): Metadata {
-  const title = company ? `${job.title} at ${company.name}` : job.title;
-  const description = summarize(job.description) || `Apply for ${title}.`;
+  const title = company ? `${job.title} na ${company.name}` : job.title;
+  const description = summarize(job.description) || `Candidate-se: ${title}.`;
   const url = `${appUrl()}/careers/${job.id}`;
 
   return {
@@ -59,10 +59,10 @@ export function jobMetadata(job: Job, company: CompanyInfo | null): Metadata {
 }
 
 export function careersMetadata(company: CompanyInfo | null): Metadata {
-  const title = company ? `Careers at ${company.name}` : "Careers";
+  const title = company ? `Trabalhe na ${company.name}` : "Trabalhe conosco";
   const description = company?.description
     ? summarize(company.description)
-    : `Open roles${company ? ` at ${company.name}` : ""}.`;
+    : `Vagas abertas${company ? ` na ${company.name}` : ""}.`;
   const url = `${appUrl()}/careers`;
 
   return {

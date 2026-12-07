@@ -45,26 +45,26 @@ export function AutomaticEmailPreview({
   };
 
   return (
-    <PreviewPane note="This is the email as it will arrive. The name, job, dates and links are examples; each candidate gets their own.">
+    <PreviewPane note="Este é o e-mail como ele vai chegar. O nome, a vaga, as datas e os links são exemplos; cada candidato recebe os seus.">
       <div className="border-b border-slate-200 bg-white px-5 py-4 dark:border-neutral-800 dark:bg-neutral-900">
         <p
           className={`text-base font-semibold leading-snug ${
             email?.subject ? "text-slate-900 dark:text-neutral-100" : "text-slate-400 dark:text-neutral-500"
           }`}
         >
-          {email?.subject || "No subject yet"}
+          {email?.subject || "Ainda sem assunto"}
         </p>
-        <p className="mt-1 text-[13px] text-slate-500 dark:text-neutral-400">To: Alex Johnson</p>
+        <p className="mt-1 text-[13px] text-slate-500 dark:text-neutral-400">Para: Rafael Almeida</p>
       </div>
 
       {isError && !email ? (
         <p role="alert" className="px-5 py-10 text-center text-sm text-slate-500 dark:text-neutral-400">
-          The preview could not be loaded. Your changes are not affected.
+          Não foi possível carregar a pré-visualização. Suas alterações não foram afetadas.
         </p>
       ) : email ? (
         <iframe
           ref={frame}
-          title="Email preview"
+          title="Pré-visualização do e-mail"
           // Same origin to read the height, no scripts
           sandbox="allow-same-origin"
           srcDoc={`<!doctype html><meta charset="utf-8"><base target="_blank"><style>html,body{margin:0}a{pointer-events:none}</style>${email.html}`}
@@ -73,7 +73,7 @@ export function AutomaticEmailPreview({
           className="block w-full border-0 bg-[#f3f4f6]"
         />
       ) : (
-        <div className="h-[520px] animate-pulse bg-slate-100 dark:bg-neutral-800" aria-label="Loading the preview" />
+        <div className="h-[520px] animate-pulse bg-slate-100 dark:bg-neutral-800" aria-label="Carregando a pré-visualização" />
       )}
     </PreviewPane>
   );

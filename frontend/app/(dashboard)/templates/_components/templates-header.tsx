@@ -14,7 +14,7 @@ export function TemplatesHeader({ onNewTemplate }: TemplatesHeaderProps) {
   return (
     <div className="px-6 pt-4 pb-3 flex items-center justify-between">
       <h1 className="text-2xl font-medium text-slate-900 dark:text-neutral-100 leading-none">
-        Templates
+        Modelos
       </h1>
       {isManager && (
         <Button
@@ -26,7 +26,7 @@ export function TemplatesHeader({ onNewTemplate }: TemplatesHeaderProps) {
             className="size-4"
             strokeWidth={2.5}
           />
-          <span>New Template</span>
+          <span>Novo modelo</span>
         </Button>
       )}
     </div>

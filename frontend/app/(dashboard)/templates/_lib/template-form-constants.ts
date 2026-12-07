@@ -29,14 +29,14 @@ export const OFFER_ONLY_VARS = new Set([
 ]);
 
 export const SAMPLE: Record<string, string> = {
-  candidate_name: "Alex Johnson",
-  job_title: "Senior Software Engineer",
-  company_name: "OpenATS Inc.",
-  start_date: "August 18, 2026",
-  salary: "120,000",
-  currency: "USD",
-  employment_type: "Full-time",
-  reporting_manager: "Jamie Rivera",
-  benefits: "Health insurance, 401(k) match, unlimited PTO",
+  candidate_name: "Rafael Almeida",
+  job_title: "Pizzaiolo",
+  company_name: "Forno Paulista",
+  start_date: "18 de agosto de 2026",
+  salary: "3.500,00",
+  currency: "BRL",
+  employment_type: "Tempo integral",
+  reporting_manager: "Juliana Ribeiro",
+  benefits: "Vale-refeição, vale-transporte, plano de saúde",
   offer_review_url: "https://app.openats.dev/offers/preview-token",
 };

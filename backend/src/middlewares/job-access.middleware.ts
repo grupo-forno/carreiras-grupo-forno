@@ -17,7 +17,7 @@ import logger from "../utils/logger";
 
 function deny(res: Response, userId: number, what: string) {
   logger.warn(`[access] user ${userId} denied ${what}`);
-  res.status(403).json({ error: "You do not have access to this resource" });
+  res.status(403).json({ error: "Você não tem acesso a este recurso" });
 }
 
 type Rule = (user: Request["user"], id: number) => Promise<boolean>;
@@ -26,7 +26,7 @@ function jobGuard(rule: Rule, param: string) {
   return async (req: Request, res: Response, next: NextFunction) => {
     const jobId = parseRoomId(req.params[param]);
     if (jobId === null) {
-      res.status(400).json({ error: "Invalid job id" });
+      res.status(400).json({ error: "ID de vaga inválido" });
       return;
     }
 
@@ -46,7 +46,7 @@ function candidateGuard(rule: Rule, param: string) {
   return async (req: Request, res: Response, next: NextFunction) => {
     const candidateId = parseRoomId(req.params[param]);
     if (candidateId === null) {
-      res.status(400).json({ error: "Invalid candidate id" });
+      res.status(400).json({ error: "ID de candidato inválido" });
       return;
     }
 
@@ -73,7 +73,7 @@ export function requireOfferView(param = "id") {
   return async (req: Request, res: Response, next: NextFunction) => {
     const offerId = parseRoomId(req.params[param]);
     if (offerId === null) {
-      res.status(400).json({ error: "Invalid offer id" });
+      res.status(400).json({ error: "ID de proposta inválido" });
       return;
     }
     try {
@@ -93,7 +93,7 @@ export function requireInterviewView(param = "id") {
   return async (req: Request, res: Response, next: NextFunction) => {
     const interviewId = parseRoomId(req.params[param]);
     if (interviewId === null) {
-      res.status(400).json({ error: "Invalid interview id" });
+      res.status(400).json({ error: "ID de entrevista inválido" });
       return;
     }
 

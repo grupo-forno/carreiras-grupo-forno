@@ -20,10 +20,10 @@ export function OAuthCallbackToast() {
     if (!connected && !error) return;
 
     if (connected) {
-      toast.success(`${PROVIDER_LABELS[connected] ?? connected} connected`);
+      toast.success(`${PROVIDER_LABELS[connected] ?? connected} conectado`);
       queryClient.invalidateQueries({ queryKey: ["integrations", "status"] });
     } else if (error) {
-      toast.error(`Failed to connect ${PROVIDER_LABELS[error] ?? error}`);
+      toast.error(`Não foi possível conectar o ${PROVIDER_LABELS[error] ?? error}`);
     }
 
     router.replace("/settings/integrations");

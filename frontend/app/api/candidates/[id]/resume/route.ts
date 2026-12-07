@@ -10,12 +10,12 @@ export async function GET(
   try {
     const { id } = await Promise.resolve(context.params);
     if (!id) {
-      return NextResponse.json({ error: "Candidate ID is required" }, { status: 400 });
+      return NextResponse.json({ error: "O ID do candidato é obrigatório" }, { status: 400 });
     }
 
     const token = await getApiToken();
     if (!token) {
-      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+      return NextResponse.json({ error: "Não autorizado" }, { status: 401 });
     }
     const response = await fetch(`${serverApiUrl()}/api/candidates/${id}/resume`, {
       headers: { Authorization: `Bearer ${token}` },
@@ -23,7 +23,7 @@ export async function GET(
 
     if (!response.ok || !response.body) {
       return NextResponse.json(
-        { error: "Unable to load resume" },
+        { error: "Não foi possível carregar o currículo" },
         { status: response.status },
       );
     }
@@ -37,7 +37,7 @@ export async function GET(
       },
     });
   } catch (error: unknown) {
-    const message = error instanceof Error ? error.message : "Unable to load resume";
+    const message = error instanceof Error ? error.message : "Não foi possível carregar o currículo";
     return NextResponse.json({ error: message }, { status: 500 });
   }
 }

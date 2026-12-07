@@ -11,8 +11,8 @@ import type { ChartConfig } from "@/components/ui/chart";
 import { ChartEmpty } from "./chart-empty";
 
 const config = {
-  applications: { label: "Applications", color: "var(--theme-color)" },
-  hires: { label: "Accepted offers", color: "var(--color-green-600)" },
+  applications: { label: "Candidaturas", color: "var(--theme-color)" },
+  hires: { label: "Propostas aceitas", color: "var(--color-green-600)" },
 } satisfies ChartConfig;
 
 export function VolumeChart({
@@ -21,7 +21,7 @@ export function VolumeChart({
   data: { date: string; applications: number; hires: number }[];
 }) {
   if (!data.length || data.every((d) => d.applications === 0 && d.hires === 0)) {
-    return <ChartEmpty message="No applications or accepted offers in this period." />;
+    return <ChartEmpty message="Nenhuma candidatura ou proposta aceita neste período." />;
   }
   return (
     <ChartContainer config={config} className="h-56 w-full">

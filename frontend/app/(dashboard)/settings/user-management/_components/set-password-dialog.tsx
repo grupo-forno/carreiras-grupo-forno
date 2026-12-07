@@ -30,7 +30,7 @@ export function SetPasswordDialog({ user, onClose }: { user: User | null; onClos
       <DialogContent className="max-w-lg rounded-xl border-slate-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 shadow-xl">
         <DialogHeader>
           <DialogTitle className="text-base font-semibold text-slate-900 dark:text-neutral-100">
-            Set new password
+            Definir nova senha
           </DialogTitle>
         </DialogHeader>
 
@@ -45,10 +45,10 @@ export function SetPasswordDialog({ user, onClose }: { user: User | null; onClos
                 { id: user.id, password },
                 {
                   onSuccess: () => {
-                    toast.success("Password updated. The user has been signed out.");
+                    toast.success("Senha atualizada. O usuário foi desconectado.");
                     onClose();
                   },
-                  onError: (e) => toast.error(e.message || "Failed to set the password"),
+                  onError: (e) => toast.error(e.message || "Não foi possível definir a senha"),
                 },
               )
             }
@@ -72,7 +72,7 @@ function SetPasswordForm({
 
   const submit = () => {
     if (!isValidPassword(password)) {
-      toast.error(`Password: ${PASSWORD_LENGTH_RULE.toLowerCase()}.`);
+      toast.error(`Senha: ${PASSWORD_LENGTH_RULE.toLowerCase()}.`);
       return;
     }
     onSave(password);
@@ -82,11 +82,11 @@ function SetPasswordForm({
     <>
       <div>
         <p className="mb-4 text-sm text-slate-600 dark:text-neutral-400">
-          {getDisplayName(user)} will be signed out everywhere and must use this password to sign
-          in. Share it with them yourself: it is not emailed.
+          {getDisplayName(user)} será desconectado de todos os lugares e precisará usar esta senha para
+          entrar. Compartilhe-a você mesmo: ela não é enviada por e-mail.
         </p>
         <Label htmlFor="new-user-password" className={labelCls}>
-          New password *
+          Nova senha *
         </Label>
         <PasswordField
           id="new-user-password"
@@ -102,7 +102,7 @@ function SetPasswordForm({
           disabled={isPending}
           className="h-9 px-5 rounded-lg border cursor-pointer border-slate-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 text-slate-600 dark:text-neutral-400 text-sm font-medium hover:bg-slate-50 dark:hover:bg-neutral-800"
         >
-          Cancel
+          Cancelar
         </DialogClose>
         <Button
           onClick={submit}
@@ -110,7 +110,7 @@ function SetPasswordForm({
           className="h-9 px-5 cursor-pointer rounded-lg text-white text-sm font-semibold shadow-none border-none"
           style={{ backgroundColor: "var(--theme-color)" }}
         >
-          {isPending ? "Saving…" : "Set password"}
+          {isPending ? "Salvando…" : "Definir senha"}
         </Button>
       </DialogFooter>
     </>

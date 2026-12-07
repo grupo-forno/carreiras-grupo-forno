@@ -107,7 +107,7 @@ function CompanyDescription({ text }: { text: string }) {
             onClick={() => setExpanded((open) => !open)}
             className="cursor-pointer font-medium text-slate-800 underline underline-offset-4 hover:text-slate-950 dark:text-neutral-200 dark:hover:text-white"
           >
-            {expanded ? "See less" : "See more"}
+            {expanded ? "Ver menos" : "Ver mais"}
           </button>
         </>
       )}
@@ -115,41 +115,79 @@ function CompanyDescription({ text }: { text: string }) {
   );
 }
 
+/** Brand bar on top of every careers page */
+export function CareersNav({ website }: { website?: string | null }) {
+  return (
+  <nav className="border-b border-slate-200 bg-white">
+    <div className={`${pageWidth} flex h-16 items-center justify-between`}>
+      <Link href="/careers" aria-label="Início">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/assets/grupo-forno-logo.jpg" alt="Grupo Forno" className="h-10 w-auto" />
+      </Link>
+      {website && (
+        <a
+          href={website}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="inline-flex items-center gap-1 text-sm font-medium text-slate-600 hover:text-theme"
+        >
+          Visitar site
+          <HugeiconsIcon icon={ArrowUpRight01Icon} className="size-4" strokeWidth={1.75} />
+        </a>
+      )}
+    </div>
+  </nav>
+  );
+}
+
 /** Who the company is and what the page is, edge to edge */
 export function CareersHeader({ brand }: { brand: CareersBrand }) {
   const website = safeWebsite(brand?.website);
   return (
-    <header className="border-b border-slate-200 bg-linear-to-r from-sky-50 via-sky-50/40 to-sky-50 dark:border-neutral-800 dark:from-sky-950 dark:via-neutral-900 dark:to-sky-950">
-      <div className={`${pageWidth} py-8 sm:py-10`}>
-        <div className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
-          <div className="flex min-w-0 items-center gap-4">
-            {brand?.logoUrl && (
-              // eslint-disable-next-line @next/next/no-img-element
-              <img
-                src={brand.logoUrl}
-                alt=""
-                className="h-12 w-auto max-w-[180px] shrink-0 object-contain object-left sm:h-14"
-              />
-            )}
-            <h1 className="min-w-0 text-3xl font-semibold leading-tight tracking-tight text-slate-900 sm:text-[40px] dark:text-neutral-100">
-              {brand?.name ? `Careers at ${brand.name}` : "Careers"}
-            </h1>
-          </div>
-          {website && (
-            <a
-              href={website}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex shrink-0 items-center gap-1 text-base font-medium text-slate-600 hover:text-slate-900 dark:text-neutral-400 dark:hover:text-neutral-100"
-            >
-              Visit website
-              <HugeiconsIcon icon={ArrowUpRight01Icon} className="size-5" strokeWidth={1.75} />
-            </a>
+    <>
+      <CareersNav website={website} />
+      <header className="relative overflow-hidden border-b border-slate-200 bg-white">
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img
+          src="/assets/grupo-forno-icone.jpg"
+          alt=""
+          aria-hidden
+          className="pointer-events-none absolute -right-48 top-6 hidden h-[160%] w-auto opacity-10 mix-blend-multiply [clip-path:inset(0_0_42%_0)] md:block"
+        />
+        <div className={`${pageWidth} relative py-12 sm:py-16`}>
+          <p className="text-sm font-semibold uppercase tracking-[0.2em] text-theme">Trabalhe conosco</p>
+          <h1 className="mt-3 max-w-3xl text-4xl font-bold leading-tight tracking-tight text-slate-900 sm:text-5xl">
+            Venha fazer parte do <span className="text-theme">{brand?.name ?? "Grupo Forno"}</span>
+          </h1>
+          {brand?.description ? (
+            <CompanyDescription text={brand.description} />
+          ) : (
+            <p className="mt-4 max-w-2xl text-lg text-slate-600">
+              Confira as vagas abertas nas nossas filiais e candidate-se em poucos minutos, direto pelo celular.
+            </p>
           )}
+          <a
+            href="#vagas"
+            className="mt-8 inline-flex h-12 items-center rounded-full bg-theme px-7 text-base font-semibold text-white hover:bg-theme-hover"
+          >
+            Ver vagas abertas
+          </a>
         </div>
-        {brand?.description && <CompanyDescription text={brand.description} />}
+      </header>
+    </>
+  );
+}
+
+/** Same footer under every careers page */
+export function CareersFooter({ brand }: { brand: CareersBrand }) {
+  return (
+    <footer className="border-t border-slate-200 bg-white">
+      <div className={`${pageWidth} flex flex-wrap items-center justify-between gap-4 py-8 text-sm text-slate-500`}>
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/assets/grupo-forno-logo.jpg" alt="Grupo Forno" className="h-8 w-auto" />
+        <p>© {new Date().getFullYear()} {brand?.name ?? "Grupo Forno"}. Todos os direitos reservados.</p>
       </div>
-    </header>
+    </footer>
   );
 }
 
@@ -214,11 +252,11 @@ export function CareersJobsList({
     <div>
       <CareersHeader brand={brand} />
 
-      <main className={`${pageWidth} pb-24 pt-8`}>
+      <main id="vagas" className={`${pageWidth} scroll-mt-4 pb-24 pt-10`}>
         <div className="flex items-baseline gap-2">
-          <h2 className="text-2xl font-semibold text-slate-900 dark:text-neutral-100">Open roles</h2>
+          <h2 className="text-2xl font-semibold text-slate-900 dark:text-neutral-100">Vagas abertas</h2>
           <p aria-live="polite" className="text-sm text-slate-500 dark:text-neutral-400">
-            {isFiltered ? `${filtered.length} of ${jobs.length}` : jobs.length}
+            {isFiltered ? `${filtered.length} de ${jobs.length}` : jobs.length}
             {isFiltered && (
               <>
                 {" · "}
@@ -227,7 +265,7 @@ export function CareersJobsList({
                   onClick={() => setFilters(NO_FILTERS)}
                   className="cursor-pointer font-medium text-slate-800 underline underline-offset-4 hover:text-slate-950 dark:text-neutral-200 dark:hover:text-white"
                 >
-                  Clear filters
+                  Limpar filtros
                 </button>
               </>
             )}
@@ -241,8 +279,8 @@ export function CareersJobsList({
               className="pointer-events-none absolute left-4 top-1/2 z-10 size-5 -translate-y-1/2 text-slate-400 dark:text-neutral-500"
             />
             <Input
-              aria-label="Search roles"
-              placeholder="Search for roles"
+              aria-label="Buscar vagas"
+              placeholder="Buscar vagas"
               value={filters.search}
               onChange={(e) => set("search", e.target.value)}
               className={`${fieldCls} pl-11`}
@@ -251,8 +289,8 @@ export function CareersJobsList({
 
           {showDepartment && (
             <FilterSelect
-              label="Department"
-              allLabel="All departments"
+              label="Filial"
+              allLabel="Todas as filiais"
               options={departments.map((d) => ({ value: d, label: d }))}
               value={filters.department}
               onChange={(v) => set("department", v)}
@@ -260,8 +298,8 @@ export function CareersJobsList({
           )}
           {showType && (
             <FilterSelect
-              label="Job type"
-              allLabel="All job types"
+              label="Tipo de contrato"
+              allLabel="Todos os tipos"
               options={types.map((t) => ({ value: t, label: employmentLabel(t) }))}
               value={filters.employmentType}
               onChange={(v) => set("employmentType", v)}
@@ -269,8 +307,8 @@ export function CareersJobsList({
           )}
           {showLocation && (
             <FilterSelect
-              label="Location"
-              allLabel="All locations"
+              label="Localização"
+              allLabel="Todas as localizações"
               options={locations.map((l) => ({ value: l, label: l }))}
               value={filters.location}
               onChange={(v) => set("location", v)}
@@ -280,12 +318,12 @@ export function CareersJobsList({
 
         {filtered.length === 0 ? (
           <p className="mt-6 rounded-xl border border-dashed border-slate-300 px-6 py-12 text-center text-[15px] text-slate-500 dark:border-neutral-700 dark:text-neutral-400">
-            No roles match your search.
+            Nenhuma vaga encontrada para sua busca.
           </p>
         ) : (
           <div className="mt-5 space-y-10">
             {groups.map(({ department: name, jobs: deptJobs }) => (
-              <section key={name} aria-label={showDepartmentHeadings ? name : "Open roles"}>
+              <section key={name} aria-label={showDepartmentHeadings ? name : "Vagas abertas"}>
                 {showDepartmentHeadings && (
                   <h3 className="mb-3 flex items-baseline gap-2 text-base font-semibold text-slate-900 dark:text-neutral-100">
                     {name}
@@ -304,6 +342,7 @@ export function CareersJobsList({
           </div>
         )}
       </main>
+      <CareersFooter brand={brand} />
     </div>
   );
 }

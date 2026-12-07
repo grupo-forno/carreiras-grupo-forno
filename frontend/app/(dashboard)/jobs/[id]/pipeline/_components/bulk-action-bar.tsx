@@ -25,11 +25,11 @@ export function BulkActionBar({ count, stages, onMove, onClear }: BulkActionBarP
   return (
     <div
       role="region"
-      aria-label="Bulk actions"
+      aria-label="Ações em lote"
       className="absolute bottom-6 left-1/2 z-20 flex -translate-x-1/2 items-center gap-3 rounded-lg border border-slate-300 bg-white px-4 py-2.5 shadow-lg dark:border-neutral-700 dark:bg-neutral-900"
     >
       <p className="text-sm font-medium whitespace-nowrap text-slate-900 dark:text-neutral-100">
-        {count} selected
+        {count} {count === 1 ? "selecionado" : "selecionados"}
       </p>
 
       <DropdownMenu>
@@ -38,12 +38,12 @@ export function BulkActionBar({ count, stages, onMove, onClear }: BulkActionBarP
             <Button className="h-9 cursor-pointer gap-2 border-none bg-theme px-4 text-sm font-semibold text-white shadow-none hover:bg-theme-hover" />
           }
         >
-          Move to
+          Mover para
           <HugeiconsIcon icon={ArrowDown01Icon} className="size-4" strokeWidth={2} />
         </DropdownMenuTrigger>
         <DropdownMenuContent side="top" align="center" className="w-56">
           <DropdownMenuGroup>
-            <DropdownMenuLabel>Move {count} to</DropdownMenuLabel>
+            <DropdownMenuLabel>Mover {count} para</DropdownMenuLabel>
             {stages.map((stage) => (
               <DropdownMenuItem key={stage.id} onClick={() => onMove(stage.id)}>
                 {stage.name}
@@ -54,7 +54,7 @@ export function BulkActionBar({ count, stages, onMove, onClear }: BulkActionBarP
       </DropdownMenu>
 
       <Button type="button" variant="cancel" onClick={onClear} className="h-9 px-4 text-sm">
-        Clear
+        Limpar
       </Button>
     </div>
   );

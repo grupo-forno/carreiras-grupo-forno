@@ -76,7 +76,7 @@ export const templateService = {
       .returning();
 
     if (!created) {
-      throw new Error("Failed to create template");
+      throw new Error("Não foi possível criar o modelo");
     }
     return created;
   },

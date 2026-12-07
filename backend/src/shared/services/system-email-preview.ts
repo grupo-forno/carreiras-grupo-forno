@@ -28,11 +28,11 @@ export function previewSystemEmail(
   const sample = Object.fromEntries(
     SYSTEM_EMAILS[purpose].variables.map((variable) => [variable.name, variable.sample]),
   );
-  const candidateName = sample.candidate_name ?? "Alex Johnson";
+  const candidateName = sample.candidate_name ?? "Maria Silva";
   const firstName = candidateName.split(" ")[0] ?? candidateName;
-  const jobTitle = sample.job_title ?? "Senior Software Engineer";
-  const eventName = sample.event_name ?? "Technical interview";
-  const assessmentTitle = sample.assessment_title ?? "Backend skills test";
+  const jobTitle = sample.job_title ?? "Pizzaiolo";
+  const eventName = sample.event_name ?? "Entrevista com o RH";
+  const assessmentTitle = sample.assessment_title ?? "Teste de conhecimentos";
 
   const site = frontendUrl();
   // Next week at 10:00 UTC, so the date and time rows show how they are really written.
@@ -54,7 +54,7 @@ export function previewSystemEmail(
       return assignmentInviteEmail({
         ...common,
         firstName,
-        assignmentTitle: sample.assignment_title ?? "Build a job board",
+        assignmentTitle: sample.assignment_title ?? "Teste prático",
         assignmentUrl: `${site}/assignment/example-link`,
         dueAt: interviewAt,
       });

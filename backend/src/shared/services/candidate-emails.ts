@@ -28,9 +28,9 @@ export interface BuiltEmail {
   html: string;
 }
 
-const typeLabel = (eventType: string) => (eventType === "onsite" ? "On-site" : "Virtual");
+const typeLabel = (eventType: string) => (eventType === "onsite" ? "Presencial" : "Online");
 
-const hello = (name: string) => emailParagraph(`Hello ${escapeHtml(name)},`);
+const hello = (name: string) => emailParagraph(`Olá, ${escapeHtml(name)}!`);
 
 /** What every builder takes besides its own details. */
 interface Common {
@@ -71,7 +71,7 @@ export function applicationReceivedEmail(input: Common & { candidateName: string
     "application_received",
     input,
     { candidate_name: input.candidateName, job_title: input.jobTitle },
-    { heading: "We received your application", subtitle: input.jobTitle },
+    { heading: "Recebemos sua candidatura", subtitle: input.jobTitle },
   );
 }
 
@@ -83,14 +83,14 @@ export function assessmentInviteEmail(
     input,
     { candidate_name: input.firstName, assessment_title: input.assessmentTitle },
     {
-      heading: "You are invited to an assessment",
+      heading: "Você foi convidado para uma avaliação",
       subtitle: input.assessmentTitle,
       after: [
         emailDetails([
-          emailDetailRow("Assessment", escapeHtml(input.assessmentTitle)),
-          emailDetailRow("Open until", formatEmailDate(input.expiresAt, input.timeZone)),
+          emailDetailRow("Avaliação", escapeHtml(input.assessmentTitle)),
+          emailDetailRow("Disponível até", formatEmailDate(input.expiresAt, input.timeZone)),
         ]),
-        emailButton(input.inviteUrl, "Start the assessment"),
+        emailButton(input.inviteUrl, "Começar a avaliação"),
         emailLinkFallback(input.inviteUrl),
       ],
     },
@@ -105,14 +105,14 @@ export function assignmentInviteEmail(
     input,
     { candidate_name: input.firstName, assignment_title: input.assignmentTitle },
     {
-      heading: "You have a take-home assignment",
+      heading: "Você recebeu uma atividade",
       subtitle: input.assignmentTitle,
       after: [
         emailDetails([
-          emailDetailRow("Assignment", escapeHtml(input.assignmentTitle)),
-          emailDetailRow("Hand in by", `${formatEmailDate(input.dueAt, input.timeZone)} ${formatEmailTime(input.dueAt, input.timeZone)}`),
+          emailDetailRow("Atividade", escapeHtml(input.assignmentTitle)),
+          emailDetailRow("Entregar até", `${formatEmailDate(input.dueAt, input.timeZone)} ${formatEmailTime(input.dueAt, input.timeZone)}`),
         ]),
-        emailButton(input.assignmentUrl, "Open the assignment"),
+        emailButton(input.assignmentUrl, "Abrir a atividade"),
         emailLinkFallback(input.assignmentUrl),
       ],
     },
@@ -132,24 +132,24 @@ export function assessmentCompletedEmail(
       "assessment_completed",
       input,
       { candidate_name: input.firstName, assessment_title: input.assessmentTitle },
-      { heading: "Assessment completed", subtitle: input.assessmentTitle },
+      { heading: "Avaliação concluída", subtitle: input.assessmentTitle },
     );
   }
 
   // This one explains what happened to the candidate, so its wording is not editable.
   return {
-    subject: `Assessment Auto-Submitted: ${input.assessmentTitle}`,
+    subject: `Avaliação entregue automaticamente: ${input.assessmentTitle}`,
     html: renderEmailLayout({
       companyName: input.companyName,
-      heading: "Your assessment was submitted",
+      heading: "Sua avaliação foi entregue",
       subtitle: input.assessmentTitle,
       bodyHtml: [
         hello(input.firstName),
         emailParagraph(
-          `Your answers for <strong>${escapeHtml(input.assessmentTitle)}</strong> were saved and submitted automatically.`,
+          `Suas respostas da avaliação <strong>${escapeHtml(input.assessmentTitle)}</strong> foram salvas e entregues automaticamente.`,
         ),
         `<p style="margin:0 0 16px;padding:12px 16px;border-left:3px solid #d97706;background:#fffbeb;font-size:15px;line-height:1.6;color:#78350f">${escapeHtml(input.autoSubmitReason)}</p>`,
-        emailParagraph("If you think this is a mistake, please contact the hiring team."),
+        emailParagraph("Se achar que houve um engano, fale com a nossa equipe."),
       ].join(""),
     }),
   };
@@ -173,7 +173,7 @@ export function interviewSlotsEmail(
   const content = input.bodyText
     ? {
         subject: wording.subject,
-        bodyHtml: `<p>Hello {{candidate_name}},</p><p>${escapeHtml(input.bodyText).replace(/\n/g, "<br>")}</p>`,
+        bodyHtml: `<p>Olá, {{candidate_name}}!</p><p>${escapeHtml(input.bodyText).replace(/\n/g, "<br>")}</p>`,
       }
     : wording;
 
@@ -186,12 +186,12 @@ export function interviewSlotsEmail(
       subtitle: input.jobTitle,
       after: [
         emailDetails([
-          emailDetailRow("Position", escapeHtml(input.jobTitle)),
-          emailDetailRow("Interview type", typeLabel(input.eventType)),
-          ...(input.meetingUrl ? [emailDetailRow("Meeting link", link(input.meetingUrl))] : []),
-          ...(input.location ? [emailDetailRow("Location", escapeHtml(input.location))] : []),
+          emailDetailRow("Vaga", escapeHtml(input.jobTitle)),
+          emailDetailRow("Tipo de entrevista", typeLabel(input.eventType)),
+          ...(input.meetingUrl ? [emailDetailRow("Link da reunião", link(input.meetingUrl))] : []),
+          ...(input.location ? [emailDetailRow("Local", escapeHtml(input.location))] : []),
         ]),
-        emailButton(input.publicUrl, "Choose a time"),
+        emailButton(input.publicUrl, "Escolher horário"),
         emailLinkFallback(input.publicUrl),
       ],
     },
@@ -214,18 +214,18 @@ export function interviewConfirmedEmail(
     input,
     { candidate_name: input.candidateName, event_name: input.eventName },
     {
-      heading: "Your interview is confirmed",
+      heading: "Sua entrevista está confirmada",
       subtitle: `${formatEmailDate(input.scheduledAt, input.timeZone)} · ${formatEmailTime(input.scheduledAt, input.timeZone)}`,
       after: [
         emailDetails([
-          emailDetailRow("Date", formatEmailDate(input.scheduledAt, input.timeZone)),
-          emailDetailRow("Time", formatEmailTime(input.scheduledAt, input.timeZone)),
-          emailDetailRow("Duration", `${input.durationMinutes} minutes`),
-          emailDetailRow("Interview type", typeLabel(input.eventType)),
-          ...(input.location ? [emailDetailRow("Location", escapeHtml(input.location))] : []),
+          emailDetailRow("Data", formatEmailDate(input.scheduledAt, input.timeZone)),
+          emailDetailRow("Horário", formatEmailTime(input.scheduledAt, input.timeZone)),
+          emailDetailRow("Duração", `${input.durationMinutes} minutos`),
+          emailDetailRow("Tipo de entrevista", typeLabel(input.eventType)),
+          ...(input.location ? [emailDetailRow("Local", escapeHtml(input.location))] : []),
         ]),
         ...(input.meetingUrl
-          ? [emailButton(input.meetingUrl, "Join the meeting"), emailLinkFallback(input.meetingUrl)]
+          ? [emailButton(input.meetingUrl, "Entrar na reunião"), emailLinkFallback(input.meetingUrl)]
           : []),
       ],
     },
@@ -240,13 +240,13 @@ export function interviewCancelledEmail(
     input,
     { candidate_name: input.candidateName, event_name: input.eventName },
     {
-      heading: "Your interview was cancelled",
+      heading: "Sua entrevista foi cancelada",
       subtitle: input.eventName,
       after: input.scheduledAt
         ? [
             emailDetails([
-              emailDetailRow("Cancelled date", formatEmailDate(input.scheduledAt, input.timeZone)),
-              emailDetailRow("Cancelled time", formatEmailTime(input.scheduledAt, input.timeZone)),
+              emailDetailRow("Data cancelada", formatEmailDate(input.scheduledAt, input.timeZone)),
+              emailDetailRow("Horário cancelado", formatEmailTime(input.scheduledAt, input.timeZone)),
             ]),
           ]
         : [],
@@ -262,9 +262,9 @@ export function offerEmail(
     input,
     { candidate_name: input.candidateName, job_title: input.jobTitle },
     {
-      heading: "You have an offer",
+      heading: "Você recebeu uma proposta",
       subtitle: input.jobTitle,
-      after: [emailButton(input.reviewUrl, "Review your offer"), emailLinkFallback(input.reviewUrl)],
+      after: [emailButton(input.reviewUrl, "Ver a proposta"), emailLinkFallback(input.reviewUrl)],
     },
   );
 }

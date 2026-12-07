@@ -85,7 +85,7 @@ export function NotificationsPanel() {
     <Popover open={open} onOpenChange={handleOpenChange}>
       <PopoverTrigger
         type="button"
-        aria-label={unreadCount > 0 ? `Notifications, ${unreadCount} unread` : "Notifications"}
+        aria-label={unreadCount > 0 ? `Notificações, ${unreadCount} ${unreadCount === 1 ? "não lida" : "não lidas"}` : "Notificações"}
         className="relative flex size-9 shrink-0 cursor-pointer items-center justify-center rounded-full bg-slate-100/80 text-slate-500 outline-none hover:bg-slate-200 focus-visible:ring-2 focus-visible:ring-theme/40 aria-expanded:bg-slate-200 dark:bg-neutral-900 dark:text-neutral-400 dark:hover:bg-neutral-800 dark:aria-expanded:bg-neutral-800"
       >
         <HugeiconsIcon icon={Notification03Icon} className="size-5" />
@@ -100,23 +100,23 @@ export function NotificationsPanel() {
       <PopoverContent
         align="end"
         sideOffset={8}
-        aria-label="Notifications"
+        aria-label="Notificações"
         className="w-[min(400px,calc(100vw-1.5rem))] gap-0 overflow-hidden rounded-md border border-slate-300 p-0 shadow-lg ring-0 dark:border-neutral-700"
       >
         <div ref={keepWheelInside} className="flex flex-col">
         <header className="border-b border-slate-300 dark:border-neutral-700">
           <div className="flex items-baseline justify-between gap-3 px-4 pt-3.5">
-            <h2 className="text-[15px] font-semibold text-slate-900 dark:text-neutral-100">Notifications</h2>
+            <h2 className="text-[15px] font-semibold text-slate-900 dark:text-neutral-100">Notificações</h2>
             <p className="text-sm text-slate-600 dark:text-neutral-400">
-              {unreadCount > 0 ? `${unreadCount} unread` : "You are all caught up"}
+              {unreadCount > 0 ? `${unreadCount} ${unreadCount === 1 ? "não lida" : "não lidas"}` : "Tudo em dia"}
             </p>
           </div>
 
           <div className="flex items-center justify-between gap-3 px-4 py-2.5">
-            <div role="tablist" aria-label="Which notifications to show" className="flex items-center gap-1">
+            <div role="tablist" aria-label="Quais notificações exibir" className="flex items-center gap-1">
               {[
-                { label: "All", unread: false },
-                { label: "Unread", unread: true },
+                { label: "Todas", unread: false },
+                { label: "Não lidas", unread: true },
               ].map((tab) => {
                 const active = onlyUnread === tab.unread;
                 return (
@@ -146,7 +146,7 @@ export function NotificationsPanel() {
               disabled={unreadCount === 0}
               className="cursor-pointer text-sm font-medium text-theme hover:underline disabled:cursor-default disabled:text-slate-400 disabled:no-underline dark:text-primary dark:disabled:text-neutral-600"
             >
-              Mark all as read
+              Marcar todas como lidas
             </button>
           </div>
         </header>
@@ -154,7 +154,7 @@ export function NotificationsPanel() {
         <div data-notification-list className="max-h-[min(28rem,calc(100dvh-14rem))] overflow-y-auto overscroll-contain">
           {shown.length === 0 ? (
             <p className="px-4 py-10 text-center text-sm text-slate-600 dark:text-neutral-400">
-              {onlyUnread ? "Nothing unread." : "Nothing yet."} New activity on your jobs will show up here.
+              {onlyUnread ? "Nenhuma notificação não lida." : "Nenhuma notificação por enquanto."} As novidades das suas vagas aparecerão aqui.
             </p>
           ) : (
             <ul className="divide-y divide-slate-200 dark:divide-neutral-800">
@@ -196,7 +196,7 @@ export function NotificationsPanel() {
                       </span>
                     </span>
                     <span
-                      aria-label={item.unread ? "Unread" : undefined}
+                      aria-label={item.unread ? "Não lida" : undefined}
                       className={`mt-1.5 size-2 shrink-0 rounded-full ${item.unread ? "bg-theme" : "bg-transparent"}`}
                     />
                   </Link>
@@ -213,7 +213,7 @@ export function NotificationsPanel() {
             aria-expanded={expanded}
             className="w-full cursor-pointer border-t border-slate-300 px-4 py-2.5 text-sm font-medium text-theme outline-none transition-colors hover:bg-slate-50 focus-visible:bg-slate-50 dark:border-neutral-700 dark:text-primary dark:hover:bg-neutral-800/60"
           >
-            {expanded ? "Show less" : `Show ${hiddenCount} more`}
+            {expanded ? "Mostrar menos" : `Mostrar mais ${hiddenCount}`}
           </button>
         )}
 

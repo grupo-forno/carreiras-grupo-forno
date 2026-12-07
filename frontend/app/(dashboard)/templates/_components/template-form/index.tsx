@@ -32,8 +32,8 @@ interface TemplateFormProps {
 type Pane = "edit" | "preview";
 
 const PANES: { value: Pane; label: string }[] = [
-  { value: "edit", label: "Edit" },
-  { value: "preview", label: "Preview" },
+  { value: "edit", label: "Editar" },
+  { value: "preview", label: "Pré-visualizar" },
 ];
 
 export function TemplateForm({
@@ -108,10 +108,10 @@ export function TemplateForm({
     };
     const callbacks = {
       onSuccess: () => {
-        toast.success(mode === "new" ? "Template saved." : "Changes saved.");
+        toast.success(mode === "new" ? "Modelo salvo." : "Alterações salvas.");
         router.push("/templates");
       },
-      onError: () => toast.error("Could not save the template. Please try again."),
+      onError: () => toast.error("Não foi possível salvar o modelo. Tente novamente."),
     };
 
     if (mode === "new") {
@@ -124,7 +124,7 @@ export function TemplateForm({
   if (mode === "edit" && !existingTemplate) {
     return (
       <div className="flex items-center justify-center flex-1 bg-white dark:bg-neutral-950">
-        <p className="text-slate-500 dark:text-neutral-400">Loading…</p>
+        <p className="text-slate-500 dark:text-neutral-400">Carregando…</p>
       </div>
     );
   }
@@ -144,7 +144,7 @@ export function TemplateForm({
       {/* Small screens: switch between the two sides */}
       <div
         role="tablist"
-        aria-label="View"
+        aria-label="Visualização"
         className="flex shrink-0 gap-1 border-b border-slate-200 px-4 py-2 lg:hidden dark:border-neutral-800"
       >
         {PANES.map((p) => (
@@ -171,14 +171,14 @@ export function TemplateForm({
             {templateType === "email" ? (
               <div className="space-y-6">
                 <FormField
-                  label="Template name"
+                  label="Nome do modelo"
                   htmlFor="template-name"
-                  hint="Only your team sees the name. It is how you find this template later."
+                  hint="Só a sua equipe vê o nome. É assim que você encontra este modelo depois."
                   error={shown.name}
                 >
                   <Input
                     id="template-name"
-                    placeholder="e.g. Standard offer letter"
+                    placeholder="Ex.: Carta-proposta padrão"
                     value={form.name}
                     onChange={(e) => form.setName(e.target.value)}
                     readOnly={readOnly}

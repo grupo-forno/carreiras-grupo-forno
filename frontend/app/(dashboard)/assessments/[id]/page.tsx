@@ -127,10 +127,10 @@ export default function EditAssessmentPage({
         onCreated: (uid, dbId) => updateQuestion(uid, { dbId }),
       });
 
-      toast.success("Assessment updated.");
+      toast.success("Avaliação atualizada.");
       router.push("/assessments");
     } catch (error) {
-      toast.error(error instanceof Error ? error.message : "Failed to update the assessment");
+      toast.error(error instanceof Error ? error.message : "Não foi possível atualizar a avaliação");
     } finally {
       setIsSaving(false);
     }
@@ -151,15 +151,15 @@ export default function EditAssessmentPage({
       <header className="flex shrink-0 flex-wrap items-center justify-between gap-x-4 gap-y-3 border-b border-slate-300 px-4 py-4 sm:px-8 dark:border-neutral-700">
         <div className="min-w-0">
           <p className="text-sm text-slate-600 dark:text-neutral-400">
-            {isManager ? "Edit assessment" : "Assessment"}
+            {isManager ? "Editar avaliação" : "Avaliação"}
             {" · "}
-            {Number(timeLimit) || 120} minutes
+            {Number(timeLimit) || 120} minutos
             {" · "}
-            link valid {Number(linkExpiryDays) || 7} days
+            link válido por {Number(linkExpiryDays) || 7} dias
           </p>
           <div className="mt-0.5 flex items-center gap-3">
             <h1 className="truncate text-xl font-semibold leading-tight text-slate-900 dark:text-neutral-100">
-              {title || "Untitled assessment"}
+              {title || "Avaliação sem título"}
             </h1>
             {isManager && (
               <Button
@@ -168,7 +168,7 @@ export default function EditAssessmentPage({
                 className="h-8 shrink-0 cursor-pointer gap-1.5 px-3 text-sm"
               >
                 <HugeiconsIcon icon={Edit02Icon} className="size-4" strokeWidth={1.75} />
-                Edit details
+                Editar detalhes
               </Button>
             )}
           </div>
@@ -180,17 +180,17 @@ export default function EditAssessmentPage({
             render={<Link href="/assessments" />}
             className="h-9 cursor-pointer px-4 text-sm"
           >
-            {isManager ? "Cancel" : "Back to assessments"}
+            {isManager ? "Cancelar" : "Voltar para avaliações"}
           </Button>
           {isManager && (
             <Button
               onClick={handleSave}
               disabled={isSaving || !isDirty}
-              title={isDirty ? undefined : "Nothing has been changed yet"}
+              title={isDirty ? undefined : "Nada foi alterado ainda"}
               className="h-9 cursor-pointer gap-2 border-none bg-theme px-4 text-sm font-semibold text-white shadow-none hover:bg-theme-hover disabled:cursor-not-allowed disabled:opacity-50"
             >
               {isSaving && <Loader2 className="size-4 animate-spin" />}
-              {isSaving ? "Saving" : "Save changes"}
+              {isSaving ? "Salvando" : "Salvar alterações"}
             </Button>
           )}
         </div>

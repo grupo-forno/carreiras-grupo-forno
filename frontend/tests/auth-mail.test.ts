@@ -37,18 +37,18 @@ describe("buildPasswordEmail", () => {
   it("writes a set-password email for an invite", () => {
     const email = buildPasswordEmail("invite", { name: "Ada", url: URL });
 
-    expect(email.subject).toBe("Set your password for OpenATS");
-    expect(email.html).toContain("Set your password");
-    expect(email.html).toContain("Hi Ada,");
-    expect(email.html).toContain("24 hours");
+    expect(email.subject).toBe("Crie sua senha de acesso ao sistema de recrutamento");
+    expect(email.html).toContain("Crie sua senha");
+    expect(email.html).toContain("Olá, Ada!");
+    expect(email.html).toContain("24 horas");
   });
 
   it("writes a reset email for a reset", () => {
     const email = buildPasswordEmail("reset", { name: "Ada", url: URL });
 
-    expect(email.subject).toBe("Reset your OpenATS password");
-    expect(email.html).toContain("Reset your password");
-    expect(email.html).toContain("you can ignore this email");
+    expect(email.subject).toBe("Redefina sua senha do sistema de recrutamento");
+    expect(email.html).toContain("Redefina sua senha");
+    expect(email.html).toContain("ignore este e-mail");
   });
 
   it("links to the url, escaped for an attribute", () => {
@@ -69,7 +69,7 @@ describe("buildPasswordEmail", () => {
 
   it("greets without a name when there is none", () => {
     expect(buildPasswordEmail("reset", { name: " ", url: URL }).html).toContain(
-      "Hi,",
+      "Olá!",
     );
   });
 });
@@ -123,7 +123,7 @@ describe("sendPasswordLinkEmail", () => {
 
     expect(message.from).toEqual({ name: "OpenATS", address: "no-reply@example.test" });
     expect(message.to).toBe("ada@example.test");
-    expect(message.subject).toBe("Set your password for OpenATS");
+    expect(message.subject).toBe("Crie sua senha de acesso ao sistema de recrutamento");
   });
 
   it("logs the link in development when email is not configured", async () => {

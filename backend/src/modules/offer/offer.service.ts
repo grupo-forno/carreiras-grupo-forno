@@ -132,7 +132,7 @@ async function renderTemplateHtml(
     .where(eq(templates.id, templateId));
 
   if (!template) {
-    throw new Error("Template not found");
+    throw new Error("Modelo não encontrado");
   }
 
   const context = await variableService.getContextForOffer(candidateId, offerData);
@@ -305,7 +305,7 @@ export const offerService = {
       createdBy,
     });
 
-    if (!created) throw new Error("Failed to auto-create draft offer");
+    if (!created) throw new Error("Não foi possível criar o rascunho da proposta automaticamente");
 
     await candidateActivityService.create({
       candidateId,
@@ -324,11 +324,11 @@ export const offerService = {
       .from(candidates)
       .where(eq(candidates.id, input.candidateId));
 
-    if (!candidate) throw new Error("Candidate not found");
+    if (!candidate) throw new Error("Candidato não encontrado");
 
     const [job] = await db.select().from(jobs).where(eq(jobs.id, input.jobId));
 
-    if (!job) throw new Error("Job not found");
+    if (!job) throw new Error("Vaga não encontrada");
 
     const existing = await offerRepository.findByCandidateAndJob(
       input.candidateId,
@@ -372,7 +372,7 @@ export const offerService = {
       )
       .returning();
 
-    if (!newOffer) throw new Error("Failed to create offer");
+    if (!newOffer) throw new Error("Não foi possível criar a proposta");
 
     await candidateActivityService.create({
       candidateId: newOffer.candidateId,
@@ -462,10 +462,10 @@ export const offerService = {
       offer.status === "declined" ||
       offer.status === "expired"
     ) {
-      throw new Error(`Cannot send an offer in status '${offer.status}'`);
+      throw new Error(`Não é possível enviar uma proposta com status '${offer.status}'`);
     }
     if (hasRunOut(offer, new Date())) {
-      throw new Error("This offer's expiry date has passed. Set a later date before sending it.");
+      throw new Error("A validade desta proposta já passou. Defina uma data posterior antes de enviá-la.");
     }
 
     let offerLetterHtml = offer.offerLetterHtml;
@@ -491,7 +491,7 @@ export const offerService = {
     });
 
     if (!updated) {
-      throw new Error("Failed to update offer before sending");
+      throw new Error("Não foi possível atualizar a proposta antes de enviar");
     }
 
     const result = await sendCandidateEmail({
@@ -509,7 +509,7 @@ export const offerService = {
     if (!result.sent) {
       // Put the offer back, so it does not read as sent when the candidate got nothing.
       await offerRepository.updateById(id, { status: offer.status, sentAt: offer.sentAt });
-      throw new Error("The offer email could not be sent. Please try again.");
+      throw new Error("Não foi possível enviar o e-mail da proposta. Tente novamente.");
     }
 
     await candidateActivityService.create({
@@ -544,7 +544,7 @@ export const offerService = {
     const now = new Date();
     if (OPEN_TO_ANSWER.includes(existing.status) && hasRunOut(existing, now)) {
       await offerRepository.transition(id, OPEN_TO_ANSWER, { status: "expired" });
-      throw new OfferClosedError("This offer has expired");
+      throw new OfferClosedError("Esta proposta expirou");
     }
 
     const updated = await offerRepository.transition(
@@ -559,7 +559,7 @@ export const offerService = {
       const current = (await offerRepository.findById(id))?.status ?? existing.status;
       throw new OfferClosedError(
         current === "expired"
-          ? "This offer has expired"
+          ? "Esta proposta expirou"
           : current === "accepted" || current === "declined"
             ? `This offer has already been ${current}`
             : `Cannot ${answer === "accepted" ? "accept" : "decline"} offer in status '${current}'`,
@@ -674,7 +674,7 @@ export const offerService = {
     if (!offer) return null;
 
     if (offer.status !== "accepted") {
-      throw new Error("Only accepted offers can be marked as hired");
+      throw new Error("Só é possível marcar como contratado quem aceitou a proposta");
     }
 
     const [candidate] = await db
@@ -683,7 +683,7 @@ export const offerService = {
       .where(eq(candidates.id, offer.candidateId));
 
     if (!candidate) {
-      throw new Error("Candidate not found");
+      throw new Error("Candidato não encontrado");
     }
 
     const [hiredStage] = await db
@@ -698,7 +698,7 @@ export const offerService = {
       .orderBy(jobPipelineStages.position);
 
     if (!hiredStage) {
-      throw new Error("No Offer-type stage found for this job");
+      throw new Error("Nenhuma etapa do tipo Proposta encontrada para esta vaga");
     }
 
     const allOfferStages = await db
@@ -732,7 +732,7 @@ export const offerService = {
       .returning();
 
     if (!updatedCandidate) {
-      throw new Error("Failed to mark candidate as hired");
+      throw new Error("Não foi possível marcar o candidato como contratado");
     }
 
     await db.insert(candidateStageHistory).values({

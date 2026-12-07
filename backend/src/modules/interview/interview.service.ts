@@ -330,7 +330,7 @@ export const interviewService = {
           ),
         );
       if (valid.length !== new Set(ratings.map((r) => r.criterionId)).size) {
-        throw new FeedbackValidationError("Unknown scorecard criterion");
+        throw new FeedbackValidationError("Critério da ficha de avaliação desconhecido");
       }
     }
 

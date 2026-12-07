@@ -5,7 +5,7 @@ import { HugeiconsIcon } from "@hugeicons/react";
 import { Edit02Icon, File01Icon, SentIcon } from "@hugeicons/core-free-icons";
 import { Button } from "@/components/ui/button";
 import { Spinner } from "@/components/ui/spinner";
-import { OFFER_STATUS_STYLES } from "../constants";
+import { OFFER_STATUS_LABELS, OFFER_STATUS_STYLES } from "../constants";
 import { formatDate } from "@/lib/format";
 import {
   EMPLOYMENT_LABELS,
@@ -38,7 +38,7 @@ export function StatusPill({ status }: { status: string }) {
       className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-semibold capitalize ${style.bg} ${style.text}`}
     >
       <span className={`size-1.5 rounded-full ${style.dot}`} />
-      {status}
+      {OFFER_STATUS_LABELS[status] ?? status}
     </span>
   );
 }
@@ -75,7 +75,7 @@ export function OfferDetails({
         <header className="flex flex-wrap items-center justify-between gap-3 border-b border-slate-300 px-5 py-4 dark:border-neutral-700">
           <div className="flex items-center gap-3">
             <h4 className="text-[15px] font-semibold text-slate-900 dark:text-neutral-100">
-              Offer status
+              Status da proposta
             </h4>
             <StatusPill status={offer.status} />
           </div>
@@ -89,7 +89,7 @@ export function OfferDetails({
                   className="h-9 gap-2 px-3.5 text-sm"
                 >
                   <HugeiconsIcon icon={File01Icon} className="size-4" strokeWidth={1.75} />
-                  View offer letter
+                  Ver carta-proposta
                 </Button>
                 <OfferLetterDialog
                   open={letterOpen}
@@ -106,7 +106,7 @@ export function OfferDetails({
                 className="h-9 gap-2 px-3.5 text-sm"
               >
                 <HugeiconsIcon icon={Edit02Icon} className="size-4" strokeWidth={1.75} />
-                Edit
+                Editar
               </Button>
             )}
             {offer.status === "draft" && (
@@ -124,13 +124,13 @@ export function OfferDetails({
                     strokeWidth={2}
                   />
                 )}
-                {isSending ? "Sending" : "Send offer"}
+                {isSending ? "Enviando" : "Enviar proposta"}
               </Button>
             )}
             {offer.status === "accepted" &&
               (isHired ? (
                 <span className="inline-flex items-center rounded-full bg-emerald-50 px-3 py-1.5 text-sm font-semibold text-emerald-700 dark:bg-emerald-950/30 dark:text-emerald-400">
-                  Hired
+                  Contratado
                 </span>
               ) : (
                 <Button
@@ -139,7 +139,7 @@ export function OfferDetails({
                   className="h-9 gap-2 border-none bg-emerald-600 px-4 text-sm font-semibold text-white hover:bg-emerald-700"
                 >
                   {isMarkingHired && <Spinner className="size-3.5" />}
-                  {isMarkingHired ? "Marking" : "Mark as hired"}
+                  {isMarkingHired ? "Marcando" : "Marcar como contratado"}
                 </Button>
               ))}
           </div>
@@ -152,26 +152,26 @@ export function OfferDetails({
       <section className={card}>
         <div className="border-b border-slate-300 px-5 py-5 dark:border-neutral-700">
           <p className="text-xs font-medium text-slate-500 dark:text-neutral-400">
-            Salary
+            Salário
           </p>
           <p className="mt-1 text-3xl font-semibold leading-none text-slate-900 dark:text-neutral-100">
-            {salary ?? <span className="text-slate-400">Not set</span>}
+            {salary ?? <span className="text-slate-400">Não definido</span>}
           </p>
         </div>
         <dl className="grid gap-x-6 gap-y-5 px-5 py-5 sm:grid-cols-2 lg:grid-cols-4">
-          <Detail label="Employment type">
+          <Detail label="Tipo de contrato">
             {offer.employmentType
               ? (EMPLOYMENT_LABELS[offer.employmentType] ?? offer.employmentType)
               : "—"}
           </Detail>
-          <Detail label="Start date">{formatDate(offer.startDate)}</Detail>
-          <Detail label="Respond by">{formatRespondBy(offer.expiresAt) ?? "No end date"}</Detail>
-          <Detail label="Reporting manager">{offer.reportingManager || "—"}</Detail>
+          <Detail label="Data de início">{formatDate(offer.startDate)}</Detail>
+          <Detail label="Responder até">{formatRespondBy(offer.expiresAt) ?? "Sem data limite"}</Detail>
+          <Detail label="Gestor responsável">{offer.reportingManager || "—"}</Detail>
         </dl>
         {offer.benefits && (
           <div className="border-t border-slate-300 px-5 py-5 dark:border-neutral-700">
             <p className="text-xs font-medium text-slate-500 dark:text-neutral-400">
-              Benefits
+              Benefícios
             </p>
             <p className="mt-1.5 whitespace-pre-line text-[15px] leading-relaxed text-slate-800 dark:text-neutral-200">
               {offer.benefits}

@@ -33,15 +33,15 @@ export function groupInterviews(
   return { upcoming, past };
 }
 
-/** "Wed, Sep 9, 2026 · 12:30 PM" */
+/** "qua., 9 de set. de 2026 · 12:30" */
 export function formatInterviewTime(iso: string) {
-  const date = new Date(iso).toLocaleDateString("en-US", {
+  const date = new Date(iso).toLocaleDateString("pt-BR", {
     weekday: "short",
     month: "short",
     day: "numeric",
     year: "numeric",
   });
-  const clock = new Date(iso).toLocaleTimeString("en-US", {
+  const clock = new Date(iso).toLocaleTimeString("pt-BR", {
     hour: "numeric",
     minute: "2-digit",
   });
@@ -57,15 +57,15 @@ const startOfDay = (ms: number) => {
 /** e.g. "Today", "In 3 days", "5 days ago" */
 export function relativeDay(iso: string, now: number) {
   const days = Math.round((startOfDay(new Date(iso).getTime()) - startOfDay(now)) / 86_400_000);
-  if (days === 0) return "Today";
-  if (days === 1) return "Tomorrow";
-  if (days === -1) return "Yesterday";
-  return days > 0 ? `In ${days} days` : `${Math.abs(days)} days ago`;
+  if (days === 0) return "Hoje";
+  if (days === 1) return "Amanhã";
+  if (days === -1) return "Ontem";
+  return days > 0 ? `Em ${days} dias` : `Há ${Math.abs(days)} dias`;
 }
 
 export function eventTypeLabel(eventType: string | null) {
   if (eventType === "virtual") return "Virtual";
-  if (eventType === "onsite") return "On site";
+  if (eventType === "onsite") return "Presencial";
   return eventType ? eventType.charAt(0).toUpperCase() + eventType.slice(1) : "Virtual";
 }
 
@@ -78,7 +78,7 @@ export function meetingProvider(url: string) {
     if (host.includes("teams.microsoft") || host.includes("teams.live")) return "Microsoft Teams";
     return host;
   } catch {
-    return "Meeting link";
+    return "Link da reunião";
   }
 }
 

@@ -13,8 +13,8 @@ interface QuestionNavigatorProps {
 /** Question number buttons */
 export function QuestionNavigator({ questions, currentQ, answers, onQuestionClick }: QuestionNavigatorProps) {
   return (
-    <nav aria-label="Questions">
-      <h2 className="text-sm font-semibold text-slate-900 dark:text-neutral-100">Questions</h2>
+    <nav aria-label="Questões">
+      <h2 className="text-sm font-semibold text-slate-900 dark:text-neutral-100">Questões</h2>
       <ol className="mt-3 grid grid-cols-[repeat(auto-fill,minmax(2.25rem,1fr))] gap-2">
         {questions.map((question, index) => {
           const answered = isAnswered(question, answers);
@@ -24,7 +24,7 @@ export function QuestionNavigator({ questions, currentQ, answers, onQuestionClic
               <button
                 type="button"
                 aria-current={current ? "step" : undefined}
-                aria-label={`Question ${index + 1}, ${answered ? "answered" : "not answered"}`}
+                aria-label={`Questão ${index + 1}, ${answered ? "respondida" : "não respondida"}`}
                 onClick={() => onQuestionClick(index)}
                 className={`flex h-9 w-full cursor-pointer items-center justify-center rounded-md text-sm font-semibold tabular-nums transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-theme ${
                   answered
@@ -47,11 +47,11 @@ export function QuestionNavigator({ questions, currentQ, answers, onQuestionClic
       <div className="mt-4 flex flex-wrap gap-x-4 gap-y-1.5 text-[13px] text-slate-600 dark:text-neutral-400">
         <span className="flex items-center gap-1.5">
           <span aria-hidden className="size-3 rounded-sm bg-theme" />
-          Answered
+          Respondida
         </span>
         <span className="flex items-center gap-1.5">
           <span aria-hidden className="size-3 rounded-sm border border-slate-300 dark:border-neutral-600" />
-          Not answered
+          Não respondida
         </span>
       </div>
     </nav>

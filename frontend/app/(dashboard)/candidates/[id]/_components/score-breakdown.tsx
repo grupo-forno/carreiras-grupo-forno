@@ -46,21 +46,21 @@ export function ScoreBreakdown({ candidate }: { candidate: CandidateDetail }) {
       { id: candidate.id, rating: picked },
       {
         onSuccess: () => {
-          toast.success("Score updated");
+          toast.success("Pontuação atualizada");
           setPicked(undefined);
         },
-        onError: () => toast.error("Failed to update the score"),
+        onError: () => toast.error("Falha ao atualizar a pontuação"),
       },
     );
   };
 
   return (
-    <section aria-label="Score" className="border-b border-slate-300 p-5 sm:p-6 dark:border-neutral-700">
+    <section aria-label="Pontuação" className="border-b border-slate-300 p-5 sm:p-6 dark:border-neutral-700">
       <div className="flex flex-wrap items-start justify-between gap-4">
         <div>
-          <h3 className="text-base font-bold text-slate-900 dark:text-neutral-100">Score</h3>
+          <h3 className="text-base font-bold text-slate-900 dark:text-neutral-100">Pontuação</h3>
           <p className="mt-0.5 text-[15px] text-slate-500 dark:text-neutral-400">
-            {candidate.scoredParts ?? 0} of {weightedParts} {weightedParts === 1 ? "part" : "parts"} scored so far
+            {candidate.scoredParts ?? 0} de {weightedParts} {weightedParts === 1 ? "parte pontuada" : "partes pontuadas"} até agora
           </p>
         </div>
         <div className="flex items-center gap-4">
@@ -71,10 +71,10 @@ export function ScoreBreakdown({ candidate }: { candidate: CandidateDetail }) {
             className="h-9 gap-2 border-none bg-theme px-4 text-sm font-semibold text-white hover:bg-theme-hover"
           >
             {rate.isPending && <Spinner className="size-3.5" />}
-            {rate.isPending ? "Updating" : "Update score"}
+            {rate.isPending ? "Atualizando" : "Atualizar pontuação"}
           </Button>
           <p
-            aria-label="Total score"
+            aria-label="Pontuação total"
             className="text-4xl font-semibold leading-none tabular-nums text-slate-900 dark:text-neutral-100"
           >
             {formatScore(total)}
@@ -84,20 +84,20 @@ export function ScoreBreakdown({ candidate }: { candidate: CandidateDetail }) {
       </div>
 
       {(candidate.knockedOut || candidate.assessmentPassed === false || candidate.assessmentExpired) && (
-        <ul className="mt-4 flex flex-wrap gap-2" aria-label="Flags">
+        <ul className="mt-4 flex flex-wrap gap-2" aria-label="Alertas">
           {candidate.knockedOut && (
             <li className="rounded-full bg-red-50 px-2.5 py-1 text-xs font-semibold text-red-700 dark:bg-red-950/40 dark:text-red-400">
-              Does not meet requirements
+              Não atende aos requisitos
             </li>
           )}
           {candidate.assessmentPassed === false && (
             <li className="rounded-full bg-amber-50 px-2.5 py-1 text-xs font-semibold text-amber-800 dark:bg-amber-950/40 dark:text-amber-300">
-              Failed assessment
+              Reprovado na avaliação
             </li>
           )}
           {candidate.assessmentExpired && (
             <li className="rounded-full bg-amber-50 px-2.5 py-1 text-xs font-semibold text-amber-800 dark:bg-amber-950/40 dark:text-amber-300">
-              Assessment expired (counted as 0)
+              Avaliação expirada (contada como 0)
             </li>
           )}
         </ul>
@@ -112,12 +112,12 @@ export function ScoreBreakdown({ candidate }: { candidate: CandidateDetail }) {
               <span className="text-sm font-medium text-slate-900 dark:text-neutral-100">
                 {part.label}
                 <span className="ml-1.5 text-xs font-normal text-slate-500 dark:text-neutral-400">
-                  {unused ? "not used" : `${shares[part.id]}%`}
+                  {unused ? "não utilizada" : `${shares[part.id]}%`}
                 </span>
               </span>
               <div
                 role="progressbar"
-                aria-label={`${part.label} score`}
+                aria-label={`Pontuação: ${part.label}`}
                 aria-valuemin={0}
                 aria-valuemax={100}
                 aria-valuenow={score === null ? undefined : Math.round(score)}
@@ -135,17 +135,17 @@ export function ScoreBreakdown({ candidate }: { candidate: CandidateDetail }) {
                   ? "—"
                   : score === null
                     ? part.id === "interview" && isInterviewer
-                      ? "Hidden for now"
-                      : "Not yet"
+                      ? "Oculta por enquanto"
+                      : "Ainda não"
                     : `${formatScore(score)} / 100`}
               </span>
               {part.id === "interview" && !unused && (score !== null || isInterviewer) && (
                 <p className="text-xs text-slate-500 sm:col-span-3 dark:text-neutral-400">
                   {score === null
-                    ? "Interview scores show after you submit your own scorecard."
+                    ? "As pontuações da entrevista aparecem depois que você enviar sua própria ficha de avaliação."
                     : spread && spread.count > 1
-                      ? `${spread.count} scorecards, from ${formatScore(spread.min)} to ${formatScore(spread.max)}`
-                      : "1 scorecard so far"}
+                      ? `${spread.count} fichas de avaliação, de ${formatScore(spread.min)} a ${formatScore(spread.max)}`
+                      : "1 ficha de avaliação até agora"}
                 </p>
               )}
             </li>
@@ -155,16 +155,16 @@ export function ScoreBreakdown({ candidate }: { candidate: CandidateDetail }) {
 
       <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-2 border-t border-slate-200 pt-4 dark:border-neutral-800">
         <div>
-          <p className="text-sm font-medium text-slate-900 dark:text-neutral-100">Your rating</p>
+          <p className="text-sm font-medium text-slate-900 dark:text-neutral-100">Sua nota</p>
           <p className="text-xs text-slate-500 dark:text-neutral-400">
-            After reading the CV.{" "}
+            Após ler o currículo.{" "}
             {ratings.length > 0 &&
-              `${ratings.length} ${ratings.length === 1 ? "person has" : "people have"} rated.`}
+              `${ratings.length} ${ratings.length === 1 ? "pessoa avaliou" : "pessoas avaliaram"}.`}
           </p>
         </div>
-        <StarRating label="Your rating" value={shownRating} onChange={setPicked} disabled={rate.isPending} />
+        <StarRating label="Sua nota" value={shownRating} onChange={setPicked} disabled={rate.isPending} />
         <span className="text-sm text-slate-500 dark:text-neutral-400">
-          {shownRating ? RATING_LABELS[shownRating - 1] : "Not rated"}
+          {shownRating ? RATING_LABELS[shownRating - 1] : "Sem nota"}
         </span>
       </div>
     </section>

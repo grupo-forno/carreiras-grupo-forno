@@ -21,8 +21,8 @@ import { LocationField } from "./location-field";
 type EventType = "virtual" | "onsite";
 
 const EVENT_TYPES: CardOption<EventType>[] = [
-  { value: "virtual", label: "Virtual", description: "A video call", icon: Video01Icon },
-  { value: "onsite", label: "On-site", description: "In person, at an address", icon: Location01Icon },
+  { value: "virtual", label: "Virtual", description: "Uma chamada de vídeo", icon: Video01Icon },
+  { value: "onsite", label: "Presencial", description: "Pessoalmente, em um endereço", icon: Location01Icon },
 ];
 
 interface EventBuilderProps {
@@ -68,16 +68,16 @@ export function EventBuilder({
 }: EventBuilderProps) {
   return (
     <div className="divide-y divide-slate-200 dark:divide-neutral-800">
-      <FormSection title="Details">
+      <FormSection title="Detalhes">
         <FormField
-          label="Event name"
+          label="Nome do evento"
           htmlFor="template-name"
-          hint="Candidates see this as the title of their interview."
+          hint="Os candidatos veem este nome como o título da entrevista."
           error={nameError}
         >
           <Input
             id="template-name"
-            placeholder="e.g. Technical interview, round 1"
+            placeholder="Ex.: Entrevista com o gerente, 1ª etapa"
             value={eventName}
             onChange={(e) => onEventNameChange(e.target.value)}
             readOnly={readOnly}
@@ -86,7 +86,7 @@ export function EventBuilder({
           />
         </FormField>
 
-        <FormField label="Length" htmlFor="template-duration">
+        <FormField label="Duração" htmlFor="template-duration">
           <Select
             value={String(durationMinutes)}
             onValueChange={(v) => v && onDurationChange(Number(v))}
@@ -109,9 +109,9 @@ export function EventBuilder({
         </FormField>
 
         <FormField
-          label="Note for your team"
+          label="Nota para a sua equipe"
           htmlFor="template-note"
-          hint="Candidates do not see this."
+          hint="Os candidatos não veem isto."
           optional
         >
           <Textarea
@@ -120,15 +120,15 @@ export function EventBuilder({
             onChange={(e) => onEventDescChange(e.target.value)}
             readOnly={readOnly}
             rows={2}
-            placeholder="e.g. Use for backend roles"
+            placeholder="Ex.: Usar para vagas de cozinha"
             className={TEXTAREA_CLASS}
           />
         </FormField>
       </FormSection>
 
-      <FormSection title="Where" description="How the interview takes place.">
+      <FormSection title="Onde" description="Como a entrevista vai acontecer.">
         <OptionCards
-          label="Interview type"
+          label="Tipo de entrevista"
           value={eventTypeRadio}
           onChange={onEventTypeChange}
           options={EVENT_TYPES}
@@ -149,13 +149,13 @@ export function EventBuilder({
       </FormSection>
 
       <FormSection
-        title="Message to the candidate"
-        description="Sent in the email that asks them to pick a time. You can change it for each interview."
+        title="Mensagem para o candidato"
+        description="Enviada no e-mail que pede para o candidato escolher um horário. Você pode alterá-la em cada entrevista."
       >
         <FormField
-          label="Message"
+          label="Mensagem"
           htmlFor="template-message"
-          hint="Leave it empty to use the wording of the automatic “Interview: pick a time” email."
+          hint="Deixe em branco para usar o texto do e-mail automático “Entrevista: escolher horário”."
           optional
         >
           <Textarea
@@ -164,7 +164,7 @@ export function EventBuilder({
             onChange={(e) => onMessageChange(e.target.value)}
             readOnly={readOnly}
             rows={4}
-            placeholder="e.g. We enjoyed your application and would like to talk through your experience."
+            placeholder="Ex.: Gostamos da sua candidatura e queremos conversar sobre a sua experiência."
             className={TEXTAREA_CLASS}
           />
         </FormField>

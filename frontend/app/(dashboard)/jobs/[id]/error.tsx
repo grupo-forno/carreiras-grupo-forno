@@ -16,12 +16,12 @@ export default function JobError({
 
   return (
     <div className="flex flex-col items-center justify-center h-full min-h-[400px] gap-4">
-      <h2 className="text-lg font-semibold">Failed to load job</h2>
+      <h2 className="text-lg font-semibold">Não foi possível carregar a vaga</h2>
       <p className="text-sm text-muted-foreground max-w-sm text-center">
-        Something went wrong loading this job. Try again or go back.
+        Algo deu errado ao carregar esta vaga. Tente novamente ou volte.
       </p>
       <Button onClick={reset} variant="outline">
-        Try again
+        Tentar novamente
       </Button>
     </div>
   );

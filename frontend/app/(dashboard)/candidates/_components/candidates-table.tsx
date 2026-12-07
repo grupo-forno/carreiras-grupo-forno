@@ -159,7 +159,7 @@ export function CandidatesTable({
       <div className="overflow-hidden rounded-md border border-slate-300 bg-white shadow-none dark:border-neutral-700 dark:bg-neutral-900">
         <BulkSelectionBar
           selectedCount={selectedCount}
-          label="candidate"
+          label="candidato"
           onClear={handleClearSelection}
           onDeleteSelected={isManager ? () => setBulkDeleteOpen(true) : undefined}
           isDeleting={isDeletingSelected}
@@ -172,7 +172,7 @@ export function CandidatesTable({
               disabled={isRejectingSelected}
               className={cn(BULK_BAR_BUTTON, "cursor-pointer")}
             >
-              Reject selected
+              Reprovar selecionados
             </Button>
           )}
           {canSelectAllMatching ? (
@@ -185,15 +185,15 @@ export function CandidatesTable({
                 "cursor-pointer px-2 font-medium text-slate-600 hover:bg-slate-200 hover:text-slate-900 dark:text-neutral-300 dark:hover:bg-neutral-800 dark:hover:text-neutral-50",
               )}
             >
-              Select all {pagination.total} candidates
+              Selecionar todos os {pagination.total} candidatos
             </Button>
           ) : null}
         </BulkSelectionBar>
         {isManager && onRejectSelected && flaggedIds.length > 0 && selectedCount === 0 && (
           <div className="flex h-10 items-center justify-between border-b border-slate-300 bg-red-50/60 px-4 text-sm dark:border-neutral-700 dark:bg-red-950/20">
             <span className="text-red-800 dark:text-red-300">
-              {flaggedIds.length} {flaggedIds.length === 1 ? "candidate does" : "candidates do"} not meet the
-              requirements
+              {flaggedIds.length} {flaggedIds.length === 1 ? "candidato não atende" : "candidatos não atendem"} aos
+              requisitos
             </span>
             <Button
               type="button"
@@ -201,7 +201,7 @@ export function CandidatesTable({
               onClick={() => selection.replaceSelection(flaggedIds)}
               className="h-7 rounded-md px-2 text-xs font-semibold text-red-800 shadow-none hover:bg-red-100 dark:text-red-300 dark:hover:bg-red-950/40"
             >
-              Select {flaggedIds.length === 1 ? "it" : "them"}
+              Selecionar {flaggedIds.length === 1 ? "candidato" : "candidatos"}
             </Button>
           </div>
         )}
@@ -214,7 +214,7 @@ export function CandidatesTable({
         />
         <BulkDeleteDialog
           isOpen={bulkDeleteOpen}
-          label="candidate"
+          label="candidato"
           count={selectedCount}
           isAllMatching={allMatchingSelected}
           requireTypedCount={allMatchingSelected}
@@ -233,22 +233,22 @@ export function CandidatesTable({
                 onCheckedChange={handleToggleVisible}
               />
               <TableHead className="h-11 px-6 font-semibold text-slate-900 dark:text-neutral-100 text-[15px]">
-                Candidate Name
+                Nome do candidato
               </TableHead>
               <TableHead className="h-11 px-6 font-semibold text-slate-900 dark:text-neutral-100 text-[15px]">
-                Stage
+                Etapa
               </TableHead>
               <TableHead className="h-11 px-6 font-semibold text-slate-900 dark:text-neutral-100 text-[15px]">
-                Applied for
+                Candidatou-se a
               </TableHead>
               <TableHead className="h-11 px-6 font-semibold text-slate-900 dark:text-neutral-100 text-[15px]">
-                Score
+                Pontuação
               </TableHead>
               <TableHead className="h-11 px-6 font-semibold text-slate-900 dark:text-neutral-100 text-[15px]">
-                Applied on
+                Candidatura em
               </TableHead>
               <TableHead className="h-11 px-6 w-40 text-right font-semibold text-slate-900 dark:text-neutral-100 text-[15px]">
-                Actions
+                Ações
               </TableHead>
             </TableRow>
           </TableHeader>
@@ -265,7 +265,7 @@ export function CandidatesTable({
                   colSpan={7}
                   className="h-32 text-center text-slate-400 text-sm"
                 >
-                  No candidates found.
+                  Nenhum candidato encontrado.
                 </TableCell>
               </TableRow>
             ) : (
@@ -290,7 +290,7 @@ export function CandidatesTable({
 
         <TableFooter
           isLoading={isLoading}
-          label="candidate"
+          label="candidato"
           pagination={pagination}
           count={candidates.length}
           onPageChange={onPageChange}

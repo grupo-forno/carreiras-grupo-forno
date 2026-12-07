@@ -58,19 +58,19 @@ function WeightsCard({ job }: { job: JobDetail }) {
 
   const handleSave = () =>
     save.mutate(toWeightsPayload(weights), {
-      onSuccess: () => toast.success("Scoring saved"),
-      onError: (e) => toast.error(e.message || "Failed to save the scoring"),
+      onSuccess: () => toast.success("Pontuação salva"),
+      onError: (e) => toast.error(e.message || "Não foi possível salvar a pontuação"),
     });
 
   return (
     <section className={sectionCls}>
-      <h3 className="text-[15px] font-semibold text-slate-900 dark:text-neutral-100">Score weights</h3>
+      <h3 className="text-[15px] font-semibold text-slate-900 dark:text-neutral-100">Pesos da pontuação</h3>
       <p className="mt-0.5 text-sm text-slate-500 dark:text-neutral-400">
-        A candidate&apos;s score is built from four parts. A part with no weight, or that has no result
-        yet, is left out and the others share its place.
+        A pontuação de um candidato é composta por quatro partes. Uma parte sem peso, ou que ainda não
+        tem resultado, fica de fora e as outras dividem o lugar dela.
       </p>
 
-      <div className="mt-4 flex flex-wrap gap-2" role="group" aria-label="Scoring templates">
+      <div className="mt-4 flex flex-wrap gap-2" role="group" aria-label="Modelos de pontuação">
         {SCORING_TEMPLATES.map((t) => (
           <button
             key={t.id}
@@ -90,7 +90,7 @@ function WeightsCard({ job }: { job: JobDetail }) {
         ))}
         {activeTemplate === null && (
           <span className="inline-flex h-8 items-center px-1 text-sm text-slate-500 dark:text-neutral-400">
-            Custom
+            Personalizado
           </span>
         )}
       </div>
@@ -110,7 +110,7 @@ function WeightsCard({ job }: { job: JobDetail }) {
                 {part.label}
               </label>
               <span
-                aria-label={`${part.label} share`}
+                aria-label={`Participação de ${part.label}`}
                 className="text-sm font-semibold tabular-nums text-slate-700 dark:text-neutral-300"
               >
                 {shares[part.id]}%
@@ -134,7 +134,7 @@ function WeightsCard({ job }: { job: JobDetail }) {
 
       <div
         role="img"
-        aria-label="Share of each part"
+        aria-label="Participação de cada parte"
         className="mt-4 flex h-2.5 overflow-hidden rounded-full bg-slate-200 dark:bg-neutral-700"
       >
         {SCORE_PARTS.map((part) => (
@@ -148,7 +148,7 @@ function WeightsCard({ job }: { job: JobDetail }) {
 
       {!valid && (
         <p className="mt-3 text-sm font-medium text-red-600 dark:text-red-400">
-          Give at least one part a weight above 0.
+          Dê a pelo menos uma parte um peso maior que 0.
         </p>
       )}
 
@@ -161,7 +161,7 @@ function WeightsCard({ job }: { job: JobDetail }) {
             onClick={() => setWeights(saved)}
             className="h-9 px-4 text-sm"
           >
-            Reset
+            Redefinir
           </Button>
           <Button
             type="button"
@@ -170,7 +170,7 @@ function WeightsCard({ job }: { job: JobDetail }) {
             className="h-9 gap-2 border-none bg-theme px-4 text-sm font-semibold text-white hover:bg-theme-hover"
           >
             {save.isPending && <Spinner className="size-3.5" />}
-            {save.isPending ? "Saving" : "Save weights"}
+            {save.isPending ? "Salvando" : "Salvar pesos"}
           </Button>
         </div>
       )}
@@ -199,26 +199,25 @@ function CriteriaCard({ jobId, initial }: { jobId: number; initial: CriterionDra
       {
         onSuccess: () => {
           setShowErrors(false);
-          toast.success("Scorecard saved");
+          toast.success("Ficha de avaliação salva");
         },
-        onError: (e) => toast.error(e.message || "Failed to save the scorecard"),
+        onError: (e) => toast.error(e.message || "Não foi possível salvar a ficha de avaliação"),
       },
     );
   };
 
   return (
     <section className={sectionCls}>
-      <h3 className="text-[15px] font-semibold text-slate-900 dark:text-neutral-100">Interview scorecard</h3>
+      <h3 className="text-[15px] font-semibold text-slate-900 dark:text-neutral-100">Ficha de avaliação da entrevista</h3>
       <p className="mt-0.5 text-sm text-slate-500 dark:text-neutral-400">
-        After an interview, each interviewer scores the candidate from 1 to 5 on every criterion, adds an
-        overall recommendation and notes. They can&apos;t see anyone else&apos;s scorecard until they submit
-        their own.
+        Após uma entrevista, cada entrevistador dá ao candidato uma nota de 1 a 5 em cada critério e adiciona uma
+        recomendação geral e anotações. Ele não vê a ficha de ninguém até enviar a sua.
       </p>
 
       {criteria.length === 0 ? (
         <div className="mt-4 rounded-md border border-dashed border-slate-300 px-4 py-6 text-center dark:border-neutral-700">
           <p className="text-sm text-slate-600 dark:text-neutral-300">
-            No criteria yet. Interviewers will give one overall star rating instead.
+            Ainda não há critérios. Os entrevistadores darão uma única nota geral em estrelas.
           </p>
           {isManager && (
             <Button
@@ -227,7 +226,7 @@ function CriteriaCard({ jobId, initial }: { jobId: number; initial: CriterionDra
               onClick={() => setCriteria(SUGGESTED_CRITERIA.map((name) => ({ name })))}
               className="mt-3 h-8 px-3 text-sm"
             >
-              Use {SUGGESTED_CRITERIA.join(", ")}
+              Usar {SUGGESTED_CRITERIA.join(", ")}
             </Button>
           )}
         </div>
@@ -237,20 +236,20 @@ function CriteriaCard({ jobId, initial }: { jobId: number; initial: CriterionDra
             <li key={c.id ?? `new-${i}`}>
               <div className="flex items-center gap-2">
                 <Input
-                  aria-label={`Criterion ${i + 1}`}
+                  aria-label={`Critério ${i + 1}`}
                   value={c.name}
                   maxLength={CRITERION_MAX}
                   disabled={!isManager}
                   onChange={(e) => rename(i, e.target.value)}
-                  placeholder="e.g. Technical skill"
+                  placeholder="ex.: Habilidade técnica"
                   className={`${inputCls} flex-1`}
                 />
                 {isManager && (
                   <Button
                     type="button"
                     variant="ghost"
-                    aria-label={`Remove criterion ${i + 1}`}
-                    title="Remove"
+                    aria-label={`Remover critério ${i + 1}`}
+                    title="Remover"
                     onClick={() => setCriteria((list) => list.filter((_, idx) => idx !== i))}
                     className="size-9 shrink-0 rounded-md p-0 text-slate-500 hover:bg-red-50 hover:text-red-700 dark:text-neutral-400 dark:hover:bg-red-950/40 dark:hover:text-red-400"
                   >
@@ -280,7 +279,7 @@ function CriteriaCard({ jobId, initial }: { jobId: number; initial: CriterionDra
             className="h-9 gap-2 border-dashed px-3.5 text-sm"
           >
             <HugeiconsIcon icon={PlusSignIcon} className="size-4" strokeWidth={2} />
-            Add criterion
+            Adicionar critério
           </Button>
           <Button
             type="button"
@@ -289,7 +288,7 @@ function CriteriaCard({ jobId, initial }: { jobId: number; initial: CriterionDra
             className="h-9 gap-2 border-none bg-theme px-4 text-sm font-semibold text-white hover:bg-theme-hover"
           >
             {save.isPending && <Spinner className="size-3.5" />}
-            {save.isPending ? "Saving" : "Save scorecard"}
+            {save.isPending ? "Salvando" : "Salvar ficha de avaliação"}
           </Button>
         </div>
       )}
@@ -316,10 +315,10 @@ export function ScoringTab({ job }: { job: JobDetail | undefined }) {
   return (
     <div className="flex flex-col gap-5">
       <div>
-        <h2 className="text-lg font-semibold text-slate-900 dark:text-neutral-100">Scoring</h2>
+        <h2 className="text-lg font-semibold text-slate-900 dark:text-neutral-100">Pontuação</h2>
         <p className="mt-0.5 max-w-3xl text-sm text-slate-500 dark:text-neutral-400">
-          How candidates for this role are ranked. Points on application answers are set in Custom
-          Questions, and the pass mark for a test in Assessments.
+          Como os candidatos desta vaga são classificados. Os pontos das respostas da candidatura são definidos em Perguntas da
+          candidatura, e a nota de corte de um teste em Avaliações.
         </p>
       </div>
       <div className="grid items-start gap-5 lg:grid-cols-2">

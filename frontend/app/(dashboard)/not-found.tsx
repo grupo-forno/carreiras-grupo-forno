@@ -5,14 +5,14 @@ import { Button } from "@/components/ui/button";
 export default function DashboardNotFound() {
   return (
     <NotFoundState
-      title="Page not found"
-      description="This page does not exist, or the link is old or mistyped."
+      title="Página não encontrada"
+      description="Esta página não existe, ou o link está desatualizado ou foi digitado errado."
     >
       <Button size="lg" render={<Link href="/" />}>
-        Back to overview
+        Voltar à visão geral
       </Button>
       <Button size="lg" variant="cancel" render={<Link href="/jobs" />}>
-        View jobs
+        Ver vagas
       </Button>
     </NotFoundState>
   );

@@ -49,18 +49,18 @@ export function UserManagementClient({
 
   const sendResetLink = (u: User) =>
     resetLinkMutation.mutate(u.id, {
-      onSuccess: () => toast.success(`Password reset link sent to ${u.email}`),
-      onError: (e) => toast.error(e.message || "Failed to send the reset link"),
+      onSuccess: () => toast.success(`Link de redefinição de senha enviado para ${u.email}`),
+      onError: (e) => toast.error(e.message || "Não foi possível enviar o link de redefinição"),
     });
 
   const removeUser = () => {
     if (!removeTarget) return;
     removeMutation.mutate(removeTarget.id, {
       onSuccess: () => {
-        toast.success("User removed");
+        toast.success("Usuário removido");
         setRemoveTarget(null);
       },
-      onError: (e) => toast.error(e.message || "Failed to remove user"),
+      onError: (e) => toast.error(e.message || "Não foi possível remover o usuário"),
     });
   };
 
@@ -68,7 +68,7 @@ export function UserManagementClient({
     <div className="flex flex-1 flex-col bg-white dark:bg-neutral-950">
       <div className="px-6 pt-4 pb-3 flex items-center justify-between">
         <h1 className="text-2xl font-medium text-slate-900 dark:text-neutral-100 leading-none">
-          User Management
+          Usuários
         </h1>
       </div>
 
@@ -81,7 +81,7 @@ export function UserManagementClient({
           <Input
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search User"
+            placeholder="Buscar usuário"
             className="pl-9 h-8! bg-gray-100 dark:bg-neutral-800 border border-slate-300 dark:border-neutral-600 shadow-none rounded-md text-sm placeholder:text-slate-400 dark:placeholder:text-neutral-500 focus-visible:ring-0"
           />
         </div>
@@ -89,7 +89,7 @@ export function UserManagementClient({
           onClick={() => setQuery("")}
           className="ml-2 h-8 rounded-md border border-slate-300 dark:border-neutral-600 bg-transparent hover:bg-slate-50 dark:hover:bg-neutral-900/50 px-4 text-sm font-semibold leading-none text-slate-700 dark:text-neutral-300 shadow-none cursor-pointer"
         >
-          Clear All
+          Limpar tudo
         </Button>
         <div className="ml-auto">
           <Button
@@ -97,7 +97,7 @@ export function UserManagementClient({
             onClick={() => setCreateOpen(true)}
           >
             <HugeiconsIcon icon={Add01Icon} className="size-4" strokeWidth={2.5} />
-            <span>Create User</span>
+            <span>Criar usuário</span>
           </Button>
         </div>
       </div>
@@ -125,20 +125,20 @@ export function UserManagementClient({
 
       <ConfirmDeleteDialog
         open={!!removeTarget}
-        title="Remove this user?"
+        title="Remover este usuário?"
         description={
           removeTarget ? (
             <>
-              <ConfirmDeleteName>{getDisplayName(removeTarget)}</ConfirmDeleteName> will be signed
-              out and will no longer be able to sign in. Their history is kept, and creating a user
-              with the same email restores the account.
+              <ConfirmDeleteName>{getDisplayName(removeTarget)}</ConfirmDeleteName> será desconectado
+              e não poderá mais entrar. O histórico é mantido, e criar um usuário
+              com o mesmo e-mail restaura a conta.
             </>
           ) : (
-            "Are you sure?"
+            "Tem certeza?"
           )
         }
-        confirmLabel="Remove"
-        pendingLabel="Removing"
+        confirmLabel="Remover"
+        pendingLabel="Removendo…"
         isPending={removeMutation.isPending}
         onClose={() => setRemoveTarget(null)}
         onConfirm={removeUser}

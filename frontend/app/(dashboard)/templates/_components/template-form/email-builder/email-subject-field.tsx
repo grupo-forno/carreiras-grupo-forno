@@ -38,12 +38,12 @@ export function EmailSubjectField({ value, onChange, invalid = false, readOnly =
   return (
     <div className="flex items-center gap-2 py-1 pl-4 pr-2">
       <label htmlFor="template-subject" className="shrink-0 text-sm font-medium text-slate-500 dark:text-neutral-400">
-        Subject
+        Assunto
       </label>
       <input
         id="template-subject"
         ref={inputRef}
-        placeholder="e.g. Your interview for {{job_title}}"
+        placeholder="Ex.: Sua entrevista para {{job_title}}"
         value={value}
         onChange={(e) => onChange(e.target.value)}
         readOnly={readOnly}
@@ -51,7 +51,7 @@ export function EmailSubjectField({ value, onChange, invalid = false, readOnly =
         aria-describedby={invalid ? SUBJECT_ERROR_ID : undefined}
         className="h-9 min-w-0 flex-1 bg-transparent text-sm font-medium text-slate-900 outline-none placeholder:font-normal placeholder:text-slate-400 dark:text-neutral-100 dark:placeholder:text-neutral-500"
       />
-      {!readOnly && <VariablePicker target="subject" onSelect={insertVariable} />}
+      {!readOnly && <VariablePicker target="no assunto" onSelect={insertVariable} />}
     </div>
   );
 }

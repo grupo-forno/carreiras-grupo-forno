@@ -49,7 +49,7 @@ const upload = multer({
     if (ALLOWED_RESUME_TYPES.has(file.mimetype)) {
       cb(null, true);
     } else {
-      cb(new Error("Only PDF resumes are allowed"));
+      cb(new Error("Envie o currículo em PDF."));
     }
   },
 });
@@ -64,7 +64,11 @@ function handleResumeUpload(
   upload.single("file")(req, res, (err: unknown) => {
     if (err) {
       const message =
-        err instanceof Error ? err.message : "Invalid file upload";
+        err instanceof multer.MulterError && err.code === "LIMIT_FILE_SIZE"
+          ? "O arquivo é grande demais. O limite é 10 MB."
+          : err instanceof Error
+            ? err.message
+            : "Arquivo inválido.";
       res.status(400).json({ error: message });
       return;
     }
@@ -78,7 +82,7 @@ const applyLimiter = rateLimit({
   standardHeaders: true,
   legacyHeaders: false,
   message: {
-    error: "Too many applications submitted. Please try again later.",
+    error: "Muitas candidaturas enviadas deste aparelho. Tente novamente mais tarde.",
   },
 });
 

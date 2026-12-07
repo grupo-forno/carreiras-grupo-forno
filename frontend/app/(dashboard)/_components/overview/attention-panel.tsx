@@ -73,7 +73,7 @@ function TaskRow({ task }: { task: Task }) {
                 <span className="text-slate-400 dark:text-neutral-500">({person.meta})</span>
               </span>
             ))}
-            {more > 0 && ` and ${more} more`}
+            {more > 0 && ` e mais ${more}`}
           </p>
         )}
       </div>
@@ -94,14 +94,14 @@ export function AttentionPanel({ report, isLoading, isError, onRetry, now }: Att
     return (
       <section className={`${cardCls} flex flex-wrap items-center justify-between gap-3 px-5 py-4`} role="alert">
         <p className="text-sm font-medium text-red-700 dark:text-red-400">
-          Could not load what needs your attention.
+          Não foi possível carregar o que precisa da sua atenção.
         </p>
         <button
           type="button"
           onClick={onRetry}
           className="cursor-pointer rounded-md border border-slate-300 px-3 py-1.5 text-sm font-medium text-slate-800 hover:bg-slate-50 dark:border-neutral-600 dark:text-neutral-200 dark:hover:bg-neutral-800"
         >
-          Try again
+          Tentar novamente
         </button>
       </section>
     );
@@ -119,10 +119,10 @@ export function AttentionPanel({ report, isLoading, isError, onRetry, now }: Att
       icon: Clock01Icon,
       urgent: "red",
       count: stalledCandidates.count,
-      label: `Waiting ${stalledCandidates.afterDays}+ days in a stage`,
-      clear: "stalled candidates",
+      label: `Parados há ${stalledCandidates.afterDays}+ dias na mesma etapa`,
+      clear: "candidatos parados",
       href: "/jobs",
-      hrefLabel: "Open jobs",
+      hrefLabel: "Abrir vagas",
       people: stalledCandidates.items.map((c) => ({
         key: c.candidateId,
         href: `/candidates/${c.candidateId}`,
@@ -135,25 +135,25 @@ export function AttentionPanel({ report, isLoading, isError, onRetry, now }: Att
       icon: ContractsIcon,
       urgent: "amber",
       count: offersAwaitingAnswer.count,
-      label: "Offers waiting for an answer",
-      clear: "offers",
+      label: "Propostas aguardando resposta",
+      clear: "propostas",
       href: "/offers",
-      hrefLabel: "Open offers",
+      hrefLabel: "Abrir propostas",
       people: offersAwaitingAnswer.items.map((o) => ({
         key: o.offerId,
         href: `/candidates/${o.candidateId}`,
         name: o.candidateName,
-        meta: `sent ${ageLabel(daysAgo(o.sentAt, now))}${daysAgo(o.sentAt, now) > 0 ? " ago" : ""}`,
+        meta: daysAgo(o.sentAt, now) > 0 ? `enviada há ${ageLabel(daysAgo(o.sentAt, now))}` : "enviada hoje",
       })),
     },
     {
       id: "interviews",
       icon: Calendar03Icon,
       count: upcomingInterviews.count,
-      label: "Interviews this week",
-      clear: "interviews",
+      label: "Entrevistas esta semana",
+      clear: "entrevistas",
       href: "/interviews",
-      hrefLabel: "Open interviews",
+      hrefLabel: "Abrir entrevistas",
       people: upcomingInterviews.items.map((i) => ({
         key: i.interviewId,
         href: `/candidates/${i.candidateId}`,
@@ -165,10 +165,10 @@ export function AttentionPanel({ report, isLoading, isError, onRetry, now }: Att
       id: "applicants",
       icon: UserAdd01Icon,
       count: newApplicants.last24h,
-      label: "New applicants in the last 24 hours",
-      clear: "new applicants",
+      label: "Novos candidatos nas últimas 24 horas",
+      clear: "novos candidatos",
       href: "/candidates",
-      hrefLabel: "View candidates",
+      hrefLabel: "Ver candidatos",
       people: [],
     },
   ];
@@ -176,15 +176,15 @@ export function AttentionPanel({ report, isLoading, isError, onRetry, now }: Att
   const clear = tasks.filter((task) => task.count === 0);
 
   return (
-    <section aria-label="Needs your attention" className={`${cardCls} overflow-hidden`}>
+    <section aria-label="Precisa da sua atenção" className={`${cardCls} overflow-hidden`}>
       <header className="flex items-baseline justify-between gap-3 border-b border-slate-200 px-5 py-3 dark:border-neutral-800">
-        <h2 className="text-[15px] font-semibold text-slate-900 dark:text-neutral-100">Needs you today</h2>
+        <h2 className="text-[15px] font-semibold text-slate-900 dark:text-neutral-100">Precisa de você hoje</h2>
       </header>
 
       {open.length === 0 ? (
         <p className="flex items-center gap-2 px-5 py-5 text-sm text-slate-600 dark:text-neutral-400">
           <HugeiconsIcon icon={CheckmarkCircle02Icon} className="size-4 shrink-0 text-emerald-600 dark:text-emerald-400" aria-hidden />
-          Nothing needs you right now.
+          Nada precisa da sua atenção agora.
         </p>
       ) : (
         <>
@@ -195,7 +195,7 @@ export function AttentionPanel({ report, isLoading, isError, onRetry, now }: Att
           </ul>
           {clear.length > 0 && (
             <p className="border-t border-slate-200 px-5 py-2.5 text-xs text-slate-500 dark:border-neutral-800 dark:text-neutral-500">
-              Nothing waiting for {clear.map((task) => task.clear).join(", ")}.
+              Nada pendente em: {clear.map((task) => task.clear).join(", ")}.
             </p>
           )}
         </>

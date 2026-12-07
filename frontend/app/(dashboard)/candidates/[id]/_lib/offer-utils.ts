@@ -3,11 +3,11 @@ import type { Offer } from "@/types";
 export type EmploymentType = NonNullable<Offer["employmentType"]>;
 
 export const EMPLOYMENT_LABELS: Record<EmploymentType, string> = {
-  full_time: "Full-time",
-  part_time: "Part-time",
-  contract: "Contract",
-  internship: "Internship",
-  freelance: "Freelance",
+  full_time: "Tempo integral",
+  part_time: "Meio período",
+  contract: "Contrato",
+  internship: "Estágio",
+  freelance: "Freelancer",
 };
 
 export interface OfferFormValues {
@@ -37,15 +37,15 @@ export const REQUIRED_TO_SEND: OfferFieldKey[] = [
 ];
 
 export const OFFER_FIELD_LABELS: Record<OfferFieldKey, string> = {
-  templateId: "Template",
-  currency: "Currency",
-  salary: "Salary",
-  employmentType: "Employment type",
-  startDate: "Start date",
-  expiresOn: "Respond by",
-  reportingManager: "Reporting manager",
-  benefits: "Benefits",
-  offerLetterHtml: "Offer letter",
+  templateId: "Modelo",
+  currency: "Moeda",
+  salary: "Salário",
+  employmentType: "Tipo de contrato",
+  startDate: "Data de início",
+  expiresOn: "Responder até",
+  reportingManager: "Gestor responsável",
+  benefits: "Benefícios",
+  offerLetterHtml: "Carta-proposta",
 };
 
 /** Date as YYYY-MM-DD */
@@ -62,10 +62,10 @@ export function endOfDay(dateInput: string): string | null {
   return new Date(year, month - 1, day, 23, 59, 59).toISOString();
 }
 
-/** e.g. "Friday, October 16, 2026", or null */
+/** e.g. "sexta-feira, 16 de outubro de 2026", or null */
 export function formatRespondBy(expiresAt: string | null | undefined): string | null {
   if (!expiresAt) return null;
-  return new Date(expiresAt).toLocaleDateString("en-US", {
+  return new Date(expiresAt).toLocaleDateString("pt-BR", {
     weekday: "long",
     year: "numeric",
     month: "long",
@@ -122,17 +122,17 @@ export function formatMoney(salary: number | string | null, currency: string | n
   const digits = Number.isInteger(amount) ? 0 : 2;
   if (currency) {
     try {
-      return new Intl.NumberFormat("en-US", {
+      return new Intl.NumberFormat("pt-BR", {
         style: "currency",
         currency,
         minimumFractionDigits: digits,
         maximumFractionDigits: 2,
       }).format(amount);
     } catch {
-      return `${currency} ${amount.toLocaleString("en-US")}`;
+      return `${currency} ${amount.toLocaleString("pt-BR")}`;
     }
   }
-  return amount.toLocaleString("en-US");
+  return amount.toLocaleString("pt-BR");
 }
 
 export type StepState = "done" | "current" | "upcoming" | "negative";
@@ -150,30 +150,30 @@ export function getOfferSteps(offer: Offer): OfferStep[] {
 
   const outcome: OfferStep =
     offer.status === "accepted"
-      ? { key: "outcome", label: "Accepted", date: offer.acceptedAt, state: "done" }
+      ? { key: "outcome", label: "Aceita", date: offer.acceptedAt, state: "done" }
       : offer.status === "declined"
-        ? { key: "outcome", label: "Declined", date: offer.declinedAt, state: "negative" }
+        ? { key: "outcome", label: "Recusada", date: offer.declinedAt, state: "negative" }
         : offer.status === "expired"
-          ? { key: "outcome", label: "Expired", date: null, state: "negative" }
+          ? { key: "outcome", label: "Expirada", date: null, state: "negative" }
           : {
               key: "outcome",
-              label: "Awaiting response",
+              label: "Aguardando resposta",
               date: null,
               // Only one active step
               state: offer.status === "viewed" ? "current" : "upcoming",
             };
 
   const steps: OfferStep[] = [
-    { key: "created", label: "Created", date: offer.createdAt, state: "done" },
+    { key: "created", label: "Criada", date: offer.createdAt, state: "done" },
     {
       key: "sent",
-      label: "Sent",
+      label: "Enviada",
       date: offer.sentAt,
       state: offer.sentAt ? "done" : offer.status === "draft" ? "current" : "upcoming",
     },
     {
       key: "viewed",
-      label: "Viewed",
+      label: "Visualizada",
       date: offer.viewedAt,
       state: offer.viewedAt ? "done" : offer.status === "sent" ? "current" : "upcoming",
     },

@@ -20,22 +20,22 @@ export function DemoCredentials({
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
           <p className="text-sm font-semibold text-foreground">
-            Demo credentials
+            Credenciais de demonstração
           </p>
           {DEMO_ROLE ? (
             <p className="mt-1 text-xs text-muted-foreground">
-              This account is for the {DEMO_ROLE} role.
+              Esta conta tem o perfil {DEMO_ROLE}.
             </p>
           ) : null}
           <dl className="mt-2 space-y-1 text-sm">
             <div className="flex gap-2">
-              <dt className="w-16 shrink-0 text-muted-foreground">Email</dt>
+              <dt className="w-16 shrink-0 text-muted-foreground">E-mail</dt>
               <dd className="min-w-0 break-all font-medium text-foreground">
                 {DEMO_EMAIL}
               </dd>
             </div>
             <div className="flex gap-2">
-              <dt className="w-16 shrink-0 text-muted-foreground">Password</dt>
+              <dt className="w-16 shrink-0 text-muted-foreground">Senha</dt>
               <dd className="min-w-0 break-all font-medium text-foreground">
                 {DEMO_PASSWORD}
               </dd>
@@ -48,7 +48,7 @@ export function DemoCredentials({
           size="sm"
           onClick={() => onUse(DEMO_EMAIL, DEMO_PASSWORD)}
         >
-          Fill in
+          Preencher
         </Button>
       </div>
     </div>

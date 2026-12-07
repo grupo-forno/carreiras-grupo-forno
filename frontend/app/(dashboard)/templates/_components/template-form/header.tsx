@@ -9,8 +9,8 @@ import { Spinner } from "@/components/ui/spinner";
 import type { TemplateType } from "../../_lib/template-form-types";
 
 const TYPE_COPY: Record<TemplateType, { icon: typeof Mail01Icon; kind: string; newTitle: string }> = {
-  email: { icon: Mail01Icon, kind: "Email template", newTitle: "New email template" },
-  event: { icon: Calendar02Icon, kind: "Interview event template", newTitle: "New interview event template" },
+  email: { icon: Mail01Icon, kind: "Modelo de e-mail", newTitle: "Novo modelo de e-mail" },
+  event: { icon: Calendar02Icon, kind: "Modelo de evento de entrevista", newTitle: "Novo modelo de evento de entrevista" },
 };
 
 interface TemplateFormHeaderProps {
@@ -41,9 +41,9 @@ export function TemplateFormHeader({
   backHref = "/templates",
 }: TemplateFormHeaderProps) {
   const copy = TYPE_COPY[templateType];
-  const title = mode === "new" ? copy.newTitle : name.trim() || "Untitled template";
+  const title = mode === "new" ? copy.newTitle : name.trim() || "Modelo sem título";
   const subtitle =
-    customSubtitle ?? (mode === "new" ? "Saved templates can be reused for any candidate." : copy.kind);
+    customSubtitle ?? (mode === "new" ? "Modelos salvos podem ser reutilizados com qualquer candidato." : copy.kind);
 
   return (
     <header className="flex shrink-0 items-center justify-between gap-3 border-b border-slate-200 bg-white px-4 py-3 sm:px-6 dark:border-neutral-800 dark:bg-neutral-950">
@@ -56,7 +56,7 @@ export function TemplateFormHeader({
             {title}
           </h1>
           <p className="truncate text-[13px] text-slate-500 dark:text-neutral-400">
-            {readOnly ? `${customSubtitle ?? copy.kind} · View only` : subtitle}
+            {readOnly ? `${customSubtitle ?? copy.kind} · Somente leitura` : subtitle}
           </p>
         </div>
       </div>
@@ -70,14 +70,14 @@ export function TemplateFormHeader({
             className="h-9 cursor-pointer gap-2 border-none px-4 text-sm font-semibold text-white shadow-none"
           >
             {isPending && <Spinner className="size-3.5" />}
-            {isPending ? "Saving" : mode === "new" ? "Save template" : "Save changes"}
+            {isPending ? "Salvando" : mode === "new" ? "Salvar modelo" : "Salvar alterações"}
           </Button>
         )}
         <span aria-hidden className="mx-1 hidden h-6 w-px bg-slate-300 sm:block dark:bg-neutral-700" />
         <Link
           href={backHref}
-          aria-label="Back to templates"
-          title="Back to templates"
+          aria-label="Voltar para modelos"
+          title="Voltar para modelos"
           className="flex size-9 items-center justify-center rounded-full text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-900 dark:text-neutral-400 dark:hover:bg-neutral-800 dark:hover:text-neutral-100"
         >
           <HugeiconsIcon icon={Cancel01Icon} className="size-5" />

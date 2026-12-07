@@ -55,7 +55,7 @@ export function CreateUserSheet({
       >
         <SheetHeader className="px-6 py-4 border-b border-slate-200 dark:border-neutral-800">
           <SheetTitle className="text-base font-semibold text-slate-900 dark:text-neutral-100">
-            Create User
+            Criar usuário
           </SheetTitle>
         </SheetHeader>
 
@@ -69,14 +69,14 @@ export function CreateUserSheet({
                 onSuccess: (result) => {
                   toast.success(
                     result.reactivated
-                      ? "User reactivated"
+                      ? "Usuário reativado"
                       : payload.method === "invite"
-                        ? "Invitation sent"
-                        : "User created",
+                        ? "Convite enviado"
+                        : "Usuário criado",
                   );
                   onOpenChange(false);
                 },
-                onError: (e) => toast.error(e.message || "Failed to create user"),
+                onError: (e) => toast.error(e.message || "Não foi possível criar o usuário"),
               })
             }
           />
@@ -106,16 +106,16 @@ function CreateUserForm({
 
   const submit = () => {
     if (!email.trim() || !firstName.trim()) {
-      toast.error("Email and first name are required.");
+      toast.error("E-mail e nome são obrigatórios.");
       return;
     }
     if (passwordMethod === "set") {
       if (!password) {
-        toast.error("Password is required.");
+        toast.error("A senha é obrigatória.");
         return;
       }
       if (!isValidPassword(password)) {
-        toast.error(`Password: ${PASSWORD_LENGTH_RULE.toLowerCase()}.`);
+        toast.error(`Senha: ${PASSWORD_LENGTH_RULE.toLowerCase()}.`);
         return;
       }
     }
@@ -134,41 +134,41 @@ function CreateUserForm({
       <div className="flex-1 overflow-y-auto px-6 py-4">
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
           <div className="col-span-2">
-            <Label className={labelCls}>Email *</Label>
+            <Label className={labelCls}>E-mail *</Label>
             <Input
               type="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              placeholder="Enter the email address"
+              placeholder="Informe o e-mail"
               className={inputCls}
             />
           </div>
 
           <div>
-            <Label className={labelCls}>First name *</Label>
+            <Label className={labelCls}>Nome *</Label>
             <Input
               value={firstName}
               onChange={(e) => setFirstName(e.target.value)}
-              placeholder="Enter the first name"
+              placeholder="Informe o nome"
               className={inputCls}
             />
           </div>
 
           <div>
-            <Label className={labelCls}>Last name</Label>
+            <Label className={labelCls}>Sobrenome</Label>
             <Input
               value={lastName}
               onChange={(e) => setLastName(e.target.value)}
-              placeholder="Enter the last name"
+              placeholder="Informe o sobrenome"
               className={inputCls}
             />
           </div>
 
           <div className="col-span-2">
-            <Label className={labelCls}>Role</Label>
+            <Label className={labelCls}>Função</Label>
             <Select value={role} onValueChange={(v) => setRole(v as Role)}>
               <SelectTrigger className="w-full h-9! rounded-md bg-gray-50 dark:bg-neutral-800 border-slate-200 dark:border-neutral-700 shadow-none px-3! py-0! text-sm focus-visible:ring-0 transition-colors">
-                <SelectValue placeholder="Select role">
+                <SelectValue placeholder="Selecione a função">
                   {ROLES.find((r) => r.value === role)?.label ?? null}
                 </SelectValue>
               </SelectTrigger>
@@ -184,7 +184,7 @@ function CreateUserForm({
 
           <div className="col-span-2 pt-0.5">
             <p className="text-xs font-medium text-slate-500 dark:text-neutral-400 mb-3">
-              Select the method to set the user password
+              Escolha como definir a senha do usuário
             </p>
             <RadioGroup
               value={passwordMethod}
@@ -207,12 +207,12 @@ function CreateUserForm({
                         : "text-sm font-medium text-slate-400 dark:text-neutral-500 cursor-not-allowed"
                     }
                   >
-                    Invite the user to set their own password
+                    Convidar o usuário a definir a própria senha
                   </Label>
                   {!inviteEmailEnabled && (
                     <p className="text-xs text-slate-500 dark:text-neutral-400">
-                      Email sending is not configured on this server, so invitations cannot be
-                      sent. Set a password instead.
+                      O envio de e-mails não está configurado neste servidor, então não é possível
+                      enviar convites. Defina uma senha.
                     </p>
                   )}
                 </div>
@@ -223,7 +223,7 @@ function CreateUserForm({
                   htmlFor="pw-method-set"
                   className="text-sm font-medium text-slate-800 dark:text-neutral-200 cursor-pointer"
                 >
-                  Set a password for the user
+                  Definir uma senha para o usuário
                 </Label>
               </div>
             </RadioGroup>
@@ -232,7 +232,7 @@ function CreateUserForm({
           {passwordMethod === "set" && (
             <div className="col-span-2">
               <Label htmlFor="create-user-password" className={labelCls}>
-                Password *
+                Senha *
               </Label>
               <PasswordField id="create-user-password" value={password} onChange={setPassword} />
               <div className="flex items-center gap-2 text-xs mt-4">
@@ -267,7 +267,7 @@ function CreateUserForm({
             />
           }
         >
-          Cancel
+          Cancelar
         </SheetClose>
         <Button
           onClick={submit}
@@ -275,7 +275,7 @@ function CreateUserForm({
           className="h-10 px-6 rounded-lg text-white font-semibold text-sm shadow-none border-none w-full sm:w-auto"
           style={{ backgroundColor: "var(--theme-color)" }}
         >
-          {isPending ? "Finishing…" : "Finish"}
+          {isPending ? "Concluindo…" : "Concluir"}
         </Button>
       </SheetFooter>
     </>

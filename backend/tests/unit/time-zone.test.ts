@@ -7,11 +7,11 @@ const INTERVIEW = new Date("2026-11-02T09:30:00Z");
 
 describe("formatEmailTime", () => {
   it("writes the time in the company's zone, with the offset and the zone's name", () => {
-    expect(formatEmailTime(INTERVIEW, "Asia/Colombo")).toBe("3:00 PM GMT+5:30 (Asia/Colombo)");
+    expect(formatEmailTime(INTERVIEW, "Asia/Colombo")).toBe("15:00 GMT+5:30 (Asia/Colombo)");
   });
 
   it("writes UTC when no zone is given, and says so", () => {
-    expect(formatEmailTime(INTERVIEW)).toBe("9:30 AM UTC");
+    expect(formatEmailTime(INTERVIEW)).toBe("09:30 UTC");
   });
 
   it("reads a zone name with an underscore as words", () => {
@@ -23,8 +23,8 @@ describe("formatEmailDate", () => {
   it("uses the day it is in the company's zone, not on the server", () => {
     // 20:00 UTC on Sunday is already Monday morning in Colombo.
     const lateSunday = new Date("2026-11-01T20:00:00Z");
-    expect(formatEmailDate(lateSunday, "Asia/Colombo")).toBe("Monday, November 2, 2026");
-    expect(formatEmailDate(lateSunday)).toBe("Sunday, November 1, 2026");
+    expect(formatEmailDate(lateSunday, "Asia/Colombo")).toBe("segunda-feira, 2 de novembro de 2026");
+    expect(formatEmailDate(lateSunday)).toBe("domingo, 1 de novembro de 2026");
   });
 });
 
@@ -56,7 +56,7 @@ describe("an interview confirmation email", () => {
       bodyText: null,
     } as Parameters<typeof interviewConfirmedEmail>[0]);
 
-    expect(email.html).toContain("3:00 PM GMT+5:30 (Asia/Colombo)");
+    expect(email.html).toContain("15:00 GMT+5:30 (Asia/Colombo)");
     expect(email.html).not.toContain("9:30 AM");
   });
 });

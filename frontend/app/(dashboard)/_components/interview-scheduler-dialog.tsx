@@ -161,7 +161,7 @@ function SchedulerForm({
     setNow(submittedAt);
     setShowErrors(true);
     if (hasScheduleErrors(validateSchedule(scheduleInput, submittedAt))) {
-      toast.error("Fill in the highlighted fields first.");
+      toast.error("Preencha primeiro os campos destacados.");
       return;
     }
 
@@ -192,12 +192,12 @@ function SchedulerForm({
         }),
       });
       toast.success(
-        fixed ? `Interview booked with ${candidateName}` : `Times sent to ${candidateName}`,
+        fixed ? `Entrevista agendada com ${candidateName}` : `Horários enviados para ${candidateName}`,
       );
       onSuccess?.();
       onClose();
     } catch (err: unknown) {
-      toast.error((err as Error).message || "Failed to schedule the interview");
+      toast.error((err as Error).message || "Não foi possível agendar a entrevista");
     } finally {
       setSaving(false);
     }
@@ -210,28 +210,28 @@ function SchedulerForm({
     <>
       <DialogHeader className="shrink-0 gap-1 border-b border-slate-200 px-6 py-5 dark:border-neutral-800">
         <DialogTitle className="text-lg font-semibold text-slate-900 dark:text-neutral-100">
-          Schedule interview
+          Agendar entrevista
         </DialogTitle>
         <DialogDescription className="text-sm text-slate-600 dark:text-neutral-400">
-          Let {candidateName} choose from times you offer, or set the time
-          yourself. They are emailed either way.
+          Deixe {candidateName} escolher entre os horários que você oferecer, ou defina o
+          horário você mesmo. De qualquer forma, o candidato recebe um e-mail.
         </DialogDescription>
       </DialogHeader>
 
       <div className="grid overflow-y-auto lg:grid-cols-2">
         <div className="lg:border-r lg:border-slate-200 lg:dark:border-neutral-800">
-        <Section title="Interview">
+        <Section title="Entrevista">
           <FormField
-            label="Event template"
+            label="Modelo de evento"
             htmlFor="sched-template"
             required
             error={err("template")}
             hint={
               eventTemplates.length === 0
-                ? "No event templates yet. Create one under Templates."
+                ? "Ainda não há modelos de evento. Crie um em Modelos."
                 : templateId
                   ? undefined
-                  : "The template sets the format, length and message to start from."
+                  : "O modelo define o formato, a duração e a mensagem inicial."
             }
           >
             <Select
@@ -241,7 +241,7 @@ function SchedulerForm({
               disabled={eventTemplates.length === 0}
             >
               <SelectTrigger id="sched-template" className={selectTriggerCls}>
-                <SelectValue placeholder="Choose an event template" />
+                <SelectValue placeholder="Escolha um modelo de evento" />
               </SelectTrigger>
               <SelectContent>
                 {templateItems.map((t) => (
@@ -254,15 +254,15 @@ function SchedulerForm({
           </FormField>
 
           <FormField
-            label="Interviewer"
+            label="Entrevistador"
             htmlFor="sched-interviewer"
             required
             error={err("interviewer")}
             hint={
               interviewerId
                 ? googleConnected
-                  ? "Connected to Google. The interview is added to their calendar."
-                  : "Has not connected Google, so nothing is added to their own calendar."
+                  ? "Conectado ao Google. A entrevista é adicionada à agenda dele."
+                  : "Não conectou o Google, então nada é adicionado à agenda dele."
                 : undefined
             }
           >
@@ -272,7 +272,7 @@ function SchedulerForm({
               onValueChange={(v) => setInterviewerId(v ? Number(v) : null)}
             >
               <SelectTrigger id="sched-interviewer" className={selectTriggerCls}>
-                <SelectValue placeholder="Choose the interviewer" />
+                <SelectValue placeholder="Escolha o entrevistador" />
               </SelectTrigger>
               <SelectContent>
                 {interviewerItems.map((u) => (
@@ -285,7 +285,7 @@ function SchedulerForm({
           </FormField>
 
           {templateId && (
-            <FormField label="Length" htmlFor="sched-duration">
+            <FormField label="Duração" htmlFor="sched-duration">
               <Select
                 value={String(durationMinutes)}
                 onValueChange={(v) => v && setDurationMinutes(Number(v))}
@@ -309,7 +309,7 @@ function SchedulerForm({
           {templateId && eventType === "virtual" && (
             <div className="space-y-2.5">
               <Label className="text-sm font-medium text-slate-800 dark:text-neutral-200">
-                Meeting link
+                Link da reunião
               </Label>
               <RadioGroup
                 value={linkMode}
@@ -329,19 +329,19 @@ function SchedulerForm({
                   />
                   <span>
                     <span className="font-medium text-slate-900 dark:text-neutral-100">
-                      Create a Google Meet link
+                      Criar um link do Google Meet
                     </span>
                     <span className="block text-slate-500 dark:text-neutral-400">
                       {googleConnected
-                        ? "Made automatically once the time is set."
-                        : "Choose an interviewer who has connected Google Meet to use this."}
+                        ? "Criado automaticamente quando o horário for definido."
+                        : "Escolha um entrevistador que tenha conectado o Google Meet para usar esta opção."}
                     </span>
                   </span>
                 </label>
                 <label className="flex cursor-pointer items-start gap-3 text-sm">
                   <RadioGroupItem variant="theme" value="manual" className="mt-0.5" />
                   <span className="font-medium text-slate-900 dark:text-neutral-100">
-                    Use my own link
+                    Usar meu próprio link
                   </span>
                 </label>
               </RadioGroup>
@@ -357,7 +357,7 @@ function SchedulerForm({
                     id="sched-link"
                     value={meetingUrl}
                     onChange={(e) => setMeetingUrl(e.target.value)}
-                    placeholder="https://meet.google.com/..., Zoom or Teams link"
+                    placeholder="https://meet.google.com/..., link do Zoom ou do Teams"
                     className={inputCls}
                   />
                 </FormField>
@@ -366,12 +366,12 @@ function SchedulerForm({
           )}
 
           {templateId && eventType === "onsite" && (
-            <FormField label="Location" htmlFor="sched-location" hint="Where the candidate should go.">
+            <FormField label="Localização" htmlFor="sched-location" hint="Para onde o candidato deve ir.">
               <Input
                 id="sched-location"
                 value={location}
                 onChange={(e) => setLocation(e.target.value)}
-                placeholder="Office address and floor"
+                placeholder="Endereço e andar"
                 className={inputCls}
               />
             </FormField>
@@ -382,14 +382,14 @@ function SchedulerForm({
         <div>
         {!templateId && (
           <p className="m-6 rounded-md border border-dashed border-slate-300 px-4 py-10 text-center text-sm text-slate-500 dark:border-neutral-700 dark:text-neutral-400">
-            Choose an event template to set the time and the message.
+            Escolha um modelo de evento para definir o horário e a mensagem.
           </p>
         )}
         {templateId && (
           <>
-            <Section title="When">
+            <Section title="Quando">
               <RadioGroup
-                aria-label="Who chooses the time"
+                aria-label="Quem escolhe o horário"
                 value={timeMode}
                 onValueChange={(v) => setTimeMode(v as TimeMode)}
                 className="gap-2.5"
@@ -398,10 +398,10 @@ function SchedulerForm({
                   <RadioGroupItem variant="theme" value="candidate" className="mt-0.5" />
                   <span>
                     <span className="font-medium text-slate-900 dark:text-neutral-100">
-                      Let the candidate choose
+                      Deixar o candidato escolher
                     </span>
                     <span className="block text-slate-500 dark:text-neutral-400">
-                      Offer a few times. They pick the one that suits them.
+                      Ofereça alguns horários. O candidato escolhe o que for melhor.
                     </span>
                   </span>
                 </label>
@@ -409,17 +409,17 @@ function SchedulerForm({
                   <RadioGroupItem variant="theme" value="fixed" className="mt-0.5" />
                   <span>
                     <span className="font-medium text-slate-900 dark:text-neutral-100">
-                      Set the time myself
+                      Definir o horário eu mesmo
                     </span>
                     <span className="block text-slate-500 dark:text-neutral-400">
-                      For a time you have already agreed with them.
+                      Para um horário que você já combinou com o candidato.
                     </span>
                   </span>
                 </label>
               </RadioGroup>
 
               {timeMode === "fixed" && (
-                <FormField label="Date and time" htmlFor="sched-fixed" required error={err("fixedTime")}>
+                <FormField label="Data e hora" htmlFor="sched-fixed" required error={err("fixedTime")}>
                   <div
                     className={`flex items-center gap-2 rounded-md border px-2.5 py-1 ${
                       err("fixedTime")
@@ -436,7 +436,7 @@ function SchedulerForm({
                     />
                     {isAllocated(fixedTime) && (
                       <span className="shrink-0 rounded-full bg-amber-100 px-2 py-0.5 text-xs font-semibold text-amber-800 dark:bg-amber-950/40 dark:text-amber-300">
-                        Interviewer busy
+                        Entrevistador ocupado
                       </span>
                     )}
                   </div>
@@ -467,14 +467,14 @@ function SchedulerForm({
                         />
                         {isAllocated(slot) && (
                           <span className="shrink-0 rounded-full bg-amber-100 px-2 py-0.5 text-xs font-semibold text-amber-800 dark:bg-amber-950/40 dark:text-amber-300">
-                            Interviewer busy
+                            Entrevistador ocupado
                           </span>
                         )}
                         {slots.length > 1 && (
                           <Button
                             type="button"
                             variant="ghost"
-                            aria-label={`Remove time ${i + 1}`}
+                            aria-label={`Remover horário ${i + 1}`}
                             onClick={() => setSlots((prev) => prev.filter((_, j) => j !== i))}
                             className="size-8 shrink-0 rounded-md p-0 text-slate-500 hover:bg-red-50 hover:text-red-700 dark:text-neutral-400 dark:hover:bg-red-950/40 dark:hover:text-red-400"
                           >
@@ -505,24 +505,24 @@ function SchedulerForm({
                 className="h-9 gap-2 border-dashed px-3.5 text-sm"
               >
                 <HugeiconsIcon icon={PlusSignIcon} className="size-4" strokeWidth={2} />
-                Add another time
+                Adicionar outro horário
               </Button>
               </>
               )}
             </Section>
 
             {timeMode === "candidate" && (
-            <Section title="Message">
+            <Section title="Mensagem">
               <FormField
-                label="Email to the candidate"
+                label="E-mail para o candidato"
                 htmlFor="sched-body"
-                hint="Leave it empty to send the automatic “Interview: pick a time” email as it is."
+                hint="Deixe em branco para enviar o e-mail automático “Entrevista: escolher horário” sem alterações."
               >
                 <Textarea
                   id="sched-body"
                   value={bodyText}
                   onChange={(e) => setBodyText(e.target.value)}
-                  placeholder="Write the message the candidate will receive"
+                  placeholder="Escreva a mensagem que o candidato vai receber"
                   rows={5}
                   className="resize-y border-slate-300 bg-gray-100 text-sm shadow-none dark:border-neutral-600 dark:bg-neutral-800"
                 />
@@ -541,7 +541,7 @@ function SchedulerForm({
           disabled={saving}
           className="h-9 px-4 text-sm"
         >
-          Cancel
+          Cancelar
         </Button>
         <Button
           onClick={handleSubmit}
@@ -549,7 +549,7 @@ function SchedulerForm({
           className="h-9 gap-2 border-none bg-theme px-4 text-sm font-semibold text-white hover:bg-theme-hover"
         >
           {saving && <Spinner className="size-3.5" />}
-          {saving ? "Sending" : timeMode === "fixed" ? "Book interview" : "Send to candidate"}
+          {saving ? "Enviando" : timeMode === "fixed" ? "Agendar entrevista" : "Enviar ao candidato"}
         </Button>
       </div>
     </>

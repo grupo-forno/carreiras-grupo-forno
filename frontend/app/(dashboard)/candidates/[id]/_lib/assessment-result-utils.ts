@@ -90,5 +90,5 @@ export function formatDuration(start: string | null, end: string | null) {
   if (!start || !end) return null;
   const ms = new Date(end).getTime() - new Date(start).getTime();
   if (!Number.isFinite(ms) || ms < 0) return null;
-  return ms < 60000 ? "Under 1 minute" : formatElapsed(ms);
+  return ms < 60000 ? "Menos de 1 minuto" : formatElapsed(ms);
 }

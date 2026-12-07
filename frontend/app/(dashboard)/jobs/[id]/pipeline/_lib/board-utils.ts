@@ -103,13 +103,13 @@ export const hasEffects = (e: MoveEffects) => e.createsOffer || e.sendsAssessmen
 export function timeAgo(iso: string, now: number): string {
   const diff = Math.max(0, now - new Date(iso).getTime());
   const mins = Math.floor(diff / 60_000);
-  if (mins < 1) return "just now";
-  if (mins < 60) return `${mins}m ago`;
+  if (mins < 1) return "agora mesmo";
+  if (mins < 60) return `há ${mins} min`;
   const hours = Math.floor(mins / 60);
-  if (hours < 24) return `${hours}h ago`;
+  if (hours < 24) return `há ${hours} h`;
   const days = Math.floor(hours / 24);
-  if (days < 14) return `${days}d ago`;
-  return `${Math.floor(days / 7)}w ago`;
+  if (days < 14) return `há ${days} d`;
+  return `há ${Math.floor(days / 7)} sem`;
 }
 
 export const fullName = (c: Pick<BoardCandidate, "firstName" | "lastName">) =>

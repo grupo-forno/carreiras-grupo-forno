@@ -18,14 +18,14 @@ export function IntroScreen({ attempt, starting, onStart }: IntroScreenProps) {
   const duration = formatDuration(assessment.timeLimit ?? 0);
   const count = assessment.questions.length;
   // e.g. "Software Engineer at Acme"
-  const appliedFor = [attempt.jobTitle, attempt.company?.name].filter(Boolean).join(" at ");
+  const appliedFor = [attempt.jobTitle, attempt.company?.name].filter(Boolean).join(" na ");
 
   const rules = [
-    `You have ${duration}. The clock starts when you press Start and does not pause.`,
-    "When the time runs out, your answers are submitted for you.",
-    "You can move between questions and change an answer until you submit.",
-    "Your answers are saved as you go, so you can reload the page without losing them.",
-    "Once you submit, you cannot change anything.",
+    `Você terá ${duration}. O tempo começa quando você tocar em Começar e não pausa.`,
+    "Quando o tempo acabar, suas respostas são enviadas automaticamente.",
+    "Você pode navegar entre as questões e mudar uma resposta até enviar.",
+    "Suas respostas são salvas ao longo do caminho, então você pode recarregar a página sem perdê-las.",
+    "Depois de enviar, não é possível alterar nada.",
   ];
 
   return (
@@ -40,7 +40,7 @@ export function IntroScreen({ attempt, starting, onStart }: IntroScreenProps) {
         <p className="mt-3 flex flex-wrap items-center gap-x-6 gap-y-2 text-[15px] font-medium text-slate-700 dark:text-neutral-300">
           <span className="flex items-center gap-2">
             <HugeiconsIcon icon={Quiz01Icon} className="size-5 text-theme dark:text-primary" strokeWidth={1.75} />
-            {count} question{count === 1 ? "" : "s"}
+            {count} {count === 1 ? "questão" : "questões"}
           </span>
           <span className="flex items-center gap-2">
             <HugeiconsIcon icon={Time01Icon} className="size-5 text-theme dark:text-primary" strokeWidth={1.75} />
@@ -55,7 +55,7 @@ export function IntroScreen({ attempt, starting, onStart }: IntroScreenProps) {
         )}
 
         <p className="mt-8 text-[15px] text-slate-700 dark:text-neutral-300">
-          Hello {candidate.firstName}, please read this before you begin.
+          Olá, {candidate.firstName}! Leia com atenção antes de começar.
         </p>
 
         <ul className="mt-4 space-y-3">
@@ -76,10 +76,10 @@ export function IntroScreen({ attempt, starting, onStart }: IntroScreenProps) {
           className="mt-10 h-11 w-full cursor-pointer gap-2 rounded-md border-none bg-theme px-6 text-[15px] font-semibold text-white shadow-none hover:bg-theme-hover"
         >
           {starting && <Spinner className="size-4" />}
-          {starting ? "Starting" : "Start the assessment"}
+          {starting ? "Iniciando" : "Começar a avaliação"}
         </Button>
         <p className="mt-3 text-center text-sm text-slate-500 dark:text-neutral-400">
-          Start only when you are ready. The time begins straight away.
+          Comece apenas quando tudo estiver certo para você. O tempo começa a contar na hora.
         </p>
       </div>
     </main>

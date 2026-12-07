@@ -16,22 +16,22 @@ const router: Router = Router();
 
 const rejectSchema = z
   .object({
-    reason: z.string().trim().min(1, "Reason is required").max(255),
+    reason: z.string().trim().min(1, "Informe o motivo").max(255),
     internalNote: z.string().max(2000).optional().nullable(),
     templateId: z.number().int().positive().optional().nullable(),
     emailStatus: z.enum(["not_sent", "draft", "sent"]).default("not_sent"),
   })
   .refine((value) => value.emailStatus !== "sent" || !!value.templateId, {
     path: ["templateId"],
-    message: "Template is required when sending email",
+    message: "Informe o modelo ao enviar o e-mail",
   });
 
 const bulkRejectSchema = z.object({
   candidateIds: z
     .array(z.number().int().positive())
-    .min(1, "Pick at least one candidate")
-    .max(200, "Reject at most 200 candidates at a time"),
-  reason: z.string().trim().min(1, "Reason is required").max(255),
+    .min(1, "Escolha ao menos um candidato")
+    .max(200, "Reprove no máximo 200 candidatos por vez"),
+  reason: z.string().trim().min(1, "Informe o motivo").max(255),
 });
 
 // POST /candidates/bulk/reject — reject several candidates with one reason, sending no email.
@@ -39,11 +39,11 @@ const bulkRejectSchema = z.object({
 router.post("/candidates/bulk/reject", requireManager, async (req, res) => {
   const parsed = bulkRejectSchema.safeParse(req.body);
   if (!parsed.success) {
-    res.status(400).json({ error: "Validation failed", details: parsed.error.flatten().fieldErrors });
+    res.status(400).json({ error: "Dados inválidos", details: parsed.error.flatten().fieldErrors });
     return;
   }
   if (!(await canViewCandidates(req.user, parsed.data.candidateIds))) {
-    res.status(403).json({ error: "You do not have access to some of these candidates" });
+    res.status(403).json({ error: "Você não tem acesso a alguns destes candidatos" });
     return;
   }
   const rejected: number[] = [];
@@ -67,7 +67,7 @@ router.post("/candidates/bulk/reject", requireManager, async (req, res) => {
         failed.push({ id, error: error.message });
       } else {
         logger.error(`Bulk rejection failed for candidate ${id} - user ${req.user.id}: ${getErrorMessage(error)}`);
-        failed.push({ id, error: "Failed to reject candidate" });
+        failed.push({ id, error: "Não foi possível reprovar o candidato" });
       }
     }
   }
@@ -80,14 +80,14 @@ router.post("/candidates/:id/reject", requireManager, requireCandidateView("id")
   try {
     const id = parseInt((req.params.id ?? "").toString());
     if (isNaN(id)) {
-      res.status(400).json({ error: "Invalid candidate ID" });
+      res.status(400).json({ error: "ID de candidato inválido" });
       return;
     }
 
     const parsed = rejectSchema.safeParse(req.body);
     if (!parsed.success) {
       res.status(400).json({
-        error: "Validation failed",
+        error: "Dados inválidos",
         details: parsed.error.flatten().fieldErrors,
       });
       return;
@@ -100,7 +100,7 @@ router.post("/candidates/:id/reject", requireManager, requireCandidateView("id")
       .where(eq(candidates.id, id));
 
     if (!candidate) {
-      res.status(404).json({ error: "Candidate not found" });
+      res.status(404).json({ error: "Candidato não encontrado" });
       return;
     }
 
@@ -118,7 +118,7 @@ router.post("/candidates/:id/reject", requireManager, requireCandidateView("id")
     res.status(201).json({ data: rejection });
   } catch (error) {
     logger.error(`Failed to reject candidate ${req.params.id}: ${getErrorMessage(error)}`);
-    res.status(400).json({ error: error instanceof RejectionError ? error.message : safeErrorMessage(error, "Failed to reject candidate") });
+    res.status(400).json({ error: error instanceof RejectionError ? error.message : safeErrorMessage(error, "Não foi possível reprovar o candidato") });
   }
 });
 
@@ -127,7 +127,7 @@ router.post("/candidates/:id/unreject", requireManager, requireCandidateView("id
   try {
     const id = parseInt((req.params.id ?? "").toString());
     if (isNaN(id)) {
-      res.status(400).json({ error: "Invalid candidate ID" });
+      res.status(400).json({ error: "ID de candidato inválido" });
       return;
     }
 
@@ -135,7 +135,7 @@ router.post("/candidates/:id/unreject", requireManager, requireCandidateView("id
     res.status(200).json({ data: result });
   } catch (error) {
     logger.error(`Failed to unreject candidate ${req.params.id}: ${getErrorMessage(error)}`);
-    res.status(400).json({ error: error instanceof RejectionError ? error.message : safeErrorMessage(error, "Failed to unreject candidate") });
+    res.status(400).json({ error: error instanceof RejectionError ? error.message : safeErrorMessage(error, "Não foi possível desfazer a reprovação do candidato") });
   }
 });
 
@@ -144,7 +144,7 @@ router.get("/candidates/:id/rejections", requireCandidateView("id"), async (req,
   try {
     const id = parseInt((req.params.id ?? "").toString());
     if (isNaN(id)) {
-      res.status(400).json({ error: "Invalid candidate ID" });
+      res.status(400).json({ error: "ID de candidato inválido" });
       return;
     }
 
@@ -152,7 +152,7 @@ router.get("/candidates/:id/rejections", requireCandidateView("id"), async (req,
     res.status(200).json({ data: rejections });
   } catch (error) {
     logger.error(`Failed to fetch rejections: ${getErrorMessage(error)}`);
-    res.status(500).json({ error: "Failed to fetch rejections" });
+    res.status(500).json({ error: "Não foi possível carregar as reprovações" });
   }
 });
 

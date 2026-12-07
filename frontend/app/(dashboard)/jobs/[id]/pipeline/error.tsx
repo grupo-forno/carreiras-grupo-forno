@@ -16,12 +16,12 @@ export default function PipelineError({
 
   return (
     <div className="flex flex-col items-center justify-center h-full min-h-[400px] gap-4">
-      <h2 className="text-lg font-semibold">Failed to load pipeline</h2>
+      <h2 className="text-lg font-semibold">Não foi possível carregar o funil de seleção</h2>
       <p className="text-sm text-muted-foreground max-w-sm text-center">
-        Something went wrong loading the pipeline. Try again or go back.
+        Algo deu errado ao carregar o funil de seleção. Tente novamente ou volte.
       </p>
       <Button onClick={reset} variant="outline">
-        Try again
+        Tentar novamente
       </Button>
     </div>
   );

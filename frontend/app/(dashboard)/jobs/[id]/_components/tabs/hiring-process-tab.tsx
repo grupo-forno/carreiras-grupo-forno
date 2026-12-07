@@ -79,8 +79,8 @@ function StageRow({
       </div>
       {canEdit && (
         <div className="flex shrink-0 items-center gap-2">
-          <RowEditButton aria-label={`Edit the stage ${stage.name}`} onClick={onEdit} />
-          <RowDeleteButton aria-label={`Delete the stage ${stage.name}`} onClick={onDelete} />
+          <RowEditButton aria-label={`Editar a etapa ${stage.name}`} onClick={onEdit} />
+          <RowDeleteButton aria-label={`Excluir a etapa ${stage.name}`} onClick={onDelete} />
         </div>
       )}
     </li>
@@ -103,7 +103,7 @@ export function HiringProcessTabView({
       className={`h-9 shrink-0 cursor-pointer gap-2 border-none bg-theme px-4 text-sm font-semibold text-white shadow-none hover:bg-theme-hover ${extra}`}
     >
       <HugeiconsIcon icon={PlusSignIcon} className="size-4" strokeWidth={2.5} />
-      Add stage
+      Adicionar etapa
     </Button>
   );
 
@@ -111,11 +111,11 @@ export function HiringProcessTabView({
     <div className="flex flex-col gap-5">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h2 className="text-lg font-semibold text-slate-900 dark:text-neutral-100">Hiring pipeline stages</h2>
+          <h2 className="text-lg font-semibold text-slate-900 dark:text-neutral-100">Etapas do funil de seleção</h2>
           <p className="mt-0.5 text-sm text-slate-500 dark:text-neutral-400">
             {isManager
-              ? "The steps a candidate moves through, in order. Drag a stage to move it."
-              : "The steps a candidate moves through, in order. Only hiring managers can change them."}
+              ? "As etapas pelas quais o candidato passa, em ordem. Arraste uma etapa para movê-la."
+              : "As etapas pelas quais o candidato passa, em ordem. Somente gestores de contratação podem alterá-las."}
           </p>
         </div>
         {isManager && stages.length > 0 && addButton()}
@@ -137,9 +137,9 @@ export function HiringProcessTabView({
         </ol>
       ) : (
         <div className="rounded-lg border border-dashed border-slate-300 bg-white px-6 py-12 text-center dark:border-neutral-700 dark:bg-neutral-900">
-          <p className="text-[15px] font-semibold text-slate-900 dark:text-neutral-100">No stages yet</p>
+          <p className="text-[15px] font-semibold text-slate-900 dark:text-neutral-100">Nenhuma etapa ainda</p>
           <p className="mx-auto mt-1 max-w-sm text-sm text-slate-500 dark:text-neutral-400">
-            Add the steps candidates go through for this job, such as screening, interview and offer.
+            Adicione as etapas pelas quais os candidatos passam nesta vaga, como triagem, entrevista e proposta.
           </p>
           {isManager && addButton("mt-4")}
         </div>
@@ -178,9 +178,9 @@ export function HiringProcessTab({ jobId }: { jobId: number }) {
         {
           onSuccess: () => {
             setStageDialog(null);
-            toast.success("Stage saved");
+            toast.success("Etapa salva");
           },
-          onError: (error) => toast.error(error.message || "Failed to save the stage"),
+          onError: (error) => toast.error(error.message || "Não foi possível salvar a etapa"),
         },
       );
       return;
@@ -192,9 +192,9 @@ export function HiringProcessTab({ jobId }: { jobId: number }) {
       {
         onSuccess: () => {
           setStageDialog(null);
-          toast.success("Stage added");
+          toast.success("Etapa adicionada");
         },
-        onError: (error) => toast.error(error.message || "Failed to add the stage"),
+        onError: (error) => toast.error(error.message || "Não foi possível adicionar a etapa"),
       },
     );
   };
@@ -233,11 +233,11 @@ export function HiringProcessTab({ jobId }: { jobId: number }) {
 
       <ConfirmDeleteDialog
         open={stageDeleteTarget !== null}
-        title="Delete this stage?"
+        title="Excluir esta etapa?"
         description={
           <>
-            <ConfirmDeleteName>{stageDeleteTarget?.name ?? "This stage"}</ConfirmDeleteName> will be
-            permanently deleted. This cannot be undone.
+            <ConfirmDeleteName>{stageDeleteTarget?.name ?? "Esta etapa"}</ConfirmDeleteName> será
+            excluída permanentemente. Esta ação não pode ser desfeita.
           </>
         }
         isPending={deleteStageMutation.isPending}
@@ -246,10 +246,10 @@ export function HiringProcessTab({ jobId }: { jobId: number }) {
           if (!stageDeleteTarget) return;
           deleteStageMutation.mutate(stageDeleteTarget.id, {
             onSuccess: () => {
-              toast.success("Stage deleted");
+              toast.success("Etapa excluída");
               setStageDeleteTarget(null);
             },
-            onError: (error) => toast.error(error.message || "Failed to delete the stage"),
+            onError: (error) => toast.error(error.message || "Não foi possível excluir a etapa"),
           });
         }}
       />

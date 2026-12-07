@@ -138,7 +138,7 @@ export const authOptions = {
           );
           if (user && (user as { isActive?: boolean }).isActive === false) {
             throw APIError.from("FORBIDDEN", {
-              message: "This account has been deactivated.",
+              message: "Esta conta foi desativada.",
               code: "ACCOUNT_DEACTIVATED",
             });
           }

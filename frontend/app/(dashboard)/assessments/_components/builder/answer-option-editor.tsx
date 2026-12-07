@@ -31,11 +31,11 @@ export function AnswerOptionsEditor({
   return (
     <section>
       <header className="border-b border-slate-300 px-4 py-4 sm:px-8 dark:border-neutral-700">
-        <h3 className="text-base font-semibold text-slate-900 dark:text-neutral-100">Answers</h3>
+        <h3 className="text-base font-semibold text-slate-900 dark:text-neutral-100">Respostas</h3>
         <p className="mt-0.5 text-sm text-slate-600 dark:text-neutral-400">
           {isMulti
-            ? "Tick every correct answer. Candidates can pick several."
-            : "Select the one correct answer. Candidates can pick one."}
+            ? "Marque todas as respostas corretas. Os candidatos podem escolher várias."
+            : "Selecione a única resposta correta. Os candidatos podem escolher uma."}
         </p>
       </header>
 
@@ -49,7 +49,7 @@ export function AnswerOptionsEditor({
               type="button"
               role={isMulti ? "checkbox" : "radio"}
               aria-checked={opt.isCorrect}
-              aria-label={`Mark "${opt.text || `Option ${index + 1}`}" as ${isMulti ? "a" : "the"} correct answer`}
+              aria-label={`Marcar "${opt.text || `Opção ${index + 1}`}" como ${isMulti ? "uma resposta correta" : "a resposta correta"}`}
               onClick={() => onToggleCorrect(opt.id)}
               disabled={readOnly}
               className={`flex size-5 shrink-0 cursor-pointer items-center justify-center border outline-none transition-colors focus-visible:ring-2 focus-visible:ring-theme/40 disabled:cursor-default ${
@@ -68,13 +68,13 @@ export function AnswerOptionsEditor({
               value={opt.text}
               onChange={(e) => onUpdateOptionText(opt.id, e.target.value)}
               disabled={isTrueFalse || readOnly}
-              placeholder={`Option ${index + 1}`}
-              aria-label={`Option ${index + 1}`}
+              placeholder={`Opção ${index + 1}`}
+              aria-label={`Opção ${index + 1}`}
               className="h-9 min-w-0 flex-1 bg-transparent text-[15px] text-slate-900 outline-none placeholder:text-slate-400 disabled:cursor-default dark:text-neutral-100 dark:placeholder:text-neutral-500"
             />
 
             {opt.isCorrect && (
-              <span className="shrink-0 text-xs font-semibold text-emerald-700 dark:text-emerald-400">Correct</span>
+              <span className="shrink-0 text-xs font-semibold text-emerald-700 dark:text-emerald-400">Correta</span>
             )}
 
             {!isTrueFalse && !readOnly && (
@@ -82,8 +82,8 @@ export function AnswerOptionsEditor({
                 type="button"
                 onClick={() => onRemoveOption(opt.id)}
                 disabled={question.options.length <= 2}
-                aria-label={`Remove option ${index + 1}`}
-                title={question.options.length <= 2 ? "A question needs at least two options" : "Remove option"}
+                aria-label={`Remover opção ${index + 1}`}
+                title={question.options.length <= 2 ? "Uma pergunta precisa de pelo menos duas opções" : "Remover opção"}
                 className="shrink-0 cursor-pointer rounded-md p-1.5 text-slate-500 transition-colors hover:bg-red-50 hover:text-red-600 disabled:cursor-not-allowed disabled:opacity-30 disabled:hover:bg-transparent disabled:hover:text-slate-500 dark:text-neutral-400 dark:hover:bg-red-950/30"
               >
                 <HugeiconsIcon icon={Delete02Icon} className="size-4" strokeWidth={1.75} />
@@ -97,7 +97,7 @@ export function AnswerOptionsEditor({
         {!isTrueFalse && !readOnly ? (
           <Button type="button" onClick={onAddOption} variant="cancel" className="h-9 cursor-pointer gap-1.5 px-3.5 text-sm">
             <HugeiconsIcon icon={PlusSignIcon} className="size-4" strokeWidth={2} />
-            Add option
+            Adicionar opção
           </Button>
         ) : (
           <span />
@@ -106,15 +106,15 @@ export function AnswerOptionsEditor({
         {!hasCorrect && !readOnly && (
           <p role="status" className="flex items-center gap-1.5 text-sm font-medium text-amber-700 dark:text-amber-400">
             <HugeiconsIcon icon={Alert02Icon} className="size-4" strokeWidth={2} aria-hidden />
-            {isMulti ? "No correct answers marked yet" : "No correct answer marked yet"}
+            {isMulti ? "Nenhuma resposta correta marcada ainda" : "Nenhuma resposta correta marcada ainda"}
           </p>
         )}
       </footer>
 
       {isMulti && (
         <p className="border-t border-slate-200 px-4 py-3 text-xs leading-relaxed text-slate-600 sm:px-8 dark:border-neutral-800 dark:text-neutral-400">
-          Each correct pick earns an equal share of the points, and each wrong pick takes one share away,
-          down to zero.
+          Cada escolha correta vale uma parte igual dos pontos, e cada escolha errada tira uma parte,
+          até o mínimo de zero.
         </p>
       )}
     </section>

@@ -39,7 +39,7 @@ export function AssessmentMetaSection({
         className="w-full flex items-center justify-between px-8 py-4 hover:bg-slate-200/50 dark:hover:bg-neutral-800 transition-colors group"
       >
         <span className="text-xs font-semibold text-slate-500 dark:text-neutral-400 tracking-widest uppercase">
-          Assessment Details
+          Detalhes da avaliação
         </span>
         <HugeiconsIcon
           icon={isOpen ? ArrowUp01Icon : ArrowDown01Icon}
@@ -52,10 +52,10 @@ export function AssessmentMetaSection({
         <div className="px-8 pb-6 space-y-4">
           <div>
             <Label className="text-xs font-medium text-slate-500 dark:text-neutral-400 mb-1.5 block">
-              Assessment Title
+              Título da avaliação
             </Label>
             <Input
-              placeholder="e.g., Frontend Developer Assessment"
+              placeholder="Ex.: Avaliação de Atendimento ao Cliente"
               value={title}
               onChange={(e) => onTitleChange(e.target.value)}
               className={inputCls}
@@ -63,10 +63,10 @@ export function AssessmentMetaSection({
           </div>
           <div>
             <Label className="text-xs font-medium text-slate-500 dark:text-neutral-400 mb-1.5 block">
-              Description
+              Descrição
             </Label>
             <Textarea
-              placeholder="Describe what this assessment is for ..."
+              placeholder="Descreva para que serve esta avaliação ..."
               rows={2}
               value={description}
               onChange={(e) => onDescriptionChange(e.target.value)}
@@ -76,7 +76,7 @@ export function AssessmentMetaSection({
           <div className="flex flex-wrap gap-4">
             <div className="w-48">
               <Label className="text-xs font-medium text-slate-500 dark:text-neutral-400 mb-1.5 block">
-                Time Limit (Minutes)
+                Tempo limite (minutos)
               </Label>
               <Input
                 value={timeLimit}
@@ -86,7 +86,7 @@ export function AssessmentMetaSection({
             </div>
             <div className="w-48">
               <Label className="text-xs font-medium text-slate-500 dark:text-neutral-400 mb-1.5 block">
-                Link valid for (Days)
+                Link válido por (dias)
               </Label>
               <Input
                 value={linkExpiryDays}

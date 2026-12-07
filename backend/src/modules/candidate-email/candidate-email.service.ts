@@ -63,7 +63,7 @@ export function resolveReplyTo(
 
 export class CandidateNotFoundError extends Error {
   constructor() {
-    super("Candidate not found");
+    super("Candidato não encontrado");
   }
 }
 
@@ -123,7 +123,7 @@ export const candidateEmailService = {
       replyTo,
     });
     if (!result.sent || result.messageId === null) {
-      throw new Error(result.error ?? "The email could not be sent");
+      throw new Error(result.error ?? "Não foi possível enviar o e-mail");
     }
     const saved = { id: result.messageId };
 

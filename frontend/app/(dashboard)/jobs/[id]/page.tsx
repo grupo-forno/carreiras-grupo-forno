@@ -17,12 +17,12 @@ import { useCandidates } from "@/hooks/queries/use-candidates";
 import { formatSalary } from "@/lib/format";
 
 const JOB_TABS = [
-  { value: "overview", label: "Overview" },
-  { value: "hiring-team", label: "Hiring Team" },
-  { value: "hiring-process", label: "Hiring Process" },
-  { value: "custom-questions", label: "Custom Questions" },
-  { value: "assessments", label: "Assessments" },
-  { value: "scoring", label: "Scoring" },
+  { value: "overview", label: "Visão geral" },
+  { value: "hiring-team", label: "Equipe de contratação" },
+  { value: "hiring-process", label: "Processo seletivo" },
+  { value: "custom-questions", label: "Perguntas da candidatura" },
+  { value: "assessments", label: "Avaliações" },
+  { value: "scoring", label: "Pontuação" },
 ];
 
 export default function JobDetailsPage() {

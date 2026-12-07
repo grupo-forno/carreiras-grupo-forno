@@ -35,12 +35,12 @@ export function JobBasicInfo({
     <div className="space-y-5">
       <div className="space-y-3">
         <Label className="text-sm font-semibold text-slate-700 dark:text-neutral-300">
-          Job Title
+          Título da vaga
         </Label>
         <Input
           value={title}
           onChange={(e) => onTitleChange(e.target.value)}
-          placeholder="Senior Software Engineer - Backend"
+          placeholder="Pizzaiolo - Filial Centro"
           className="h-10! bg-gray-100 dark:bg-neutral-800 border border-slate-300 dark:border-neutral-600 shadow-none rounded-lg placeholder:text-slate-400 dark:placeholder:text-neutral-500 focus-visible:ring-0"
         />
       </div>
@@ -48,14 +48,14 @@ export function JobBasicInfo({
       <div className="grid grid-cols-2 gap-6">
         <div className="space-y-2.5">
           <Label className="text-sm font-semibold text-slate-700 dark:text-neutral-300">
-            Department
+            Filial
           </Label>
           <Select
             value={departmentId?.toString() ?? ""}
             onValueChange={(val) => onDepartmentChange(Number(val))}
           >
             <SelectTrigger className="w-full h-10! bg-gray-100 dark:bg-neutral-800 border border-slate-300 dark:border-neutral-600 shadow-none rounded-lg text-slate-800 dark:text-neutral-200 focus:ring-0">
-              <SelectValue placeholder="Select">
+              <SelectValue placeholder="Selecione">
                 {departmentId
                   ? (departments.find((d) => d.id === departmentId)?.name ??
                     null)
@@ -74,7 +74,7 @@ export function JobBasicInfo({
 
         <div className="space-y-2.5">
           <Label className="text-sm font-semibold text-slate-700 dark:text-neutral-300">
-            Employment Type
+            Tipo de contrato
           </Label>
           <Select
             value={employmentType ?? ""}
@@ -83,7 +83,7 @@ export function JobBasicInfo({
             }
           >
             <SelectTrigger className="w-full h-10! bg-gray-100 dark:bg-neutral-800 border border-slate-300 dark:border-neutral-600 shadow-none rounded-lg text-slate-800 dark:text-neutral-200 focus:ring-0">
-              <SelectValue placeholder="Select">
+              <SelectValue placeholder="Selecione">
                 {employmentType ? EMPLOYMENT_TYPE_LABELS[employmentType] : null}
               </SelectValue>
             </SelectTrigger>

@@ -56,14 +56,14 @@ export function AssignmentClient({ token }: { token: string }) {
   }, [token, attempt]);
 
   if (loadError === "missing") {
-    return <Message title="This link doesn't work" text="It may have been typed wrongly. Please use the link from your email." />;
+    return <Message title="Este link não funciona" text="Ele pode ter sido digitado errado. Use o link que você recebeu por e-mail." />;
   }
   if (loadError === "failed") {
     return (
       <Shell>
-        <h1 className="text-2xl font-semibold text-slate-900 dark:text-neutral-100">We couldn&apos;t load your assignment</h1>
+        <h1 className="text-2xl font-semibold text-slate-900 dark:text-neutral-100">Não foi possível carregar sua atividade</h1>
         <p className="mt-2 text-[15px] text-slate-600 dark:text-neutral-300">
-          This is usually temporary. Check your connection and try again. Your link is fine.
+          Isso costuma ser temporário. Verifique sua conexão e tente de novo. Seu link está certo.
         </p>
         <Button
           onClick={() => {
@@ -72,7 +72,7 @@ export function AssignmentClient({ token }: { token: string }) {
           }}
           className="mt-4 h-10 bg-theme px-5 text-white hover:bg-theme-hover"
         >
-          Try again
+          Tentar novamente
         </Button>
       </Shell>
     );
@@ -93,9 +93,9 @@ export function AssignmentClient({ token }: { token: string }) {
     for (const field of assignment.submissionFields) {
       const value = (answers[field.id] ?? "").trim();
       if (!value) {
-        if (field.required) return setFormError(`${field.label} is required.`);
+        if (field.required) return setFormError(`${field.label} é obrigatório.`);
       } else if (field.type === "link" && !isWebUrl(value)) {
-        return setFormError(`${field.label} must start with http:// or https://`);
+        return setFormError(`${field.label} deve começar com http:// ou https://`);
       }
     }
     setFormError(null);
@@ -109,7 +109,7 @@ export function AssignmentClient({ token }: { token: string }) {
         setAttempt((n) => n + 1);
         return;
       }
-      setFormError(error instanceof Error ? error.message : "Something went wrong. Please try again.");
+      setFormError(error instanceof Error ? error.message : "Algo deu errado. Tente novamente.");
     } finally {
       setSaving(false);
     }
@@ -123,16 +123,16 @@ export function AssignmentClient({ token }: { token: string }) {
           <span className="flex size-14 items-center justify-center rounded-full bg-emerald-50 text-emerald-600 dark:bg-emerald-950/40 dark:text-emerald-400">
             <HugeiconsIcon icon={CheckmarkCircle01Icon} className="size-8" />
           </span>
-          <h1 className="mt-5 text-2xl font-semibold text-slate-900 dark:text-neutral-100">Your work has been submitted</h1>
+          <h1 className="mt-5 text-2xl font-semibold text-slate-900 dark:text-neutral-100">Sua atividade foi entregue</h1>
           <p className="mt-2 text-[15px] font-medium text-slate-700 dark:text-neutral-300">{assignment.title}</p>
           {assignment.submittedAt && (
             <p className="mt-1 flex items-center gap-1.5 text-sm text-slate-500 dark:text-neutral-400">
               <HugeiconsIcon icon={Clock01Icon} className="size-4" />
-              Received {formatDateTime(assignment.submittedAt)}
+              Recebida em {formatDateTime(assignment.submittedAt)}
             </p>
           )}
           <p className="mt-6 max-w-md text-sm text-slate-600 dark:text-neutral-400">
-            Thank you, {assignment.firstName}. The hiring team will review it and be in touch. You don&apos;t need to do anything else.
+            Obrigado(a), {assignment.firstName}! A equipe de contratação vai analisar sua entrega e entrará em contato. Você não precisa fazer mais nada.
           </p>
         </div>
       </main>
@@ -141,22 +141,22 @@ export function AssignmentClient({ token }: { token: string }) {
 
   return (
     <Shell>
-      <p className="mb-6 text-[15px] text-slate-700 dark:text-neutral-300">Hello {assignment.firstName},</p>
+      <p className="mb-6 text-[15px] text-slate-700 dark:text-neutral-300">Olá, {assignment.firstName}!</p>
       <AssignmentBrief
         title={assignment.title}
         description={assignment.description}
         resources={assignment.resources}
-        deadline={closed ? `The deadline passed on ${due}` : `Hand in by ${due}`}
+        deadline={closed ? `O prazo terminou em ${due}` : `Entregue até ${due}`}
       />
 
       <div className="mt-8 border-t border-slate-200 pt-6 dark:border-neutral-800">
         {closed ? (
           <p className="text-[15px] font-medium text-slate-700 dark:text-neutral-300">
-            This assignment is closed and no longer accepts work. If you need more time, please contact the hiring team.
+            Esta atividade está encerrada e não aceita mais entregas. Se precisar de mais tempo, fale com a equipe de contratação.
           </p>
         ) : (
           <>
-            <h2 className="text-sm font-semibold text-slate-900 dark:text-neutral-100">Hand in your work</h2>
+            <h2 className="text-sm font-semibold text-slate-900 dark:text-neutral-100">Entregue sua atividade</h2>
 
             <div className="mt-4">
               <SubmissionFields
@@ -174,10 +174,10 @@ export function AssignmentClient({ token }: { token: string }) {
               className="mt-4 h-10 gap-2 bg-theme px-5 text-white hover:bg-theme-hover"
             >
               {saving && <Spinner className="size-3.5" />}
-              Submit
+              Entregar
             </Button>
             <p className="mt-2 text-xs text-slate-500 dark:text-neutral-400">
-              You can only submit once, so check your answers first.
+              Você só pode entregar uma vez, então confira suas respostas antes.
             </p>
           </>
         )}

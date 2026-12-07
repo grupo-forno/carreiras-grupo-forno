@@ -25,11 +25,11 @@ export function AssignmentsTab() {
     if (!deleting) return;
     remove.mutate(deleting.id, {
       onSuccess: () => {
-        toast.success("Assignment deleted");
+        toast.success("Atividade excluída");
         setDeleting(null);
       },
       onError: (error) => {
-        toast.error(error.message || "Failed to delete the assignment");
+        toast.error(error.message || "Não foi possível excluir a atividade");
         setDeleting(null);
       },
     });
@@ -41,9 +41,9 @@ export function AssignmentsTab() {
         <ListSectionSpinner />
       ) : assignments.length === 0 ? (
         <div className="flex h-56 flex-col items-center justify-center gap-1 rounded-lg border border-dashed border-slate-300 px-6 text-center dark:border-neutral-700">
-          <p className="text-[15px] font-semibold text-slate-900 dark:text-neutral-100">No assignments yet</p>
+          <p className="text-[15px] font-semibold text-slate-900 dark:text-neutral-100">Nenhuma atividade ainda</p>
           <p className="text-sm text-slate-500 dark:text-neutral-400">
-            Create a take-home task, such as building a small project, and attach it to a job stage to send it automatically.
+            Crie uma atividade para fazer em casa, como montar um pequeno projeto, e vincule a uma etapa da vaga para enviá-la automaticamente.
           </p>
         </div>
       ) : (
@@ -64,17 +64,17 @@ export function AssignmentsTab() {
                 </h2>
                 <p className="line-clamp-2 text-sm leading-5 text-slate-600 dark:text-neutral-400">
                   {assignment.description || (
-                    <span className="text-slate-400 dark:text-neutral-500">No description</span>
+                    <span className="text-slate-400 dark:text-neutral-500">Sem descrição</span>
                   )}
                 </p>
                 <p className="mt-auto flex items-center gap-1.5 pt-1 text-sm font-medium text-slate-700 dark:text-neutral-300">
                   <HugeiconsIcon icon={Time01Icon} className="size-4" />
-                  {assignment.dueDays} {assignment.dueDays === 1 ? "day" : "days"} to hand in
+                  {assignment.dueDays} {assignment.dueDays === 1 ? "dia" : "dias"} para entregar
                 </p>
               </div>
               <footer className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-300 px-5 py-2.5 dark:border-neutral-700">
                 <span className="text-sm text-slate-500 dark:text-neutral-400">
-                  Created {formatDate(assignment.createdAt)}
+                  Criada em {formatDate(assignment.createdAt)}
                 </span>
                 {isManager && (
                   <div className="relative flex shrink-0 items-center gap-2">
@@ -90,11 +90,11 @@ export function AssignmentsTab() {
 
       <ConfirmDeleteDialog
         open={!!deleting}
-        title="Delete assignment?"
+        title="Excluir atividade?"
         description={
           <>
-            <ConfirmDeleteName>{deleting?.title}</ConfirmDeleteName> and everything candidates handed in for it
-            will be deleted. This cannot be undone.
+            <ConfirmDeleteName>{deleting?.title}</ConfirmDeleteName> e tudo o que os candidatos entregaram nela
+            serão excluídos. Esta ação não pode ser desfeita.
           </>
         }
         isPending={remove.isPending}

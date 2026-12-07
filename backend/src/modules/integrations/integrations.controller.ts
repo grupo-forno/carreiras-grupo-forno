@@ -9,7 +9,7 @@ export const getIntegrationStatus = async (req: Request, res: Response) => {
     res.status(200).json({ data: result });
   } catch (error) {
     logger.error(`Failed to fetch integration status - user ${req.user?.id}: ${getErrorMessage(error)}`);
-    res.status(500).json({ error: "Failed to fetch integration status" });
+    res.status(500).json({ error: "Não foi possível carregar o status da integração" });
   }
 };
 
@@ -18,14 +18,14 @@ export const getUserIntegrationStatus = async (req: Request, res: Response) => {
   try {
     const userId = parseInt((req.params.userId ?? "").toString());
     if (isNaN(userId)) {
-      res.status(400).json({ error: "Invalid user ID" });
+      res.status(400).json({ error: "ID de usuário inválido" });
       return;
     }
     const result = await integrationConnectionService.getStatus(userId);
     res.status(200).json({ data: result });
   } catch (error) {
     logger.error(`Failed to fetch integration status for user ${req.params.userId}: ${getErrorMessage(error)}`);
-    res.status(500).json({ error: "Failed to fetch integration status" });
+    res.status(500).json({ error: "Não foi possível carregar o status da integração" });
   }
 };
 
@@ -35,7 +35,7 @@ export const getGoogleAuthorizeUrl = async (req: Request, res: Response) => {
     res.status(200).json({ data: { url } });
   } catch (error) {
     logger.error(`Failed to build Google authorize URL - user ${req.user?.id}: ${getErrorMessage(error)}`);
-    res.status(500).json({ error: "Failed to start Google connection" });
+    res.status(500).json({ error: "Não foi possível iniciar a conexão com o Google" });
   }
 };
 
@@ -46,6 +46,6 @@ export const disconnectGoogle = async (req: Request, res: Response) => {
     res.status(200).json({ data: { disconnected: true } });
   } catch (error) {
     logger.error(`Failed to disconnect Google integration - user ${req.user?.id}: ${getErrorMessage(error)}`);
-    res.status(500).json({ error: "Failed to disconnect" });
+    res.status(500).json({ error: "Não foi possível desconectar" });
   }
 };

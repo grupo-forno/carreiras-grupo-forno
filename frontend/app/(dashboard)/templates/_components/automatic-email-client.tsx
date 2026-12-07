@@ -31,8 +31,8 @@ export function AutomaticEmailClient({ purpose }: { purpose: string }) {
   const { data, isLoading } = useSystemEmails();
   const email = data?.data.find((e) => e.purpose === purpose);
 
-  if (isLoading) return <Message>Loading…</Message>;
-  if (!email) return <Message>This automatic email does not exist.</Message>;
+  if (isLoading) return <Message>Carregando…</Message>;
+  if (!email) return <Message>Este e-mail automático não existe.</Message>;
   // Keyed so reset starts from the saved text
   return <AutomaticEmailForm key={`${email.purpose}-${email.updatedAt ?? "default"}`} email={email} />;
 }
@@ -48,8 +48,8 @@ function AutomaticEmailForm({ email }: { email: SystemEmail }) {
   const [showErrors, setShowErrors] = useState(false);
   const [confirmReset, setConfirmReset] = useState(false);
 
-  const subjectError = !subject.trim() ? "Enter a subject." : undefined;
-  const bodyError = !bodyHtml.trim() ? "Write a message." : undefined;
+  const subjectError = !subject.trim() ? "Informe um assunto." : undefined;
+  const bodyError = !bodyHtml.trim() ? "Escreva uma mensagem." : undefined;
 
   const handleSave = () => {
     if (subjectError || bodyError) {
@@ -60,10 +60,10 @@ function AutomaticEmailForm({ email }: { email: SystemEmail }) {
       { purpose: email.purpose, data: { subject: subject.trim(), bodyHtml } },
       {
         onSuccess: () => {
-          toast.success("Changes saved.");
+          toast.success("Alterações salvas.");
           router.push(BACK);
         },
-        onError: (error) => toast.error(error.message || "Could not save the email. Please try again."),
+        onError: (error) => toast.error(error.message || "Não foi possível salvar o e-mail. Tente novamente."),
       },
     );
   };
@@ -71,20 +71,20 @@ function AutomaticEmailForm({ email }: { email: SystemEmail }) {
   const handleReset = () =>
     resetMutation.mutate(email.purpose, {
       onSuccess: () => {
-        toast.success("Back to the default wording.");
+        toast.success("Texto padrão restaurado.");
         setConfirmReset(false);
       },
-      onError: () => toast.error("Could not reset the email. Please try again."),
+      onError: () => toast.error("Não foi possível restaurar o e-mail. Tente novamente."),
     });
 
   return (
-    <VariablesProvider value={[{ heading: "Filled in for each candidate", vars: email.variables }]}>
+    <VariablesProvider value={[{ heading: "Preenchido para cada candidato", vars: email.variables }]}>
       <div className="flex flex-col flex-1 min-h-0 bg-white dark:bg-neutral-950">
         <TemplateFormHeader
           templateType="email"
           mode="edit"
           name={email.label}
-          subtitle="Automatic email"
+          subtitle="E-mail automático"
           isPending={saveMutation.isPending}
           onSave={handleSave}
           readOnly={readOnly}
@@ -92,7 +92,7 @@ function AutomaticEmailForm({ email }: { email: SystemEmail }) {
           actions={
             email.customised ? (
               <Button variant="cancel" onClick={() => setConfirmReset(true)} className="h-9 cursor-pointer px-4 text-sm">
-                Reset to default
+                Restaurar padrão
               </Button>
             ) : undefined
           }
@@ -102,7 +102,7 @@ function AutomaticEmailForm({ email }: { email: SystemEmail }) {
           <div className="lg:h-full lg:overflow-y-auto">
             <div className="mx-auto w-full max-w-3xl space-y-6 px-4 py-6 sm:px-8">
               <div className="rounded-md border border-slate-300 bg-slate-50 px-4 py-3 dark:border-neutral-700 dark:bg-neutral-900">
-                <p className="text-sm font-medium text-slate-900 dark:text-neutral-100">When it is sent</p>
+                <p className="text-sm font-medium text-slate-900 dark:text-neutral-100">Quando é enviado</p>
                 <p className="mt-0.5 text-sm text-slate-600 dark:text-neutral-400">{email.description}</p>
               </div>
               <EmailBuilder
@@ -123,10 +123,10 @@ function AutomaticEmailForm({ email }: { email: SystemEmail }) {
 
         <ConfirmDeleteDialog
           open={confirmReset}
-          title="Reset this email?"
-          description={`Your wording for "${email.label}" will be replaced by the default. This cannot be undone.`}
-          confirmLabel="Reset to default"
-          pendingLabel="Resetting"
+          title="Restaurar este e-mail?"
+          description={`O seu texto de "${email.label}" será substituído pelo padrão. Esta ação não pode ser desfeita.`}
+          confirmLabel="Restaurar padrão"
+          pendingLabel="Restaurando"
           isPending={resetMutation.isPending}
           onClose={() => setConfirmReset(false)}
           onConfirm={handleReset}

@@ -14,16 +14,16 @@ export function EmailPreviewPanel({ subject, bodyHtml }: EmailPreviewPanelProps)
   const hasBody = !!bodyHtml && bodyHtml !== "<p></p>";
 
   return (
-    <PreviewPane note="Highlighted values are sample data. Each candidate gets their own.">
+    <PreviewPane note="Os valores destacados são dados de exemplo. Cada candidato recebe os seus.">
       <div className="border-b border-slate-200 px-6 py-4 dark:border-neutral-800">
         <p
           className={`text-base font-semibold leading-snug ${
             subject ? "text-slate-900 dark:text-neutral-100" : "text-slate-400 dark:text-neutral-500"
           }`}
         >
-          {subject ? fillSampleText(subject, samples) : "No subject yet"}
+          {subject ? fillSampleText(subject, samples) : "Ainda sem assunto"}
         </p>
-        <p className="mt-1 text-[13px] text-slate-500 dark:text-neutral-400">To: {samples.candidate_name ?? "the candidate"}</p>
+        <p className="mt-1 text-[13px] text-slate-500 dark:text-neutral-400">Para: {samples.candidate_name ?? "o candidato"}</p>
       </div>
 
       <div className="px-6 py-5">
@@ -34,7 +34,7 @@ export function EmailPreviewPanel({ subject, bodyHtml }: EmailPreviewPanelProps)
           />
         ) : (
           <p className="py-10 text-center text-sm text-slate-500 dark:text-neutral-400">
-            The email body appears here as you write.
+            O corpo do e-mail aparece aqui conforme você escreve.
           </p>
         )}
       </div>

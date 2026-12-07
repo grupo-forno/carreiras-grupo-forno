@@ -28,11 +28,11 @@ export function QuestionCard({ question, number, total, answer, onAnswerChange, 
 
   const instruction = text
     ? question.questionType === "long_answer"
-      ? "Write your answer"
-      : "Write a short answer"
+      ? "Escreva sua resposta"
+      : "Escreva uma resposta curta"
     : multi
-      ? "Choose all that apply"
-      : "Choose one";
+      ? "Escolha todas que se aplicam"
+      : "Escolha uma opção";
 
   const pick = (optionIds: number[]) => {
     onAnswerChange({ optionIds });
@@ -42,11 +42,11 @@ export function QuestionCard({ question, number, total, answer, onAnswerChange, 
   return (
     <article aria-labelledby={titleId}>
       <p className="text-[15px] font-medium text-slate-500 dark:text-neutral-400">
-        Question {number} of {total}
+        Questão {number} de {total}
         {points > 0 && (
           <span>
             {" "}
-            · {points} point{points === 1 ? "" : "s"}
+            · {points} ponto{points === 1 ? "" : "s"}
           </span>
         )}
       </p>
@@ -65,7 +65,7 @@ export function QuestionCard({ question, number, total, answer, onAnswerChange, 
         <div>
           <textarea
             aria-labelledby={titleId}
-            placeholder="Type your answer here"
+            placeholder="Digite sua resposta aqui"
             value={answer?.answerText ?? ""}
             onChange={(e) => onAnswerChange({ answerText: e.target.value })}
             onBlur={(e) => onCommit({ answerText: e.target.value })}
@@ -73,7 +73,7 @@ export function QuestionCard({ question, number, total, answer, onAnswerChange, 
             className="w-full resize-y rounded-lg border border-slate-300 bg-white px-4 py-3 text-base leading-relaxed text-slate-900 placeholder:text-slate-400 focus:border-theme focus:outline-none dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-100 dark:placeholder:text-neutral-500"
           />
           <p className="mt-1.5 text-sm text-slate-500 dark:text-neutral-400">
-            {wordCount(answer?.answerText ?? "")} words
+            {wordCount(answer?.answerText ?? "")} {wordCount(answer?.answerText ?? "") === 1 ? "palavra" : "palavras"}
           </p>
         </div>
       ) : multi ? (

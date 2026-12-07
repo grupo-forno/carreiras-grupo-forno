@@ -18,7 +18,7 @@ import { InterviewActions } from "./interview-actions";
 import { MonthYearPicker } from "./month-year-picker";
 import { dayKey, groupByDay, monthGrid } from "../_lib/calendar-utils";
 
-const WEEKDAYS = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+const WEEKDAYS = ["Dom", "Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"];
 const MAX_CHIPS = 2;
 
 const statusOf = (status: string) => STATUS_CONFIG[status] ?? STATUS_CONFIG.pending_schedule;
@@ -40,13 +40,13 @@ function PanelItem({
   const when = iv.scheduledAt
     ? [
         showDate
-          ? new Date(iv.scheduledAt).toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" })
+          ? new Date(iv.scheduledAt).toLocaleDateString("pt-BR", { weekday: "short", month: "short", day: "numeric" })
           : null,
         fmtTimeRange(iv.scheduledAt, iv.durationMinutes),
       ]
         .filter(Boolean)
         .join(", ")
-    : "No time yet";
+    : "Sem horário ainda";
 
   return (
     <li className="px-4 py-3">
@@ -71,7 +71,7 @@ function PanelItem({
             className="size-4 text-slate-500 dark:text-neutral-400"
             strokeWidth={1.75}
           />
-          {onsite ? "On-site" : "Virtual"}
+          {onsite ? "Presencial" : "Online"}
         </span>
         {iv.meetingUrl && iv.status === "scheduled" && (
           <a
@@ -80,7 +80,7 @@ function PanelItem({
             rel="noreferrer"
             className="ml-auto font-medium text-theme underline underline-offset-4 dark:text-primary"
           >
-            Join meeting
+            Entrar na reunião
           </a>
         )}
       </div>
@@ -142,7 +142,7 @@ export function InlineCalendar({
   return (
     <div className="flex flex-col gap-4 xl:flex-row xl:items-start">
       <section
-        aria-label="Interview calendar"
+        aria-label="Calendário de entrevistas"
         className="min-w-0 flex-1 overflow-hidden rounded-md border border-slate-300 bg-white dark:border-neutral-700 dark:bg-neutral-900"
       >
         <header className="flex flex-wrap items-center justify-between gap-3 px-4 py-2.5">
@@ -154,12 +154,12 @@ export function InlineCalendar({
           />
           <div className="flex items-center gap-2">
             <Button variant="cancel" onClick={goToToday} className="h-8 cursor-pointer px-3 text-sm">
-              Today
+              Hoje
             </Button>
-            <button type="button" aria-label="Previous month" onClick={() => goToMonth(-1)} className={navButtonCls}>
+            <button type="button" aria-label="Mês anterior" onClick={() => goToMonth(-1)} className={navButtonCls}>
               <ChevronLeft className="size-4" strokeWidth={2} />
             </button>
-            <button type="button" aria-label="Next month" onClick={() => goToMonth(1)} className={navButtonCls}>
+            <button type="button" aria-label="Próximo mês" onClick={() => goToMonth(1)} className={navButtonCls}>
               <ChevronRight className="size-4" strokeWidth={2} />
             </button>
           </div>
@@ -184,10 +184,10 @@ export function InlineCalendar({
             const dayInterviews = byDay.get(key) ?? [];
             const isToday = key === todayKey;
             const isSelected = key === selectedKey;
-            const label = `${date.toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" })}, ${
+            const label = `${date.toLocaleDateString("pt-BR", { weekday: "long", month: "long", day: "numeric" })}, ${
               dayInterviews.length === 0
-                ? "no interviews"
-                : `${dayInterviews.length} interview${dayInterviews.length === 1 ? "" : "s"}`
+                ? "nenhuma entrevista"
+                : `${dayInterviews.length} ${dayInterviews.length === 1 ? "entrevista" : "entrevistas"}`
             }`;
 
             return (
@@ -221,7 +221,7 @@ export function InlineCalendar({
                   </span>
                   {dayInterviews.length > MAX_CHIPS && (
                     <span className="hidden text-[11px] font-medium leading-5 text-slate-500 sm:block dark:text-neutral-400">
-                      +{dayInterviews.length - MAX_CHIPS} more
+                      +{dayInterviews.length - MAX_CHIPS} mais
                     </span>
                   )}
                 </span>
@@ -261,23 +261,23 @@ export function InlineCalendar({
       </section>
 
       <section
-        aria-label="Interviews"
+        aria-label="Entrevistas"
         className="flex w-full shrink-0 flex-col overflow-hidden rounded-md border border-slate-300 bg-white xl:max-h-[calc(100dvh-12.5rem)] xl:w-96 dark:border-neutral-700 dark:bg-neutral-900"
       >
         <header className="shrink-0 space-y-3 border-b border-slate-300 px-4 py-3 dark:border-neutral-700">
           <div>
             <h3 className="flex items-center gap-2 text-[15px] font-semibold text-slate-900 dark:text-neutral-100">
               {searching
-                ? "Search results"
-                : selectedDate.toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" })}
+                ? "Resultados da busca"
+                : selectedDate.toLocaleDateString("pt-BR", { weekday: "long", month: "long", day: "numeric" })}
               {!searching && selectedKey === todayKey && (
-                <span className="text-sm font-medium text-theme dark:text-primary">Today</span>
+                <span className="text-sm font-medium text-theme dark:text-primary">Hoje</span>
               )}
             </h3>
             <p aria-live="polite" className="mt-0.5 text-sm text-slate-600 dark:text-neutral-400">
               {results.length === 0
-                ? "No interviews"
-                : `${results.length} interview${results.length === 1 ? "" : "s"}`}
+                ? "Nenhuma entrevista"
+                : `${results.length} ${results.length === 1 ? "entrevista" : "entrevistas"}`}
             </p>
           </div>
           <div className="relative">
@@ -287,8 +287,8 @@ export function InlineCalendar({
             />
             <Input
               type="search"
-              aria-label="Search all interviews"
-              placeholder="Search all interviews"
+              aria-label="Buscar em todas as entrevistas"
+              placeholder="Buscar em todas as entrevistas"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               className="h-9 rounded-md border border-slate-300 bg-gray-100 pl-9 text-sm shadow-none focus-visible:border-theme focus-visible:ring-0 dark:border-neutral-600 dark:bg-neutral-800"
@@ -299,7 +299,7 @@ export function InlineCalendar({
         <div className="min-h-0 flex-1 overflow-y-auto">
           {results.length === 0 ? (
             <p className="px-4 py-8 text-center text-sm text-slate-600 dark:text-neutral-400">
-              {searching ? `No interviews match "${query.trim()}".` : "Nothing is scheduled for this day."}
+              {searching ? `Nenhuma entrevista corresponde a "${query.trim()}".` : "Não há nada agendado para este dia."}
             </p>
           ) : (
             <ul className="divide-y divide-slate-200 dark:divide-neutral-800">
@@ -314,11 +314,11 @@ export function InlineCalendar({
               <div className="border-y border-slate-300 bg-slate-50 px-4 py-2.5 dark:border-neutral-700 dark:bg-neutral-950/40">
                 <h4 className="flex items-center gap-2 text-sm font-semibold text-slate-900 dark:text-neutral-100">
                   <span aria-hidden className="size-2 rounded-full bg-amber-400" />
-                  Waiting for a time
+                  Aguardando horário
                   <span className="font-normal text-slate-600 dark:text-neutral-400">{waiting.length}</span>
                 </h4>
                 <p className="mt-0.5 text-[13px] text-slate-600 dark:text-neutral-400">
-                  These candidates have not picked a time yet.
+                  Estes candidatos ainda não escolheram um horário.
                 </p>
               </div>
               <ul className="divide-y divide-slate-200 dark:divide-neutral-800">

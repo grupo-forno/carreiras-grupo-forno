@@ -15,7 +15,7 @@ export async function apiFetch<T>(
   });
 
   if (!res.ok) {
-    const error = await res.json().catch(() => ({ error: "Request failed" }));
+    const error = await res.json().catch(() => ({ error: "Falha na requisição" }));
     throw new Error((error as { error?: string }).error ?? `HTTP ${res.status}`);
   }
 

@@ -1,5 +1,4 @@
 import Image from "next/image";
-import { ThemeSwitch } from "@/components/theme/theme-switch";
 
 export function AuthShell({
   title,
@@ -12,19 +11,10 @@ export function AuthShell({
 }) {
   return (
     <div className="relative flex min-h-svh items-center justify-center bg-muted/40 p-4 sm:p-6 dark:bg-background">
-      <ThemeSwitch className="absolute right-4 top-4 sm:right-6 sm:top-6" />
 
       <div className="w-full max-w-[400px]">
         <div className="mb-8 flex items-center justify-center gap-3 text-4xl font-semibold tracking-tight text-foreground">
-          <Image
-            src="/assets/openats-logo.png"
-            alt=""
-            width={52}
-            height={52}
-            className="size-[52px] object-contain dark:brightness-0 dark:invert"
-            priority
-          />
-          OpenATS
+          <Image src="/assets/grupo-forno-icone.jpg" alt="Grupo Forno" width={200} height={180} className="h-44 w-auto object-contain" priority />
         </div>
 
         <div className="rounded-xl border border-slate-300 bg-card p-6 shadow-none sm:p-8 dark:border-neutral-700">

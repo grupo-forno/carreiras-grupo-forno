@@ -49,7 +49,7 @@ export async function checkOrigins(
     }
 
     if (!isOriginAllowed(o, allowed)) {
-      res.status(403).json({ error: "Origin not allowed" });
+      res.status(403).json({ error: "Origem não permitida" });
       return;
     }
 

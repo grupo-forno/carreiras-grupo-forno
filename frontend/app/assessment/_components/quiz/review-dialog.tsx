@@ -33,12 +33,12 @@ export function ReviewDialog({ open, questions, answers, onClose, onGoTo, onCont
       <DialogContent className="flex max-h-[85dvh] max-w-[calc(100%-2rem)] flex-col gap-0 overflow-hidden rounded-xl border-slate-200 bg-white p-0 sm:max-w-[560px] dark:border-neutral-800 dark:bg-neutral-900">
         <DialogHeader className="shrink-0 px-6 pt-6">
           <DialogTitle className="text-lg font-semibold text-slate-900 dark:text-neutral-100">
-            Review your answers
+            Revise suas respostas
           </DialogTitle>
           <DialogDescription className="text-sm text-slate-600 dark:text-neutral-400">
             {unanswered === 0
-              ? `You have answered all ${questions.length} questions.`
-              : `You have answered ${answered} of ${questions.length}. Select a question to go back to it.`}
+              ? `Você respondeu todas as ${questions.length} questões.`
+              : `Você respondeu ${answered} de ${questions.length}. Toque em uma questão para voltar a ela.`}
           </DialogDescription>
         </DialogHeader>
 
@@ -64,7 +64,7 @@ export function ReviewDialog({ open, questions, answers, onClose, onGoTo, onCont
                     }`}
                   >
                     <span aria-hidden className={`size-2 rounded-full ${done ? "bg-theme" : "bg-amber-500"}`} />
-                    {done ? "Answered" : "Not answered"}
+                    {done ? "Respondida" : "Não respondida"}
                   </span>
                 </button>
               </li>
@@ -74,14 +74,14 @@ export function ReviewDialog({ open, questions, answers, onClose, onGoTo, onCont
 
         <DialogFooter className="shrink-0 border-t border-slate-300 bg-slate-50 px-6 py-4 dark:border-neutral-700 dark:bg-neutral-950/50">
           <Button type="button" variant="cancel" onClick={onClose} className="h-9 cursor-pointer px-4 text-sm">
-            Keep working
+            Continuar respondendo
           </Button>
           <Button
             type="button"
             onClick={onContinue}
             className="h-9 cursor-pointer border-none bg-theme px-4 text-sm font-semibold text-white hover:bg-theme-hover"
           >
-            Continue to submit
+            Ir para o envio
           </Button>
         </DialogFooter>
       </DialogContent>

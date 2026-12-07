@@ -41,7 +41,7 @@ export function findAnswerProblem(
     const question = byId.get(answer.questionId);
     // Not skipped quietly: an answer to another job's question means the request was put
     // together by hand, and the rest of it should not be trusted either.
-    if (!question) return "One of the answers is for a question that is not part of this job";
+    if (!question) return "Uma das respostas é de uma pergunta que não faz parte desta vaga";
     if (answered.has(question.id)) return `"${question.title}" was answered more than once`;
     answered.add(question.id);
 
@@ -49,16 +49,16 @@ export function findAnswerProblem(
     const text = answer.answerText?.trim() ?? "";
 
     if (CHOICE_TYPES.has(question.questionType)) {
-      if (text) return `Choose from the options for "${question.title}"`;
+      if (text) return `Escolha uma das opções em "${question.title}"`;
       if (new Set(picked).size !== picked.length) {
-        return `An option was picked twice for "${question.title}"`;
+        return `Uma opção foi marcada duas vezes em "${question.title}"`;
       }
       const allowed = new Set(question.options.map((option) => option.id));
       if (picked.some((optionId) => !allowed.has(optionId))) {
-        return `One of the options picked for "${question.title}" does not belong to it`;
+        return `Uma das opções marcadas em "${question.title}" não pertence a ela`;
       }
       if (question.questionType === "radio" && picked.length > 1) {
-        return `Pick only one option for "${question.title}"`;
+        return `Marque só uma opção em "${question.title}"`;
       }
     } else if (picked.length > 0) {
       return `"${question.title}" takes a written answer`;
@@ -72,7 +72,7 @@ export function findAnswerProblem(
     const given = CHOICE_TYPES.has(question.questionType)
       ? (answer?.optionIds?.length ?? 0) > 0
       : Boolean(answer?.answerText?.trim());
-    if (!given) return `Please answer "${question.title}"`;
+    if (!given) return `Responda: "${question.title}"`;
   }
 
   return null;

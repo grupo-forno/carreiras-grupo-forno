@@ -60,14 +60,14 @@ export function OffersTable({
       <div className="overflow-hidden rounded-md border border-slate-300 bg-white shadow-none dark:border-neutral-700 dark:bg-neutral-900">
         <BulkSelectionBar
           selectedCount={selection.selectedCount}
-          label="offer"
+          label="proposta"
           onClear={selection.clearSelection}
           onDeleteSelected={isManager ? () => setBulkDeleteOpen(true) : undefined}
           isDeleting={isDeletingSelected}
         />
         <BulkDeleteDialog
           isOpen={bulkDeleteOpen}
-          label="offer"
+          label="proposta"
           count={selection.selectedCount}
           isPending={isDeletingSelected}
           onClose={() => setBulkDeleteOpen(false)}
@@ -84,22 +84,22 @@ export function OffersTable({
                 onCheckedChange={selection.toggleVisible}
               />
               <TableHead className="h-11 px-6 font-semibold text-slate-900 dark:text-neutral-100 text-[15px]">
-                Candidate Name
+                Nome do candidato
               </TableHead>
               <TableHead className="h-11 px-6 font-semibold text-slate-900 dark:text-neutral-100 text-[15px]">
-                Status
+                Situação
               </TableHead>
               <TableHead className="h-11 px-6 font-semibold text-slate-900 dark:text-neutral-100 text-[15px]">
-                Applied for
+                Vaga
               </TableHead>
               <TableHead className="h-11 px-6 font-semibold text-slate-900 dark:text-neutral-100 text-[15px]">
-                Salary
+                Salário
               </TableHead>
               <TableHead className="h-11 px-6 font-semibold text-slate-900 dark:text-neutral-100 text-[15px]">
-                Sent on
+                Enviada em
               </TableHead>
               <TableHead className="h-11 px-6 w-40 text-right font-semibold text-slate-900 dark:text-neutral-100 text-[15px]">
-                Actions
+                Ações
               </TableHead>
             </TableRow>
           </TableHeader>
@@ -116,7 +116,7 @@ export function OffersTable({
                   colSpan={7}
                   className="h-32 text-center text-slate-400 text-sm"
                 >
-                  No offers found.
+                  Nenhuma proposta encontrada.
                 </TableCell>
               </TableRow>
             ) : (
@@ -138,7 +138,7 @@ export function OffersTable({
 
         <TableFooter
           isLoading={isLoading}
-          label="offer"
+          label="proposta"
           pagination={pagination}
           count={offers.length}
           onPageChange={onPageChange}

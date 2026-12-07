@@ -63,10 +63,10 @@ export function RejectionSection({
   const handleRestore = () =>
     unrejectMutation.mutate(candidateId, {
       onSuccess: () => {
-        toast.success(`${candidate.firstName} is back in the pipeline`);
+        toast.success(`${candidate.firstName} voltou ao funil de seleção`);
         setRestoreOpen(false);
       },
-      onError: (error) => toast.error(error.message || "Failed to restore the candidate"),
+      onError: (error) => toast.error(error.message || "Falha ao restaurar o candidato"),
     });
 
   return (
@@ -74,10 +74,10 @@ export function RejectionSection({
       <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
         <div>
           <h3 className="text-sm font-bold text-slate-900 dark:text-neutral-100">
-            Rejection
+            Reprovação
           </h3>
           <p className="mt-0.5 text-sm text-slate-500 dark:text-neutral-400">
-            Rejection history and actions
+            Histórico e ações de reprovação
           </p>
         </div>
 
@@ -88,7 +88,7 @@ export function RejectionSection({
               onClick={() => setRestoreOpen(true)}
               className="h-9 px-4 text-sm"
             >
-              Restore candidate
+              Restaurar candidato
             </Button>
           ) : (
             <Button
@@ -97,15 +97,15 @@ export function RejectionSection({
               className="h-9 gap-2 border border-red-200 bg-red-50 px-4 text-sm font-medium text-red-700 shadow-none hover:border-red-300 hover:bg-red-100 hover:text-red-800 dark:border-red-900/60 dark:bg-red-950/40 dark:text-red-400 dark:hover:bg-red-950/70"
             >
               <HugeiconsIcon icon={UserRemove01Icon} className="size-4" strokeWidth={1.75} />
-              Reject candidate
+              Reprovar candidato
             </Button>
           ))}
       </div>
 
       {isRejected && (
         <p className="mb-5 rounded-md border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-900 dark:border-red-900/50 dark:bg-red-950/30 dark:text-red-200">
-          {candidate.firstName} is rejected and is no longer in the pipeline.
-          {isManager && " Restore them to put them back where they were."}
+          {candidate.firstName} foi reprovado e não está mais no funil de seleção.
+          {isManager && " Restaure o candidato para colocá-lo de volta onde estava."}
         </p>
       )}
 
@@ -118,11 +118,11 @@ export function RejectionSection({
             />
           </div>
           <p className="text-sm font-semibold text-slate-700 dark:text-neutral-300">
-            No rejections
+            Nenhuma reprovação
           </p>
           <p className="mx-auto mt-1 max-w-[340px] text-sm text-slate-500 dark:text-neutral-400">
-            If you reject {candidate.firstName}, the reason and any email sent
-            are recorded here. You can restore them at any time.
+            Se você reprovar {candidate.firstName}, o motivo e qualquer e-mail enviado
+            serão registrados aqui. Você pode restaurar o candidato a qualquer momento.
           </p>
         </div>
       ) : (
@@ -142,16 +142,16 @@ export function RejectionSection({
 
       <ConfirmDeleteDialog
         open={restoreOpen}
-        title="Restore this candidate?"
+        title="Restaurar este candidato?"
         description={
           <>
-            <ConfirmDeleteName>{fullName}</ConfirmDeleteName> will go back to{" "}
-            {restoreStage ? `the ${restoreStage} stage` : "the start of the pipeline"}.
-            The rejection stays in the history below.
+            <ConfirmDeleteName>{fullName}</ConfirmDeleteName> voltará para{" "}
+            {restoreStage ? `a etapa ${restoreStage}` : "o início do funil de seleção"}.
+            A reprovação continua no histórico abaixo.
           </>
         }
-        confirmLabel="Restore candidate"
-        pendingLabel="Restoring"
+        confirmLabel="Restaurar candidato"
+        pendingLabel="Restaurando"
         confirmClassName="bg-theme hover:bg-theme-hover"
         isPending={unrejectMutation.isPending}
         onClose={() => setRestoreOpen(false)}

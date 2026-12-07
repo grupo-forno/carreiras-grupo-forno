@@ -11,7 +11,7 @@ router.get("/", async (req, res) => {
     res.status(200).json(await notificationService.list(req.user));
   } catch (error) {
     logger.error(`Failed to list notifications for user ${req.user.id}: ${getErrorMessage(error)}`);
-    res.status(500).json({ error: "Failed to load notifications" });
+    res.status(500).json({ error: "Não foi possível carregar as notificações" });
   }
 });
 
@@ -23,14 +23,14 @@ router.post("/read", async (req, res) => {
   try {
     const parsed = readSchema.safeParse(req.body ?? {});
     if (!parsed.success) {
-      res.status(400).json({ error: "Validation failed", details: parsed.error.flatten().fieldErrors });
+      res.status(400).json({ error: "Dados inválidos", details: parsed.error.flatten().fieldErrors });
       return;
     }
     await notificationService.markRead(req.user.id, parsed.data.ids);
     res.status(200).json({ data: { ok: true } });
   } catch (error) {
     logger.error(`Failed to mark notifications read for user ${req.user.id}: ${getErrorMessage(error)}`);
-    res.status(500).json({ error: "Failed to update notifications" });
+    res.status(500).json({ error: "Não foi possível atualizar as notificações" });
   }
 });
 

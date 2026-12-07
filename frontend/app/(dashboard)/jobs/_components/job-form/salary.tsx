@@ -50,7 +50,7 @@ export function SalarySection({
   return (
     <div className="border-t border-slate-100 dark:border-neutral-800 pt-10 space-y-5 mt-4">
       <h3 className="text-[17px] font-semibold text-slate-800 dark:text-neutral-100">
-        Salary Information
+        Informações de salário
       </h3>
 
       <div className="space-y-5">
@@ -68,7 +68,7 @@ export function SalarySection({
               htmlFor="salary-info"
               className="text-sm font-medium text-slate-600 dark:text-neutral-400 cursor-pointer whitespace-nowrap"
             >
-              Include Salary Information
+              Incluir informações de salário
             </Label>
           </div>
 
@@ -85,7 +85,7 @@ export function SalarySection({
                 htmlFor="range"
                 className="text-sm font-medium text-slate-600 dark:text-neutral-400 cursor-pointer"
               >
-                Salary Range
+                Faixa salarial
               </Label>
             </div>
             <div className="flex items-center gap-2.5">
@@ -94,7 +94,7 @@ export function SalarySection({
                 htmlFor="fixed"
                 className="text-sm font-medium text-slate-600 dark:text-neutral-400 cursor-pointer"
               >
-                Fixed Salary
+                Salário fixo
               </Label>
             </div>
           </RadioGroup>
@@ -105,7 +105,7 @@ export function SalarySection({
             <div className="grid grid-cols-2 gap-6">
               <div className="space-y-2.5">
                 <Label className="text-sm font-semibold text-slate-700 dark:text-neutral-300">
-                  Currency
+                  Moeda
                 </Label>
                 <CurrencySelect
                   value={currency}
@@ -115,7 +115,7 @@ export function SalarySection({
               </div>
               <div className="space-y-2.5">
                 <Label className="text-sm font-semibold text-slate-700 dark:text-neutral-300">
-                  Paid Every
+                  Pago a cada
                 </Label>
                 <Select
                   value={payFrequency}
@@ -143,23 +143,23 @@ export function SalarySection({
               <div className="grid grid-cols-2 gap-6 pt-2">
                 <div className="space-y-2.5">
                   <Label className="text-sm font-semibold text-slate-700 dark:text-neutral-300">
-                    Minimum Salary
+                    Salário mínimo
                   </Label>
                   <Input
                     value={salaryMin}
                     onChange={(e) => onSalaryMinChange(e.target.value)}
-                    placeholder="e.g. 50,000"
+                    placeholder="ex.: 3.000"
                     className="h-10! bg-gray-100 dark:bg-neutral-800 border border-slate-300 dark:border-neutral-600 shadow-none rounded-lg text-slate-900 dark:text-neutral-100 placeholder:text-slate-400 dark:placeholder:text-neutral-500 focus-visible:ring-0"
                   />
                 </div>
                 <div className="space-y-2.5">
                   <Label className="text-sm font-semibold text-slate-700 dark:text-neutral-300">
-                    Maximum Salary
+                    Salário máximo
                   </Label>
                   <Input
                     value={salaryMax}
                     onChange={(e) => onSalaryMaxChange(e.target.value)}
-                    placeholder="e.g. 80,000"
+                    placeholder="ex.: 5.000"
                     className="h-10! bg-gray-100 dark:bg-neutral-800 border border-slate-300 dark:border-neutral-600 shadow-none rounded-lg text-slate-900 dark:text-neutral-100 placeholder:text-slate-400 dark:placeholder:text-neutral-500 focus-visible:ring-0"
                   />
                 </div>
@@ -167,12 +167,12 @@ export function SalarySection({
             ) : (
               <div className="space-y-2.5 pt-2">
                 <Label className="text-sm font-semibold text-slate-700 dark:text-neutral-300">
-                  Enter Fixed Salary
+                  Informe o salário fixo
                 </Label>
                 <Input
                   value={salaryFixed}
                   onChange={(e) => onSalaryFixedChange(e.target.value)}
-                  placeholder="e.g. 75,000"
+                  placeholder="ex.: 4.000"
                   className="h-10! bg-gray-100 dark:bg-neutral-800 border border-slate-300 dark:border-neutral-600 shadow-none rounded-lg text-slate-900 dark:text-neutral-100 placeholder:text-slate-400 dark:placeholder:text-neutral-500 focus-visible:ring-0"
                 />
               </div>

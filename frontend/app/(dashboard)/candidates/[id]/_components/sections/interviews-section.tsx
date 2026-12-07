@@ -23,7 +23,7 @@ function ScheduleButton({ onClick }: { onClick: () => void }) {
       className="h-9 gap-2 border-none bg-theme px-4 text-sm font-semibold text-white hover:bg-theme-hover"
     >
       <HugeiconsIcon icon={PlusSignIcon} className="size-4" strokeWidth={2.5} />
-      Schedule interview
+      Agendar entrevista
     </Button>
   );
 }
@@ -69,10 +69,10 @@ export function InterviewsSection({
       <div className="mb-6 flex flex-wrap items-center justify-between gap-3">
         <div>
           <h3 className="text-sm font-bold text-slate-900 dark:text-neutral-100">
-            Interview Log
+            Histórico de entrevistas
           </h3>
           <p className="mt-0.5 text-sm text-slate-500 dark:text-neutral-400">
-            Schedule and track interview outcomes
+            Agende e acompanhe os resultados das entrevistas
           </p>
         </div>
         {interviews.length > 0 && <ScheduleButton onClick={onSchedule} />}
@@ -87,10 +87,10 @@ export function InterviewsSection({
             />
           </div>
           <p className="text-sm font-semibold text-slate-700 dark:text-neutral-300">
-            No interviews yet
+            Nenhuma entrevista ainda
           </p>
           <p className="mx-auto mt-1 max-w-[320px] text-sm text-slate-500 dark:text-neutral-400">
-            Invite {candidate.firstName} to pick a time, or book one directly.
+            Convide {candidate.firstName} para escolher um horário ou agende diretamente.
           </p>
           <div className="mt-4 flex justify-center">
             <ScheduleButton onClick={onSchedule} />
@@ -98,8 +98,8 @@ export function InterviewsSection({
         </div>
       ) : (
         <div className="space-y-8">
-          {renderGroup("Upcoming", upcoming)}
-          {renderGroup("Past", past)}
+          {renderGroup("Próximas", upcoming)}
+          {renderGroup("Anteriores", past)}
         </div>
       )}
     </div>

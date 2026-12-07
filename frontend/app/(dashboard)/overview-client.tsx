@@ -49,7 +49,7 @@ export function OverviewClient() {
   );
 
   const { label: periodLabel, days } = periodOf(period);
-  const departmentName = departments.find((d) => String(d.id) === dept)?.name ?? "All departments";
+  const departmentName = departments.find((d) => String(d.id) === dept)?.name ?? "Todas as filiais";
 
   const handleExport = async () => {
     try {
@@ -60,7 +60,7 @@ export function OverviewClient() {
       URL.revokeObjectURL(url);
       setExportOpen(false);
     } catch (e) {
-      toast.error(e instanceof Error ? e.message : "Could not export the report");
+      toast.error(e instanceof Error ? e.message : "Não foi possível exportar o relatório");
     }
   };
 
@@ -81,10 +81,10 @@ export function OverviewClient() {
         {analytics.isError && !report ? (
           <div role="alert" className={`${cardCls} flex flex-wrap items-center justify-between gap-3 px-5 py-4`}>
             <p className="text-sm font-medium text-red-700 dark:text-red-400">
-              The overview could not be loaded.
+              Não foi possível carregar a visão geral.
             </p>
             <Button variant="cancel" className="h-8 px-3 text-sm" onClick={() => analytics.refetch()}>
-              Try again
+              Tentar novamente
             </Button>
           </div>
         ) : (
@@ -97,7 +97,7 @@ export function OverviewClient() {
               now={now}
             />
 
-            <KpiCards kpis={kpis} comparedWith={`the previous ${days} days`} isLoading={analytics.isPending} />
+            <KpiCards kpis={kpis} comparedWith={`os ${days} dias anteriores`} isLoading={analytics.isPending} />
 
             {/* Dim the charts while loading */}
             <div
@@ -105,14 +105,14 @@ export function OverviewClient() {
               className={`grid grid-cols-1 gap-4 lg:grid-cols-2 ${analytics.isPlaceholderData ? "opacity-60" : ""}`}
             >
               <Card
-                title="Applications and hires"
-                subtitle={`Applications received and offers accepted, ${periodLabel.toLowerCase()}`}
+                title="Candidaturas e contratações"
+                subtitle={`Candidaturas recebidas e propostas aceitas, ${periodLabel.toLowerCase()}`}
               >
                 <VolumeChart data={report?.candidateVolume ?? []} />
               </Card>
               <Card
-                title="Movement between stages"
-                subtitle={`Candidates who entered each stage, compared with the previous ${days} days`}
+                title="Movimentação entre etapas"
+                subtitle={`Candidatos que entraram em cada etapa, em comparação com os ${days} dias anteriores`}
               >
                 <PipelineChart data={report?.pipelineReport ?? []} />
               </Card>

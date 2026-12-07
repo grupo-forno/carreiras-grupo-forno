@@ -5,13 +5,13 @@ import logger from "../../utils/logger";
 import { getErrorCode, getErrorMessage} from "../../utils/error.utils";
 
 const optionSchema = z.object({
-  label: z.string().min(1, "Option label is required").max(500),
+  label: z.string().min(1, "Informe o texto da opção").max(500),
   isCorrect: z.boolean().default(false),
   position: z.number().int().positive(),
 });
 
 const baseQuestionSchema = z.object({
-  title: z.string().min(1, "Question title is required").max(500),
+  title: z.string().min(1, "Informe o título da pergunta").max(500),
   description: z.string().optional().nullable(),
   questionType: z.enum(["short_answer", "long_answer", "multiple_choice", "radio", "checkbox"]),
   points: z.number().positive().max(1000).default(1),
@@ -26,16 +26,16 @@ const questionSchema = baseQuestionSchema.refine(
     }
     return true;
   },
-  { message: "Choice questions must have at least 2 options" },
+  { message: "Perguntas de escolha precisam de ao menos 2 opções" },
 );
 
 const createAssessmentSchema = z.object({
-  title: z.string().min(1, "Title is required").max(255),
+  title: z.string().min(1, "Informe o título").max(255),
   description: z.string().optional().nullable(),
   timeLimit: z
     .number()
     .int()
-    .positive("Time limit must be a positive number of minutes"),
+    .positive("O limite de tempo deve ser um número positivo de minutos"),
   linkExpiryDays: z.number().int().min(1).max(90).optional(),
   createdBy: z.number().int().positive().optional(),
   questions: z.array(questionSchema).optional(),
@@ -54,7 +54,7 @@ const updateQuestionSchema = baseQuestionSchema.partial();
 async function getAssessmentOrFail(res: Response, id: number) {
   const assessment = await assessmentService.getById(id);
   if (!assessment) {
-    res.status(404).json({ error: "Assessment not found" });
+    res.status(404).json({ error: "Avaliação não encontrada" });
     return null;
   }
   return assessment;
@@ -66,7 +66,7 @@ export const getAllAssessments = async (req: Request, res: Response) => {
     res.status(200).json({ data: result });
   } catch (error) {
     logger.error(`Failed to fetch all assessments: ${getErrorMessage(error)}`);
-    res.status(500).json({ error: "Failed to fetch assessments" });
+    res.status(500).json({ error: "Não foi possível carregar as avaliações" });
   }
 };
 
@@ -75,20 +75,20 @@ export const getAssessmentById = async (req: Request, res: Response) => {
     const id = parseInt((req.params.id ?? "").toString());
 
     if (isNaN(id)) {
-      res.status(400).json({ error: "Invalid assessment ID" });
+      res.status(400).json({ error: "ID de avaliação inválido" });
       return;
     }
 
     const result = await assessmentService.getById(id);
     if (!result) {
-      res.status(404).json({ error: "Assessment not found" });
+      res.status(404).json({ error: "Avaliação não encontrada" });
       return;
     }
 
     res.status(200).json({ data: result });
   } catch (error) {
     logger.error(`Failed to fetch assessment id=${req.params.id}: ${getErrorMessage(error)}`);
-    res.status(500).json({ error: "Failed to fetch assessment" });
+    res.status(500).json({ error: "Não foi possível carregar a avaliação" });
   }
 };
 
@@ -102,7 +102,7 @@ export const createAssessment = async (req: Request, res: Response) => {
     if (!parsed.success) {
       logger.warn(`Assessment creation validation failed - user ${authenticatedUserId}: ${JSON.stringify(parsed.error.flatten().fieldErrors)}`);
       res.status(400).json({
-        error: "Validation failed",
+        error: "Dados inválidos",
         details: parsed.error.flatten().fieldErrors,
       });
       return;
@@ -110,7 +110,7 @@ export const createAssessment = async (req: Request, res: Response) => {
 
     const createdBy = parsed.data.createdBy ?? authenticatedUserId;
     if (!createdBy) {
-      res.status(401).json({ error: "Authentication required" });
+      res.status(401).json({ error: "É necessário entrar para continuar" });
       return;
     }
 
@@ -122,11 +122,11 @@ export const createAssessment = async (req: Request, res: Response) => {
     res.status(201).json({ data: result });
   } catch (error) {
     if (getErrorCode(error) === "23503") {
-      res.status(400).json({ error: "User not found" });
+      res.status(400).json({ error: "Usuário não encontrado" });
       return;
     }
     logger.error(`Failed to create assessment - user ${req.user?.id}: ${getErrorMessage(error)}`);
-    res.status(500).json({ error: "Failed to create assessment" });
+    res.status(500).json({ error: "Não foi possível criar a avaliação" });
   }
 };
 
@@ -134,14 +134,14 @@ export const updateAssessment = async (req: Request, res: Response) => {
   try {
     const id = parseInt((req.params.id ?? "").toString());
     if (isNaN(id)) {
-      res.status(400).json({ error: "Invalid assessment ID" });
+      res.status(400).json({ error: "ID de avaliação inválido" });
       return;
     }
 
     const parsed = updateAssessmentSchema.safeParse(req.body);
     if (!parsed.success) {
       res.status(400).json({
-        error: "Validation failed",
+        error: "Dados inválidos",
         details: parsed.error.flatten().fieldErrors,
       });
       return;
@@ -149,7 +149,7 @@ export const updateAssessment = async (req: Request, res: Response) => {
 
     const result = await assessmentService.update(id, parsed.data);
     if (!result) {
-      res.status(404).json({ error: "Assessment not found" });
+      res.status(404).json({ error: "Avaliação não encontrada" });
       return;
     }
 
@@ -157,7 +157,7 @@ export const updateAssessment = async (req: Request, res: Response) => {
     res.status(200).json({ data: result });
   } catch (error) {
     logger.error(`Failed to update assessment id=${req.params.id} - user ${req.user?.id}: ${getErrorMessage(error)}`);
-    res.status(500).json({ error: "Failed to update assessment" });
+    res.status(500).json({ error: "Não foi possível atualizar a avaliação" });
   }
 };
 
@@ -165,14 +165,14 @@ export const deleteAssessment = async (req: Request, res: Response) => {
   try {
     const id = parseInt((req.params.id ?? "").toString());
     if (isNaN(id)) {
-      res.status(400).json({ error: "Invalid assessment ID" });
+      res.status(400).json({ error: "ID de avaliação inválido" });
       return;
     }
 
     logger.warn(`Assessment deletion requested: id=${id} by user ${req.user?.id}`);
     const result = await assessmentService.delete(id);
     if (!result) {
-      res.status(404).json({ error: "Assessment not found" });
+      res.status(404).json({ error: "Avaliação não encontrada" });
       return;
     }
 
@@ -180,7 +180,7 @@ export const deleteAssessment = async (req: Request, res: Response) => {
     res.status(200).json({ data: result });
   } catch (error) {
     logger.error(`Failed to delete assessment id=${req.params.id} - user ${req.user?.id}: ${getErrorMessage(error)}`);
-    res.status(500).json({ error: "Failed to delete assessment" });
+    res.status(500).json({ error: "Não foi possível excluir a avaliação" });
   }
 };
 
@@ -189,7 +189,7 @@ export const createQuestion = async (req: Request, res: Response) => {
     const assessmentId = parseInt((req.params.id ?? "").toString());
 
     if (isNaN(assessmentId)) {
-      res.status(400).json({ error: "Invalid assessment ID" });
+      res.status(400).json({ error: "ID de avaliação inválido" });
       return;
     }
 
@@ -199,7 +199,7 @@ export const createQuestion = async (req: Request, res: Response) => {
     const parsed = createQuestionSchema.safeParse(req.body);
     if (!parsed.success) {
       res.status(400).json({
-        error: "Validation failed",
+        error: "Dados inválidos",
         details: parsed.error.flatten().fieldErrors,
       });
       return;
@@ -213,7 +213,7 @@ export const createQuestion = async (req: Request, res: Response) => {
     res.status(201).json({ data: result });
   } catch (error) {
     logger.error(`Failed to create question for assessment id=${req.params.id} - user ${req.user?.id}: ${getErrorMessage(error)}`);
-    res.status(500).json({ error: "Failed to create question" });
+    res.status(500).json({ error: "Não foi possível criar a pergunta" });
   }
 };
 
@@ -223,7 +223,7 @@ export const updateQuestion = async (req: Request, res: Response) => {
     const questionId = parseInt((req.params.questionId ?? "").toString());
 
     if (isNaN(assessmentId) || isNaN(questionId)) {
-      res.status(400).json({ error: "Invalid ID" });
+      res.status(400).json({ error: "ID inválido" });
       return;
     }
 
@@ -233,7 +233,7 @@ export const updateQuestion = async (req: Request, res: Response) => {
     const parsed = updateQuestionSchema.safeParse(req.body);
     if (!parsed.success) {
       res.status(400).json({
-        error: "Validation failed",
+        error: "Dados inválidos",
         details: parsed.error.flatten().fieldErrors,
       });
       return;
@@ -244,7 +244,7 @@ export const updateQuestion = async (req: Request, res: Response) => {
       parsed.data,
     );
     if (!result) {
-      res.status(404).json({ error: "Question not found" });
+      res.status(404).json({ error: "Pergunta não encontrada" });
       return;
     }
 
@@ -252,7 +252,7 @@ export const updateQuestion = async (req: Request, res: Response) => {
     res.status(200).json({ data: result });
   } catch (error) {
     logger.error(`Failed to update question id=${req.params.questionId} for assessment id=${req.params.id} - user ${req.user?.id}: ${getErrorMessage(error)}`);
-    res.status(500).json({ error: "Failed to update question" });
+    res.status(500).json({ error: "Não foi possível atualizar a pergunta" });
   }
 };
 
@@ -261,7 +261,7 @@ export const deleteQuestion = async (req: Request, res: Response) => {
     const assessmentId = parseInt((req.params.id ?? "").toString());
     const questionId = parseInt((req.params.questionId ?? "").toString());
     if (isNaN(assessmentId) || isNaN(questionId)) {
-      res.status(400).json({ error: "Invalid ID" });
+      res.status(400).json({ error: "ID inválido" });
       return;
     }
 
@@ -271,7 +271,7 @@ export const deleteQuestion = async (req: Request, res: Response) => {
     logger.warn(`Assessment question deletion requested: id=${questionId}, assessmentId=${assessmentId} by user ${req.user?.id}`);
     const result = await assessmentService.deleteQuestion(questionId);
     if (!result) {
-      res.status(404).json({ error: "Question not found" });
+      res.status(404).json({ error: "Pergunta não encontrada" });
       return;
     }
 
@@ -279,6 +279,6 @@ export const deleteQuestion = async (req: Request, res: Response) => {
     res.status(200).json({ data: result });
   } catch (error) {
     logger.error(`Failed to delete question id=${req.params.questionId} for assessment id=${req.params.id} - user ${req.user?.id}: ${getErrorMessage(error)}`);
-    res.status(500).json({ error: "Failed to delete question" });
+    res.status(500).json({ error: "Não foi possível excluir a pergunta" });
   }
 };

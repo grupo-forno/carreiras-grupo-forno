@@ -40,7 +40,7 @@ export const getJobChatHistory = async (req: Request, res: Response) => {
     });
   } catch (error) {
     logger.error(`Error fetching job chat history: ${getErrorMessage(error)}`);
-    res.status(500).json({ error: "Failed to fetch job chat history" });
+    res.status(500).json({ error: "Não foi possível carregar o histórico de conversa da vaga" });
   }
 };
 
@@ -79,6 +79,6 @@ export const getCandidateChatHistory = async (req: Request, res: Response) => {
     });
   } catch (error) {
     logger.error(`Error fetching candidate chat history: ${getErrorMessage(error)}`);
-    res.status(500).json({ error: "Failed to fetch candidate chat history" });
+    res.status(500).json({ error: "Não foi possível carregar o histórico de conversa do candidato" });
   }
 };

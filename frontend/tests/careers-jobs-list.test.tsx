@@ -69,43 +69,43 @@ describe("CareersJobsList with a few roles", () => {
     render(<CareersJobsList jobs={small} brand={brand} />);
     const link = screen.getByRole("link", { name: /Software Engineering Intern/ });
     expect(link.getAttribute("href")).toBe("/careers/3");
-    for (const text of ["Internship", "Colombo, Sri Lanka", "Posted today"]) {
+    for (const text of ["Estágio", "Colombo, Sri Lanka", "Publicada hoje"]) {
       expect(within(link).getByText(text)).toBeTruthy();
     }
     const other = screen.getByRole("link", { name: /Senior QA Engineer/ });
-    expect(within(other).getByText("Full-time")).toBeTruthy();
-    expect(within(other).getByText("Posted 1 week ago")).toBeTruthy();
+    expect(within(other).getByText("Tempo integral")).toBeTruthy();
+    expect(within(other).getByText("Publicada há 1 semana")).toBeTruthy();
   });
 
   it("lists the newest first and says how many there are", () => {
     render(<CareersJobsList jobs={small} brand={brand} />);
     const titles = screen.getAllByRole("heading", { level: 3 }).map((h) => h.textContent);
     expect(titles).toEqual(["Software Engineering Intern", "Senior QA Engineer"]);
-    expect(screen.getByRole("heading", { level: 2, name: "Open roles" })).toBeTruthy();
+    expect(screen.getByRole("heading", { level: 2, name: "Vagas abertas" })).toBeTruthy();
     expect(screen.getByText("2")).toBeTruthy();
   });
 
   it("always has search, however few roles there are", () => {
     render(<CareersJobsList jobs={[small[0]]} brand={brand} />);
-    expect(screen.getByRole("textbox", { name: "Search roles" })).toBeTruthy();
+    expect(screen.getByRole("textbox", { name: "Buscar vagas" })).toBeTruthy();
     expect(screen.queryByRole("combobox")).toBeNull();
   });
 
   it("offers a filter only where there is a real choice", () => {
     render(<CareersJobsList jobs={oneDepartment} brand={brand} />);
     // All the roles are in Engineering, so a department filter would do nothing.
-    expect(screen.queryByRole("combobox", { name: "Department" })).toBeNull();
+    expect(screen.queryByRole("combobox", { name: "Filial" })).toBeNull();
     expect(screen.queryByRole("heading", { name: /^Engineering/ })).toBeNull();
     // They differ in job type, so that filter is offered.
-    expect(screen.getByRole("combobox", { name: "Job type" }).textContent).toContain("All job types");
+    expect(screen.getByRole("combobox", { name: "Tipo de contrato" }).textContent).toContain("Todos os tipos");
   });
 
   it("filters by job type", async () => {
     render(<CareersJobsList jobs={oneDepartment} brand={brand} />);
-    await choose("Job type", "Internship");
+    await choose("Tipo de contrato", "Estágio");
     expect(screen.getByText("Software Engineering Intern")).toBeTruthy();
     expect(screen.queryByText("Senior QA Engineer")).toBeNull();
-    expect(screen.getByText(/1 of 5/)).toBeTruthy();
+    expect(screen.getByText(/1 de 5/)).toBeTruthy();
   });
 });
 
@@ -120,42 +120,42 @@ describe("CareersJobsList with many roles", () => {
 
   it("offers department, job type and location filters", () => {
     render(<CareersJobsList jobs={large} brand={brand} />);
-    for (const name of ["Department", "Job type", "Location"]) {
+    for (const name of ["Filial", "Tipo de contrato", "Localização"]) {
       expect(screen.getByRole("combobox", { name })).toBeTruthy();
     }
   });
 
   it("narrows with the search box and can be cleared", () => {
     render(<CareersJobsList jobs={large} brand={brand} />);
-    fireEvent.change(screen.getByRole("textbox", { name: "Search roles" }), { target: { value: "designer" } });
-    expect(screen.getByText(/2 of 5/)).toBeTruthy();
+    fireEvent.change(screen.getByRole("textbox", { name: "Buscar vagas" }), { target: { value: "designer" } });
+    expect(screen.getByText(/2 de 5/)).toBeTruthy();
     expect(screen.queryByText("Recruiter")).toBeNull();
     expect(screen.getByText("Product Designer")).toBeTruthy();
 
-    fireEvent.click(screen.getByRole("button", { name: "Clear filters" }));
+    fireEvent.click(screen.getByRole("button", { name: "Limpar filtros" }));
     expect(screen.getByText("5")).toBeTruthy();
     expect(screen.getByText("Recruiter")).toBeTruthy();
   });
 
   it("combines filters and clears them all at once", async () => {
     render(<CareersJobsList jobs={large} brand={brand} />);
-    await choose("Department", "Design");
-    await choose("Location", "Remote");
-    expect(screen.getByText(/1 of 5/)).toBeTruthy();
+    await choose("Filial", "Design");
+    await choose("Localização", "Remote");
+    expect(screen.getByText(/1 de 5/)).toBeTruthy();
     expect(screen.getByText("Product Designer")).toBeTruthy();
     expect(screen.queryByText("Brand Designer")).toBeNull();
 
-    fireEvent.click(screen.getByRole("button", { name: "Clear filters" }));
+    fireEvent.click(screen.getByRole("button", { name: "Limpar filtros" }));
     expect(screen.getByText("5")).toBeTruthy();
-    expect(screen.getByRole("combobox", { name: "Department" }).textContent).toContain("All departments");
-    expect(screen.getByRole("combobox", { name: "Location" }).textContent).toContain("All locations");
+    expect(screen.getByRole("combobox", { name: "Filial" }).textContent).toContain("Todas as filiais");
+    expect(screen.getByRole("combobox", { name: "Localização" }).textContent).toContain("Todas as localizações");
   });
 
   it("says so when nothing matches", () => {
     render(<CareersJobsList jobs={large} brand={brand} />);
-    fireEvent.change(screen.getByRole("textbox", { name: "Search roles" }), { target: { value: "astronaut" } });
-    expect(screen.getByText("No roles match your search.")).toBeTruthy();
-    expect(screen.getByText(/0 of 5/)).toBeTruthy();
+    fireEvent.change(screen.getByRole("textbox", { name: "Buscar vagas" }), { target: { value: "astronaut" } });
+    expect(screen.getByText("Nenhuma vaga encontrada para sua busca.")).toBeTruthy();
+    expect(screen.getByText(/0 de 5/)).toBeTruthy();
   });
 });
 
@@ -165,9 +165,9 @@ describe("header", () => {
     const header = screen.getByRole("banner");
     // Beside the name, which says the same, so screen readers skip it
     expect(header.querySelector("img")?.getAttribute("src")).toBe(brand.logoUrl);
-    expect(within(header).getByRole("heading", { level: 1, name: "Careers at Acme" })).toBeTruthy();
+    expect(within(header).getByRole("heading", { level: 1, name: "Trabalhe na Acme" })).toBeTruthy();
     expect(within(header).getByText(/We build tools for hiring teams/)).toBeTruthy();
-    const site = within(header).getByRole("link", { name: /Visit website/ });
+    const site = within(header).getByRole("link", { name: /Visitar site/ });
     expect(site.getAttribute("href")).toBe("https://acme.example");
     expect(site.getAttribute("rel")).toContain("noopener");
   });
@@ -181,66 +181,66 @@ describe("header", () => {
     const description = `${"word ".repeat(80)}the end`;
     render(<CareersJobsList jobs={small} brand={{ ...brand, description }} />);
     expect(screen.queryByText(/the end/)).toBeNull();
-    fireEvent.click(screen.getByRole("button", { name: "See more" }));
+    fireEvent.click(screen.getByRole("button", { name: "Ver mais" }));
     expect(screen.getByText(/the end/)).toBeTruthy();
-    fireEvent.click(screen.getByRole("button", { name: "See less" }));
+    fireEvent.click(screen.getByRole("button", { name: "Ver menos" }));
     expect(screen.queryByText(/the end/)).toBeNull();
   });
 
   it("has no see more when the description fits", () => {
     render(<CareersJobsList jobs={small} brand={brand} />);
-    expect(screen.queryByRole("button", { name: "See more" })).toBeNull();
+    expect(screen.queryByRole("button", { name: "Ver mais" })).toBeNull();
   });
 
   it("leaves out the logo, description and website when there are none", () => {
     render(
       <CareersJobsList jobs={small} brand={{ name: "Acme", logoUrl: null, description: null, website: null }} />,
     );
-    expect(screen.getByRole("heading", { level: 1, name: "Careers at Acme" })).toBeTruthy();
+    expect(screen.getByRole("heading", { level: 1, name: "Trabalhe na Acme" })).toBeTruthy();
     expect(screen.queryByRole("img")).toBeNull();
     expect(screen.getByRole("banner").querySelector("p")).toBeNull();
     expect(screen.getByRole("banner").querySelector("img")).toBeNull();
-    expect(screen.queryByRole("link", { name: /Visit website/ })).toBeNull();
+    expect(screen.queryByRole("link", { name: /Visitar site/ })).toBeNull();
   });
 
   it("never links a website that is not http(s)", () => {
     render(<CareersJobsList jobs={small} brand={{ ...brand, website: "javascript:alert(1)" }} />);
-    expect(screen.queryByRole("link", { name: /Visit website/ })).toBeNull();
+    expect(screen.queryByRole("link", { name: /Visitar site/ })).toBeNull();
   });
 
   it("falls back to a plain title with no company", () => {
     render(<CareersJobsList jobs={small} brand={null} />);
-    expect(screen.getByRole("heading", { level: 1, name: "Careers" })).toBeTruthy();
+    expect(screen.getByRole("heading", { level: 1, name: "Trabalhe conosco" })).toBeTruthy();
     expect(screen.queryByRole("img")).toBeNull();
   });
 
   it("puts the search and the filters on one row below it", () => {
     render(<CareersJobsList jobs={large} brand={brand} />);
-    const row = screen.getByRole("textbox", { name: "Search roles" }).parentElement!.parentElement!;
+    const row = screen.getByRole("textbox", { name: "Buscar vagas" }).parentElement!.parentElement!;
     expect(row.className).toContain("flex-wrap");
-    expect(within(row).getByRole("combobox", { name: "Job type" })).toBeTruthy();
+    expect(within(row).getByRole("combobox", { name: "Tipo de contrato" })).toBeTruthy();
   });
 });
 
 describe("search field", () => {
   it("keeps the icon above the field, which briefly transforms while pressed and would hide it", () => {
     render(<CareersJobsList jobs={large} brand={brand} />);
-    const icon = screen.getByRole("textbox", { name: "Search roles" }).parentElement!.querySelector("svg");
+    const icon = screen.getByRole("textbox", { name: "Buscar vagas" }).parentElement!.querySelector("svg");
     expect(icon?.getAttribute("class")).toContain("z-10");
     expect(icon?.getAttribute("class")).toContain("pointer-events-none");
   });
 
   it("shows focus in both themes, since the dark border would otherwise win", () => {
     render(<CareersJobsList jobs={large} brand={brand} />);
-    const { className } = screen.getByRole("textbox", { name: "Search roles" });
+    const { className } = screen.getByRole("textbox", { name: "Buscar vagas" });
     expect(className).toContain("focus-visible:border-neutral-900");
     expect(className).toContain("dark:focus-visible:border-neutral-300");
   });
 
   it("is the same height as the dropdowns", () => {
     render(<CareersJobsList jobs={large} brand={brand} />);
-    expect(screen.getByRole("textbox", { name: "Search roles" }).className).toContain("h-12!");
-    expect(screen.getByRole("combobox", { name: "Job type" }).className).toContain("h-12!");
+    expect(screen.getByRole("textbox", { name: "Buscar vagas" }).className).toContain("h-12!");
+    expect(screen.getByRole("combobox", { name: "Tipo de contrato" }).className).toContain("h-12!");
   });
 });
 
@@ -267,7 +267,7 @@ describe("cards", () => {
 
   it("has no Apply button, since the role's page is where people apply", () => {
     render(<CareersJobsList jobs={small} brand={brand} />);
-    expect(screen.queryByText("Apply")).toBeNull();
+    expect(screen.queryByText("Candidatar-se")).toBeNull();
   });
 });
 

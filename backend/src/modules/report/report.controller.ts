@@ -25,7 +25,7 @@ export const getReportsAnalytics = async (req: Request, res: Response) => {
     const parsed = reportQuerySchema.safeParse(req.query);
     if (!parsed.success) {
       res.status(400).json({
-        error: "Validation failed",
+        error: "Dados inválidos",
         details: parsed.error.flatten().fieldErrors,
       });
       return;
@@ -38,7 +38,7 @@ export const getReportsAnalytics = async (req: Request, res: Response) => {
     res.status(200).json({ data: result });
   } catch (error) {
     logger.error(`Failed to fetch analytics report: ${getErrorMessage(error)}`);
-    res.status(500).json({ error: "Failed to fetch analytics report" });
+    res.status(500).json({ error: "Não foi possível carregar o relatório" });
   }
 };
 
@@ -47,7 +47,7 @@ export const exportReportsAnalytics = async (req: Request, res: Response) => {
     const parsed = exportQuerySchema.safeParse(req.query);
     if (!parsed.success) {
       res.status(400).json({
-        error: "Validation failed",
+        error: "Dados inválidos",
         details: parsed.error.flatten().fieldErrors,
       });
       return;
@@ -68,7 +68,7 @@ export const exportReportsAnalytics = async (req: Request, res: Response) => {
     res.status(200).json({ data: result });
   } catch (error) {
     logger.error(`Failed to export analytics report - user ${req.user?.id}: ${getErrorMessage(error)}`);
-    res.status(500).json({ error: "Failed to export analytics report" });
+    res.status(500).json({ error: "Não foi possível exportar o relatório" });
   }
 };
 
@@ -79,7 +79,7 @@ export const getAttention = async (req: Request, res: Response) => {
       .safeParse(req.query);
     if (!parsed.success) {
       res.status(400).json({
-        error: "Validation failed",
+        error: "Dados inválidos",
         details: parsed.error.flatten().fieldErrors,
       });
       return;
@@ -88,6 +88,6 @@ export const getAttention = async (req: Request, res: Response) => {
     res.status(200).json({ data: result });
   } catch (error) {
     logger.error(`Failed to fetch overview attention items: ${getErrorMessage(error)}`);
-    res.status(500).json({ error: "Failed to fetch what needs attention" });
+    res.status(500).json({ error: "Não foi possível carregar os itens que precisam de atenção" });
   }
 };

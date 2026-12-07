@@ -66,7 +66,7 @@ export function emailButton(href: string, label: string): string {
 /** The plain link under a button, for clients that block buttons. */
 export function emailLinkFallback(href: string): string {
   const safe = escapeHtml(href);
-  return `<p style="margin:0 0 16px;font-size:13px;line-height:1.5;color:${MUTED};word-break:break-all">Or open this link: <a href="${safe}" style="color:${EMAIL_BRAND_COLOR}">${safe}</a></p>`;
+  return `<p style="margin:0 0 16px;font-size:13px;line-height:1.5;color:${MUTED};word-break:break-all">Ou abra este link: <a href="${safe}" style="color:${EMAIL_BRAND_COLOR}">${safe}</a></p>`;
 }
 
 export interface EmailLayoutInput {
@@ -100,8 +100,8 @@ export function renderEmailLayout({ companyName, heading, subtitle, bodyHtml }: 
     `<div style="${TEXT}">${bodyHtml}</div>`,
     "</td></tr>",
     `<tr><td style="padding:20px 4px 0;font-size:12px;line-height:1.6;color:${MUTED}">`,
-    `This email was sent by ${company} about your application.<br>`,
-    `<span style="color:#9ca3af">Sent with <a href="https://openats.dev" style="color:#9ca3af;text-decoration:underline">OpenATS</a></span>`,
+    `Este e-mail foi enviado por ${company} sobre a sua candidatura.<br>`,
+    `<span style="color:#9ca3af">Enviado com <a href="https://openats.dev" style="color:#9ca3af;text-decoration:underline">OpenATS</a></span>`,
     "</td></tr>",
     "</table>",
     "</div>",

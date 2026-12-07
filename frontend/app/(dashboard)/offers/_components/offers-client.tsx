@@ -54,9 +54,9 @@ export default function OffersPageClient() {
       if (ids.length === 0) return false;
       try {
         await bulkDeleteMutation.mutateAsync(ids);
-        toast.success(`Deleted ${ids.length} ${ids.length === 1 ? "offer" : "offers"}`);
+        toast.success(`${ids.length} ${ids.length === 1 ? "proposta excluída" : "propostas excluídas"}`);
       } catch (error) {
-        toast.error(error instanceof Error ? error.message : "Failed to delete the offers");
+        toast.error(error instanceof Error ? error.message : "Não foi possível excluir as propostas");
         return false;
       }
     },
@@ -67,10 +67,10 @@ export default function OffersPageClient() {
     if (!deleteTarget) return;
     deleteMutation.mutate(deleteTarget.id, {
       onSuccess: () => {
-        toast.success("Offer deleted");
+        toast.success("Proposta excluída");
         setDeleteTarget(null);
       },
-      onError: (error) => toast.error(error.message || "Failed to delete the offer"),
+      onError: (error) => toast.error(error.message || "Não foi possível excluir a proposta"),
     });
   }, [deleteTarget, deleteMutation]);
 
@@ -97,7 +97,7 @@ export default function OffersPageClient() {
     <div className="flex flex-1 flex-col min-h-0 bg-white dark:bg-neutral-950">
       <div className="flex-shrink-0 px-6 pt-4 pb-3 flex items-center justify-between">
         <h1 className="text-2xl font-medium text-slate-900 dark:text-neutral-100 leading-none">
-          Manage Offers
+          Gerenciar propostas
         </h1>
       </div>
 

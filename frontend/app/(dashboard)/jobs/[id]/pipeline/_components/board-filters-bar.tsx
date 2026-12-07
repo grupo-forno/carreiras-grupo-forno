@@ -68,8 +68,8 @@ export function BoardFiltersBar({ filters, stages, onChange, onClear }: BoardFil
   const shownStages = filters.stageIds.length;
   const stagesLabel =
     shownStages === 0 || shownStages === stages.length
-      ? "All stages"
-      : `${shownStages} of ${stages.length} stages`;
+      ? "Todas as etapas"
+      : `${shownStages} de ${stages.length} etapas`;
 
   const toggleStage = (id: number, on: boolean) => {
     const next = on ? [...filters.stageIds, id] : filters.stageIds.filter((s) => s !== id);
@@ -81,7 +81,7 @@ export function BoardFiltersBar({ filters, stages, onChange, onClear }: BoardFil
     <div className="flex shrink-0 flex-wrap items-center gap-2 border-b border-slate-300 bg-white px-4 py-2.5 sm:px-6 dark:border-neutral-700 dark:bg-neutral-950">
       <DropdownMenu>
         <DropdownMenuTrigger
-          aria-label="Stages shown"
+          aria-label="Etapas exibidas"
           className={`${triggerCls} inline-flex items-center justify-between outline-none`}
         >
           {stagesLabel}
@@ -117,13 +117,13 @@ export function BoardFiltersBar({ filters, stages, onChange, onClear }: BoardFil
         onChange={(status) => onChange({ status })}
       />
       <FilterSelect
-        label="Applied"
+        label="Candidatura"
         value={filters.applied}
         options={APPLIED_OPTIONS}
         onChange={(applied) => onChange({ applied })}
       />
       <FilterSelect
-        label="Time in stage"
+        label="Tempo na etapa"
         value={filters.inStage}
         options={IN_STAGE_OPTIONS}
         onChange={(inStage) => onChange({ inStage })}
@@ -136,7 +136,7 @@ export function BoardFiltersBar({ filters, stages, onChange, onClear }: BoardFil
           onClick={onClear}
           className="h-9 cursor-pointer px-3 text-sm text-slate-700 hover:bg-slate-100 dark:text-neutral-300 dark:hover:bg-neutral-800"
         >
-          Clear filters ({count})
+          Limpar filtros ({count})
         </Button>
       )}
     </div>

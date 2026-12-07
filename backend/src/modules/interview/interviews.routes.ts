@@ -46,14 +46,14 @@ router.get("/candidates/:candidateId/interviews", requireCandidateView(), async 
   try {
     const candidateId = parseInt((req.params.candidateId ?? "").toString());
     if (isNaN(candidateId)) {
-      res.status(400).json({ error: "Invalid candidate ID" });
+      res.status(400).json({ error: "ID de candidato inválido" });
       return;
     }
     const interviews = await interviewService.getByCandidate(candidateId);
     res.status(200).json({ data: interviews });
   } catch (error) {
     logger.error(`Failed to fetch interviews: ${getErrorMessage(error)}`);
-    res.status(500).json({ error: "Failed to fetch interviews" });
+    res.status(500).json({ error: "Não foi possível carregar as entrevistas" });
   }
 });
 
@@ -73,7 +73,7 @@ router.get("/interviews", async (req, res) => {
     res.status(200).json({ data: interviews });
   } catch (error) {
     logger.error(`Failed to list interviews: ${getErrorMessage(error)}`);
-    res.status(500).json({ error: "Failed to list interviews" });
+    res.status(500).json({ error: "Não foi possível listar as entrevistas" });
   }
 });
 
@@ -93,7 +93,7 @@ router.get("/interviews/allocated-slots", requireManager, async (req, res) => {
     res.status(200).json({ data });
   } catch (error) {
     logger.error(`Failed to list allocated slots: ${getErrorMessage(error)}`);
-    res.status(500).json({ error: "Failed to list allocated slots" });
+    res.status(500).json({ error: "Não foi possível listar os horários ocupados" });
   }
 });
 
@@ -101,20 +101,20 @@ router.patch("/interviews/:id", requireManager, requireInterviewView(), async (r
   try {
     const id = parseInt((req.params.id ?? "").toString());
     if (isNaN(id)) {
-      res.status(400).json({ error: "Invalid interview ID" });
+      res.status(400).json({ error: "ID de entrevista inválido" });
       return;
     }
     const parsed = updateInterviewSchema.safeParse(req.body);
     if (!parsed.success) {
       res.status(400).json({
-        error: "Validation failed",
+        error: "Dados inválidos",
         details: parsed.error.flatten().fieldErrors,
       });
       return;
     }
     const interview = await interviewService.update(id, parsed.data);
     if (!interview) {
-      res.status(404).json({ error: "Interview not found" });
+      res.status(404).json({ error: "Entrevista não encontrada" });
       return;
     }
     socketService.notifyInterviewChanged({
@@ -128,7 +128,7 @@ router.patch("/interviews/:id", requireManager, requireInterviewView(), async (r
       return;
     }
     logger.error(`Failed to update interview ${req.params.id}: ${getErrorMessage(error)}`);
-    res.status(400).json({ error: safeErrorMessage(error, "Failed to update interview") });
+    res.status(400).json({ error: safeErrorMessage(error, "Não foi possível atualizar a entrevista") });
   }
 });
 
@@ -161,7 +161,7 @@ const scheduleSchema = z
       ctx.addIssue({
         code: z.ZodIssueCode.custom,
         path: ["timeSlots"],
-        message: "Add at least one time slot, or set the time yourself",
+        message: "Adicione ao menos um horário ou defina o horário você mesmo",
       });
     }
     if (
@@ -182,14 +182,14 @@ router.post("/candidates/:id/schedule", requireManager, requireCandidateView("id
   try {
     const candidateId = parseInt((req.params.id ?? "").toString());
     if (isNaN(candidateId)) {
-      res.status(400).json({ error: "Invalid candidate ID" });
+      res.status(400).json({ error: "ID de candidato inválido" });
       return;
     }
 
     const parsed = scheduleSchema.safeParse(req.body);
     if (!parsed.success) {
       res.status(400).json({
-        error: "Validation failed",
+        error: "Dados inválidos",
         details: parsed.error.flatten().fieldErrors,
       });
       return;
@@ -210,7 +210,7 @@ router.post("/candidates/:id/schedule", requireManager, requireCandidateView("id
       .where(eq(candidates.id, candidateId));
 
     if (!candidate) {
-      res.status(404).json({ error: "Candidate not found" });
+      res.status(404).json({ error: "Candidato não encontrado" });
       return;
     }
 
@@ -220,7 +220,7 @@ router.post("/candidates/:id/schedule", requireManager, requireCandidateView("id
       );
       if (!accessToken) {
         res.status(422).json({
-          error: "Selected interviewer has not connected this meeting provider",
+          error: "O entrevistador escolhido não conectou este serviço de reunião",
         });
         return;
       }
@@ -257,7 +257,7 @@ router.post("/candidates/:id/schedule", requireManager, requireCandidateView("id
       })
       .returning();
 
-    if (!interview) throw new Error("Failed to create interview");
+    if (!interview) throw new Error("Não foi possível criar a entrevista");
 
     socketService.notifyInterviewChanged({
       interviewId: interview.id,
@@ -310,7 +310,7 @@ router.post("/candidates/:id/schedule", requireManager, requireCandidateView("id
       return;
     }
     logger.error(`Schedule interview failed: ${getErrorMessage(error)}`);
-    res.status(400).json({ error: safeErrorMessage(error, "Failed to schedule the interview") });
+    res.status(400).json({ error: safeErrorMessage(error, "Não foi possível agendar a entrevista") });
   }
 });
 
@@ -318,12 +318,12 @@ router.delete("/interviews/:id", requireManager, requireInterviewView(), async (
   try {
     const id = parseInt((req.params.id ?? "").toString());
     if (isNaN(id)) {
-      res.status(400).json({ error: "Invalid ID" });
+      res.status(400).json({ error: "ID inválido" });
       return;
     }
     const deleted = await interviewService.delete(id);
     if (!deleted) {
-      res.status(404).json({ error: "Not found" });
+      res.status(404).json({ error: "Não encontrado" });
       return;
     }
     socketService.notifyInterviewChanged({
@@ -333,7 +333,7 @@ router.delete("/interviews/:id", requireManager, requireInterviewView(), async (
     res.status(200).json({ data: deleted });
   } catch (error) {
     logger.error(`Failed to delete interview ${req.params.id}: ${getErrorMessage(error)}`);
-    res.status(500).json({ error: safeErrorMessage(error, "Failed to delete the interview") });
+    res.status(500).json({ error: safeErrorMessage(error, "Não foi possível excluir a entrevista") });
   }
 });
 
@@ -360,13 +360,13 @@ router.post("/interviews/:id/feedback", requireInterviewView(), async (req, res)
   try {
     const interviewId = parseInt((req.params.id ?? "").toString());
     if (isNaN(interviewId)) {
-      res.status(400).json({ error: "Invalid interview ID" });
+      res.status(400).json({ error: "ID de entrevista inválido" });
       return;
     }
     const parsed = feedbackSchema.safeParse(req.body);
     if (!parsed.success) {
       res.status(400).json({
-        error: "Validation failed",
+        error: "Dados inválidos",
         details: parsed.error.flatten().fieldErrors,
       });
       return;
@@ -376,7 +376,7 @@ router.post("/interviews/:id/feedback", requireInterviewView(), async (req, res)
       content: parsed.data.content.trim(),
     });
     if (!feedback) {
-      res.status(404).json({ error: "Interview not found" });
+      res.status(404).json({ error: "Entrevista não encontrada" });
       return;
     }
     const [interview] = await db
@@ -396,7 +396,7 @@ router.post("/interviews/:id/feedback", requireInterviewView(), async (req, res)
       return;
     }
     logger.error(`Failed to add interview feedback: ${getErrorMessage(error)}`);
-    res.status(500).json({ error: safeErrorMessage(error, "Failed to add feedback") });
+    res.status(500).json({ error: safeErrorMessage(error, "Não foi possível adicionar o comentário") });
   }
 });
 
@@ -404,14 +404,14 @@ router.get("/interviews/:id/feedback", requireInterviewView(), async (req, res) 
   try {
     const interviewId = parseInt((req.params.id ?? "").toString());
     if (isNaN(interviewId)) {
-      res.status(400).json({ error: "Invalid interview ID" });
+      res.status(400).json({ error: "ID de entrevista inválido" });
       return;
     }
     const { data, meta } = await interviewService.getFeedback(interviewId, req.user);
     res.status(200).json({ data, meta });
   } catch (error) {
     logger.error(`Failed to fetch feedback: ${getErrorMessage(error)}`);
-    res.status(500).json({ error: "Failed to fetch feedback" });
+    res.status(500).json({ error: "Não foi possível carregar os comentários" });
   }
 });
 
@@ -419,12 +419,12 @@ router.delete("/interviews/:id/feedback/:feedbackId", requireManager, requireInt
   try {
     const feedbackId = parseInt((req.params.feedbackId ?? "").toString());
     if (isNaN(feedbackId)) {
-      res.status(400).json({ error: "Invalid feedback ID" });
+      res.status(400).json({ error: "ID de comentário inválido" });
       return;
     }
     const deleted = await interviewService.deleteFeedback(feedbackId);
     if (!deleted) {
-      res.status(404).json({ error: "Feedback not found" });
+      res.status(404).json({ error: "Comentário não encontrado" });
       return;
     }
     const [interview] = await db
@@ -440,7 +440,7 @@ router.delete("/interviews/:id/feedback/:feedbackId", requireManager, requireInt
     res.status(200).json({ data: deleted });
   } catch (error) {
     logger.error(`Failed to delete interview ${req.params.id}: ${getErrorMessage(error)}`);
-    res.status(500).json({ error: safeErrorMessage(error, "Failed to delete the interview") });
+    res.status(500).json({ error: safeErrorMessage(error, "Não foi possível excluir a entrevista") });
   }
 });
 

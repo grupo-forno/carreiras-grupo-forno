@@ -52,17 +52,17 @@ function EditJob() {
 
     updateJob.mutate(buildUpdateJobPayload({ ...values, status }), {
       onSuccess: () => {
-        toast.success("Job updated");
+        toast.success("Vaga atualizada");
         router.push(`/jobs/${jobId}`);
       },
-      onError: (error) => toast.error(error.message || "Failed to update the job"),
+      onError: (error) => toast.error(error.message || "Não foi possível atualizar a vaga"),
     });
   };
 
   if (!Number.isFinite(jobId)) {
     return (
       <div className="flex flex-1 items-center justify-center text-slate-500">
-        Invalid job ID.
+        ID de vaga inválido.
       </div>
     );
   }
@@ -71,7 +71,7 @@ function EditJob() {
     <div className="flex flex-1 flex-col bg-white dark:bg-neutral-950">
       {isJobLoading ? (
         <div className="flex items-center gap-2 px-14 py-10 text-slate-500">
-          <Loader2 className="w-4 h-4 animate-spin" /> Loading job details...
+          <Loader2 className="w-4 h-4 animate-spin" /> Carregando dados da vaga...
         </div>
       ) : job && initialValues ? (
         <JobForm
@@ -84,9 +84,9 @@ function EditJob() {
           onCancel={() => router.push(`/jobs/${jobId}`)}
         />
       ) : (
-        <NotFoundState title="Job not found" description="It may have been deleted, or the link may be wrong.">
+        <NotFoundState title="Vaga não encontrada" description="Ela pode ter sido excluída ou o link pode estar incorreto.">
           <Button size="lg" render={<Link href="/jobs" />}>
-            Back to jobs
+            Voltar para vagas
           </Button>
         </NotFoundState>
       )}

@@ -83,18 +83,18 @@ export function CompanyForm({
   );
 
   const errors = {
-    name: values.name.trim() ? null : "Company name is required.",
+    name: values.name.trim() ? null : "O nome da empresa é obrigatório.",
     email: !values.email.trim()
-      ? "Contact email is required."
+      ? "O e-mail de contato é obrigatório."
       : EMAIL_RE.test(values.email.trim())
         ? null
-        : "Enter a valid email address.",
+        : "Informe um e-mail válido.",
   };
   const hasErrors = Boolean(errors.name || errors.email);
 
   const handleLogo = (file: File) => {
     if (file.size > LOGO_MAX_BYTES) {
-      toast.error("That image is larger than 10 MB.");
+      toast.error("Essa imagem é maior que 10 MB.");
       return;
     }
     const reader = new FileReader();
@@ -104,7 +104,7 @@ export function CompanyForm({
       onSuccess: (data) => set("logoUrl", data.url),
       onError: (err) => {
         setLogoPreview(null);
-        toast.error(err.message ?? "Logo upload failed");
+        toast.error(err.message ?? "Falha ao enviar o logotipo");
       },
     });
   };
@@ -133,9 +133,9 @@ export function CompanyForm({
         onSuccess: () => {
           setLogoPreview(null);
           setShowErrors(false);
-          toast.success(isNew ? "Company created" : "Changes saved");
+          toast.success(isNew ? "Empresa criada" : "Alterações salvas");
         },
-        onError: () => toast.error("Failed to save"),
+        onError: () => toast.error("Não foi possível salvar"),
       },
     );
   };
@@ -159,7 +159,7 @@ export function CompanyForm({
             {isDirty && !isNew && (
               <p className="flex items-center gap-2 text-sm text-slate-600 dark:text-neutral-400">
                 <span aria-hidden className="size-2 rounded-full bg-amber-500" />
-                Unsaved changes
+                Alterações não salvas
               </p>
             )}
             {!isNew && (
@@ -170,7 +170,7 @@ export function CompanyForm({
                 disabled={!isDirty || upsertCompany.isPending}
                 className="h-9 cursor-pointer px-4 text-sm disabled:cursor-not-allowed"
               >
-                Cancel
+                Cancelar
               </Button>
             )}
             <Button
@@ -180,7 +180,7 @@ export function CompanyForm({
               className="h-9 cursor-pointer gap-2 border-none bg-theme px-4 text-sm font-semibold text-white hover:bg-theme-hover disabled:cursor-not-allowed"
             >
               {upsertCompany.isPending && <Spinner className="size-3.5" />}
-              {upsertCompany.isPending ? "Saving" : isNew ? "Create company" : "Save changes"}
+              {upsertCompany.isPending ? "Salvando…" : isNew ? "Criar empresa" : "Salvar alterações"}
             </Button>
           </div>,
           actionsSlot,
@@ -188,15 +188,15 @@ export function CompanyForm({
 
       {readOnly && (
         <p className="mt-4 mb-4 rounded-md border border-amber-300 bg-amber-50 px-4 py-3 text-sm font-medium text-amber-800 dark:border-amber-800 dark:bg-amber-950/40 dark:text-amber-300">
-          Only a super admin can change the company settings. You can see them here.
+          Somente um administrador pode alterar as configurações da empresa. Você pode vê-las aqui.
         </p>
       )}
 
       {/* A disabled fieldset turns off every field inside it at once */}
       <fieldset disabled={readOnly} className="m-0 min-w-0 border-0 p-0">
       <SettingsSection
-        title="Company profile"
-        description="The name and logo candidates see on your careers page, job listings and emails."
+        title="Perfil da empresa"
+        description="O nome e o logotipo que os candidatos veem na sua página de vagas, nas listas de vagas e nos e-mails."
       >
         <div className="space-y-5">
           <LogoField
@@ -210,7 +210,7 @@ export function CompanyForm({
             }}
           />
           <FormField
-            label="Company name"
+            label="Nome da empresa"
             htmlFor="company-name"
             required
             error={showErrors ? errors.name : null}
@@ -219,17 +219,17 @@ export function CompanyForm({
               id="company-name"
               value={values.name}
               onChange={(e) => set("name", e.target.value)}
-              placeholder="Acme Inc."
+              placeholder="Ex.: Forno Paulista"
               className={inputCls}
             />
           </FormField>
         </div>
       </SettingsSection>
 
-      <SettingsSection title="Contact" description="Where candidates and your team can reach the company.">
+      <SettingsSection title="Contato" description="Onde os candidatos e a sua equipe podem falar com a empresa.">
         <div className="grid gap-5 sm:grid-cols-2">
           <FormField
-            label="Contact email"
+            label="E-mail de contato"
             htmlFor="company-email"
             required
             error={showErrors ? errors.email : null}
@@ -239,17 +239,17 @@ export function CompanyForm({
               type="email"
               value={values.email}
               onChange={(e) => set("email", e.target.value)}
-              placeholder="careers@acme.com"
+              placeholder="vagas@exemplo.com.br"
               className={inputCls}
             />
           </FormField>
-          <FormField label="Phone" htmlFor="company-phone">
+          <FormField label="Telefone" htmlFor="company-phone">
             <Input
               id="company-phone"
               type="tel"
               value={values.phone}
               onChange={(e) => set("phone", e.target.value)}
-              placeholder="+1 555 000 0000"
+              placeholder="(11) 90000-0000"
               className={inputCls}
             />
           </FormField>
@@ -258,16 +258,16 @@ export function CompanyForm({
               id="company-website"
               value={values.website}
               onChange={(e) => set("website", e.target.value)}
-              placeholder="https://acme.com"
+              placeholder="https://www.exemplo.com.br"
               className={inputCls}
             />
           </FormField>
-          <FormField label="Address" htmlFor="company-address">
+          <FormField label="Endereço" htmlFor="company-address">
             <Input
               id="company-address"
               value={values.address}
               onChange={(e) => set("address", e.target.value)}
-              placeholder="City, Country"
+              placeholder="Cidade, Estado"
               className={inputCls}
             />
           </FormField>
@@ -275,10 +275,10 @@ export function CompanyForm({
       </SettingsSection>
 
       <SettingsSection
-        title="Time zone"
-        description="Interview times and other dates in emails to candidates are written in this time zone."
+        title="Fuso horário"
+        description="Os horários de entrevista e outras datas nos e-mails para candidatos são escritos neste fuso horário."
       >
-        <FormField label="Company time zone" htmlFor="company-time-zone">
+        <FormField label="Fuso horário da empresa" htmlFor="company-time-zone">
           <TimeZoneSelect
             id="company-time-zone"
             value={values.timeZone}
@@ -288,17 +288,17 @@ export function CompanyForm({
         </FormField>
       </SettingsSection>
 
-      <SettingsSection title="About" description="A short introduction candidates read on your careers page.">
+      <SettingsSection title="Sobre" description="Uma breve apresentação que os candidatos leem na sua página de vagas.">
         <FormField
-          label="Description"
+          label="Descrição"
           htmlFor="company-description"
-          hint={`${DESCRIPTION_MAX - values.description.length} characters left`}
+          hint={`${DESCRIPTION_MAX - values.description.length} caracteres restantes`}
         >
           <Textarea
             id="company-description"
             value={values.description}
             onChange={(e) => set("description", e.target.value.slice(0, DESCRIPTION_MAX))}
-            placeholder="What does your company do, and what is it like to work there?"
+            placeholder="O que a sua empresa faz e como é trabalhar nela?"
             rows={4}
             className="min-h-28 resize-y border-slate-300 bg-gray-100 text-sm shadow-none dark:border-neutral-600 dark:bg-neutral-800"
           />

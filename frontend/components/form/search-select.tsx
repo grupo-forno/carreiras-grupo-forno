@@ -32,7 +32,7 @@ export function SearchSelect({
   options,
   describe,
   searchPlaceholder,
-  emptyText = "Nothing matches that.",
+  emptyText = "Nada encontrado.",
   ariaLabel,
   compact = false,
   className,
@@ -145,7 +145,7 @@ export function SearchSelect({
           </CommandList>
           {matches.length > shown.length && (
             <p className="border-t border-slate-200 px-3 py-2 text-xs text-slate-500 dark:border-neutral-700 dark:text-neutral-400">
-              Showing {shown.length} of {matches.length}. Type to narrow the list.
+              Mostrando {shown.length} de {matches.length}. Digite para filtrar a lista.
             </p>
           )}
         </Command>

@@ -23,7 +23,7 @@ export class RejectionError extends Error {
 /** Builds the rejection email, or says why this template cannot be used for one. */
 async function prepareRejectionEmail(candidateId: number, templateId: number) {
   const [template] = await db.select().from(templates).where(eq(templates.id, templateId));
-  if (!template) throw new RejectionError("That email template no longer exists. Choose another.");
+  if (!template) throw new RejectionError("Esse modelo de e-mail não existe mais. Escolha outro.");
 
   const context = await variableService.getContextForCandidate(candidateId);
   const missing = templateEngineService.missingVariables(template.subject, template.bodyJson, context);
@@ -65,9 +65,9 @@ export const rejectionService = {
         .from(candidates)
         .where(eq(candidates.id, input.candidateId));
 
-      if (!candidate) throw new RejectionError("Candidate not found");
+      if (!candidate) throw new RejectionError("Candidato não encontrado");
       if (candidate.status === "rejected") {
-        throw new RejectionError("Candidate is already rejected");
+        throw new RejectionError("O candidato já foi reprovado");
       }
 
       await tx
@@ -96,7 +96,7 @@ export const rejectionService = {
         })
         .returning();
 
-      if (!rejection) throw new Error("Failed to create rejection record");
+      if (!rejection) throw new Error("Não foi possível registrar a reprovação");
 
       return { rejection, email: candidate.email };
     });
@@ -138,9 +138,9 @@ export const rejectionService = {
         .from(candidates)
         .where(eq(candidates.id, candidateId));
 
-      if (!candidate) throw new Error("Candidate not found");
+      if (!candidate) throw new Error("Candidato não encontrado");
       if (candidate.status !== "rejected") {
-        throw new Error("Candidate is not rejected");
+        throw new Error("O candidato não está reprovado");
       }
 
       const [latestRejection] = await tx
@@ -188,7 +188,7 @@ export const rejectionService = {
         .where(eq(candidates.id, candidateId))
         .returning();
 
-      if (!updated) throw new Error("Failed to update candidate");
+      if (!updated) throw new Error("Não foi possível atualizar o candidato");
 
       if (restoreStageId) {
         await tx.insert(candidateStageHistory).values({

@@ -65,8 +65,8 @@ export function QuestionRow({ question, index, canManage, onMove, onEdit, onDele
       {canManage && (
         <button
           type="button"
-          aria-label={`Drag to reorder question ${index + 1}`}
-          title="Drag to reorder"
+          aria-label={`Arrastar para reordenar a pergunta ${index + 1}`}
+          title="Arraste para reordenar"
           className="mt-0.5 cursor-grab rounded p-1 text-slate-400 hover:text-slate-700 active:cursor-grabbing dark:text-neutral-500 dark:hover:text-neutral-200"
         >
           <HugeiconsIcon icon={DragDropVerticalIcon} className="size-4" />
@@ -87,13 +87,13 @@ export function QuestionRow({ question, index, canManage, onMove, onEdit, onDele
           {question.isRequired && (
             <>
               <span aria-hidden>·</span>
-              <span className="font-medium text-slate-700 dark:text-neutral-300">Required</span>
+              <span className="font-medium text-slate-700 dark:text-neutral-300">Obrigatória</span>
             </>
           )}
         </p>
 
         {isChoiceType(question.questionType) && (
-          <ul aria-label="Options" className="mt-2.5 flex flex-wrap gap-1.5">
+          <ul aria-label="Opções" className="mt-2.5 flex flex-wrap gap-1.5">
             {shown.map((o) => (
               <li
                 key={o.id}
@@ -107,19 +107,19 @@ export function QuestionRow({ question, index, canManage, onMove, onEdit, onDele
                 )}
                 {o.isKnockout && (
                   <span className="ml-1.5 rounded bg-red-50 px-1.5 py-px text-xs font-semibold text-red-700 dark:bg-red-950/40 dark:text-red-400">
-                    Knockout
+                    Eliminatória
                   </span>
                 )}
               </li>
             ))}
             {hidden > 0 && (
               <li className="px-1 py-0.5 text-sm text-slate-500 dark:text-neutral-400">
-                +{hidden} more
+                +{hidden} {hidden === 1 ? "outra" : "outras"}
               </li>
             )}
             {options.length === 0 && (
               <li className="text-sm font-medium text-amber-700 dark:text-amber-400">
-                No options yet. Candidates have nothing to choose.
+                Ainda não há opções. Os candidatos não têm o que escolher.
               </li>
             )}
           </ul>

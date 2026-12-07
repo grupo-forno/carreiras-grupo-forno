@@ -33,7 +33,7 @@ export async function extractCvText(file: Buffer): Promise<ExtractedCv> {
   const fileType = detectFileType(file);
   if (fileType !== "pdf") {
     throw new UnreadableCvError(
-      fileType === "docx" ? "Word files are not supported yet" : "The file is not a PDF",
+      fileType === "docx" ? "Arquivos Word ainda não são aceitos" : "O arquivo não é um PDF",
     );
   }
 
@@ -43,8 +43,8 @@ export async function extractCvText(file: Buffer): Promise<ExtractedCv> {
   } catch (error) {
     // PDF.js names its errors: a password-protected or damaged file will never parse.
     const name = error instanceof Error ? error.name : "";
-    if (name === "PasswordException") throw new UnreadableCvError("The PDF is password protected");
-    if (name === "InvalidPDFException") throw new UnreadableCvError("The PDF is damaged");
+    if (name === "PasswordException") throw new UnreadableCvError("O PDF é protegido por senha");
+    if (name === "InvalidPDFException") throw new UnreadableCvError("O PDF está danificado");
     throw error;
   }
 

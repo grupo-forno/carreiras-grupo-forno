@@ -10,11 +10,11 @@ export function formatTime(secs: number): string {
   return `${m}:${s}`;
 }
 
-/** "45 minutes", "1 hour", "1 hour 30 minutes". */
+/** "45 minutos", "1 hora", "1 hora e 30 minutos". */
 export function formatDuration(minutes: number): string {
   const hours = Math.floor(minutes / 60);
   const rest = minutes % 60;
-  const h = hours > 0 ? `${hours} hour${hours === 1 ? "" : "s"}` : "";
-  const m = rest > 0 || hours === 0 ? `${rest} minute${rest === 1 ? "" : "s"}` : "";
-  return [h, m].filter(Boolean).join(" ");
+  const h = hours > 0 ? `${hours} ${hours === 1 ? "hora" : "horas"}` : "";
+  const m = rest > 0 || hours === 0 ? `${rest} ${rest === 1 ? "minuto" : "minutos"}` : "";
+  return [h, m].filter(Boolean).join(" e ");
 }

@@ -124,7 +124,7 @@ export const googleMeetProvider: MeetingProviderClient = {
 
     const meetingUrl = event.data.hangoutLink ?? null;
     if (withVideoLink && !meetingUrl) {
-      throw new Error("Google did not return a Meet link for the created event");
+      throw new Error("O Google não devolveu um link do Meet para o evento criado");
     }
     return { meetingUrl, providerMeetingId: event.data.id ?? undefined };
   },

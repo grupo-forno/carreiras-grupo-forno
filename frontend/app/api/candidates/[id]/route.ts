@@ -11,14 +11,14 @@ export async function PATCH(
     const { id } = await Promise.resolve(context.params);
     if (!id) {
       return NextResponse.json(
-        { error: "Candidate ID is required" },
+        { error: "O ID do candidato é obrigatório" },
         { status: 400 },
       );
     }
 
     const token = await getApiToken();
     if (!token) {
-      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
+      return NextResponse.json({ error: "Não autorizado" }, { status: 401 });
     }
     const formData = await req.formData();
 
@@ -30,11 +30,11 @@ export async function PATCH(
       body: formData,
     });
 
-    const json = await res.json().catch(() => ({ error: "Request failed" }));
+    const json = await res.json().catch(() => ({ error: "Falha na requisição" }));
     return NextResponse.json(json, { status: res.status });
   } catch (error: unknown) {
     const message =
-      error instanceof Error ? error.message : "Failed to update candidate";
+      error instanceof Error ? error.message : "Não foi possível atualizar o candidato";
     return NextResponse.json({ error: message }, { status: 500 });
   }
 }

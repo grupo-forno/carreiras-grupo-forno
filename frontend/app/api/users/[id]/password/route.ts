@@ -22,20 +22,20 @@ export async function POST(
   try {
     await requireSuperAdmin();
     const userId = parseUserId(id);
-    if (userId === null) return badRequest("Invalid user ID");
+    if (userId === null) return badRequest("ID de usuário inválido");
 
     const body = (await req.json().catch(() => null)) as {
       password?: unknown;
     } | null;
     if (!isValidPassword(body?.password)) {
       return badRequest(
-        `Password must be between ${PASSWORD_MIN_LENGTH} and ${PASSWORD_MAX_LENGTH} characters.`,
+        `A senha deve ter entre ${PASSWORD_MIN_LENGTH} e ${PASSWORD_MAX_LENGTH} caracteres.`,
       );
     }
 
     // 404 for missing or deactivated users
     const target = await getUser(userId);
-    if (!target.isActive) return badRequest("This user is deactivated.", 409);
+    if (!target.isActive) return badRequest("Este usuário está desativado.", 409);
 
     const requestHeaders = await headers();
     await auth.api.setUserPassword({

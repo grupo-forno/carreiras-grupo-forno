@@ -21,7 +21,7 @@ function BackToSignIn() {
       className="inline-flex items-center gap-1.5 text-sm text-muted-foreground hover:text-foreground"
     >
       <HugeiconsIcon icon={ArrowLeft01Icon} className="size-4" strokeWidth={2} />
-      Back to sign in
+      Voltar para o login
     </Link>
   );
 }
@@ -50,7 +50,7 @@ export default function ForgotPasswordPage() {
         setSent(true);
       }
     } catch {
-      setError("Could not reach the server. Please try again.");
+      setError("Não foi possível conectar ao servidor. Tente novamente.");
     } finally {
       setSubmitting(false);
     }
@@ -59,8 +59,8 @@ export default function ForgotPasswordPage() {
   if (sent) {
     return (
       <AuthShell
-        title="Check your email"
-        description="If an account exists for that email, we have sent a link to reset your password. The link expires in 24 hours."
+        title="Verifique seu e-mail"
+        description="Se existir uma conta com esse e-mail, enviamos um link para redefinir sua senha. O link expira em 24 horas."
       >
         <div className="flex flex-col items-start gap-6">
           <span className="flex size-12 items-center justify-center rounded-full bg-muted text-foreground">
@@ -78,15 +78,15 @@ export default function ForgotPasswordPage() {
 
   return (
     <AuthShell
-      title="Forgot your password?"
-      description="Enter your email and we will send you a link to reset it."
+      title="Esqueceu sua senha?"
+      description="Informe seu e-mail e enviaremos um link para redefini-la."
     >
       <form onSubmit={handleSubmit}>
         <FieldGroup>
           <FormAlert message={error} />
 
           <Field>
-            <FieldLabel htmlFor="email">Email</FieldLabel>
+            <FieldLabel htmlFor="email">E-mail</FieldLabel>
             <Input
               id="email"
               name="email"
@@ -94,7 +94,7 @@ export default function ForgotPasswordPage() {
               autoComplete="email"
               autoFocus
               required
-              placeholder="you@company.com"
+              placeholder="voce@empresa.com.br"
               className={authInputClass}
               value={email}
               onChange={(e) => setEmail(e.target.value)}
@@ -109,7 +109,7 @@ export default function ForgotPasswordPage() {
             disabled={submitting}
           >
             {submitting ? <Spinner /> : null}
-            Send reset link
+            Enviar link de redefinição
           </Button>
 
           <BackToSignIn />

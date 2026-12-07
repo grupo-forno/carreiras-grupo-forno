@@ -23,9 +23,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "OpenATS",
-  description: "Open Source Applicant Tracking System",
-  icons: { icon: "/icon-light.png" },
+  title: "Recrutamento · Forno Paulista",
+  description: "Sistema de recrutamento e seleção",
+  icons: { icon: "/assets/grupo-forno-icone.jpg" },
 };
 
 export const dynamic = "force-dynamic";
@@ -41,7 +41,7 @@ export default function RootLayout({
 }>) {
   return (
     <html
-      lang="en"
+      lang="pt-BR"
       className={`${googleSans.variable} ${changaOne.variable}`}
       suppressHydrationWarning
     >
@@ -54,8 +54,8 @@ export default function RootLayout({
       >
         <ThemeProvider
           attribute="class"
-          defaultTheme="system"
-          enableSystem
+          defaultTheme="light"
+          forcedTheme="light"
           disableTransitionOnChange
         >
           <ThemeInitializer />

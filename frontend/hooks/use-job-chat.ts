@@ -59,7 +59,7 @@ export function useJobChat(jobId: number, enabled: boolean) {
     });
 
     socket.on("write_denied", () => {
-      toast.error("Your message could not be sent. Reopen the discussion and try again.");
+      toast.error("Não foi possível enviar sua mensagem. Reabra os comentários e tente novamente.");
     });
 
     socket.on("new_job_message", (msg: ChatMessage) => {

@@ -23,7 +23,7 @@ vi.mock("../../src/shared/services/mail.service", () => ({
 const offerEmails = () =>
   sendEmail.mock.calls
     .map((call) => call[0] as { to: string; subject: string })
-    .filter((email) => email.subject.startsWith("Offer for"));
+    .filter((email) => email.subject.startsWith("Proposta para a vaga de"));
 
 import app from "../../src/app";
 import { db } from "../../src/db";
@@ -409,7 +409,7 @@ describe("core hiring flow", () => {
     it("lists every automatic email with its built-in wording", async () => {
       const row = await offerRow();
       expect(row.customised).toBe(false);
-      expect(row.subject).toBe("Offer for {{job_title}}");
+      expect(row.subject).toBe("Proposta para a vaga de {{job_title}}");
     });
 
     it("refuses a variable the email has no value for", async () => {
@@ -425,7 +425,7 @@ describe("core hiring flow", () => {
 
       const reset = await request(app).delete("/api/templates/system/offer").set("Authorization", auth);
       expect(reset.status).toBe(200);
-      expect(await offerRow()).toMatchObject({ customised: false, subject: "Offer for {{job_title}}" });
+      expect(await offerRow()).toMatchObject({ customised: false, subject: "Proposta para a vaga de {{job_title}}" });
     });
 
     it("answers 404 for an email that does not exist", async () => {

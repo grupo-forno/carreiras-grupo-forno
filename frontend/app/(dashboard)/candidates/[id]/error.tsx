@@ -16,12 +16,12 @@ export default function CandidateError({
 
   return (
     <div className="flex flex-col items-center justify-center h-full min-h-[400px] gap-4">
-      <h2 className="text-lg font-semibold">Failed to load candidate</h2>
+      <h2 className="text-lg font-semibold">Falha ao carregar o candidato</h2>
       <p className="text-sm text-muted-foreground max-w-sm text-center">
-        Something went wrong loading this candidate. Try again or go back.
+        Algo deu errado ao carregar este candidato. Tente novamente ou volte.
       </p>
       <Button onClick={reset} variant="outline">
-        Try again
+        Tentar novamente
       </Button>
     </div>
   );

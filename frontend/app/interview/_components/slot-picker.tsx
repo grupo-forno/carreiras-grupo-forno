@@ -16,7 +16,7 @@ import { formatTime } from "@/lib/format";
 import { useViewerTimeZone, zoneLabel } from "../_lib/viewer-time-zone";
 
 function fmtDate(dt: string) {
-  return new Date(dt).toLocaleDateString("en-US", {
+  return new Date(dt).toLocaleDateString("pt-BR", {
     weekday: "long",
     month: "long",
     day: "numeric",
@@ -62,11 +62,11 @@ export default function SlotPicker({ data, token, apiBase }: Props) {
           setNotice(body.error);
           return;
         }
-        throw new Error(body?.error ?? "Failed to confirm");
+        throw new Error(body?.error ?? "Não foi possível confirmar o horário");
       }
       setConfirmed(true);
     } catch (e) {
-      setErrorMsg(e instanceof Error ? e.message : "Something went wrong");
+      setErrorMsg(e instanceof Error ? e.message : "Algo deu errado");
     } finally {
       setConfirming(false);
     }
@@ -79,7 +79,7 @@ export default function SlotPicker({ data, token, apiBase }: Props) {
     <div className="min-h-screen bg-white dark:bg-neutral-950 transition-colors duration-300">
       <div className="max-w-[600px] mx-auto pt-14 pb-24 px-6 sm:px-8">
         <p className="text-sm font-medium text-slate-500 dark:text-neutral-400">
-          Interview Scheduling
+          Agendamento de entrevista
         </p>
 
         <h1 className="mt-4 text-3xl sm:text-[32px] font-semibold text-slate-900 dark:text-neutral-100 leading-tight">
@@ -89,8 +89,8 @@ export default function SlotPicker({ data, token, apiBase }: Props) {
         <p className="mt-2 text-sm text-slate-500 dark:text-neutral-400">
           {[
             data.jobTitle,
-            data.eventType === "virtual" ? "Virtual" : "On-site",
-            data.durationMinutes ? `${data.durationMinutes} minutes` : null,
+            data.eventType === "virtual" ? "Online" : "Presencial",
+            data.durationMinutes ? `${data.durationMinutes} minutos` : null,
           ]
             .filter(Boolean)
             .join(" · ")}
@@ -135,11 +135,11 @@ export default function SlotPicker({ data, token, apiBase }: Props) {
         )}
 
         <h2 className="mt-12 text-xl font-semibold text-slate-900 dark:text-neutral-100">
-          Pick a time
+          Escolha um horário
         </h2>
         <p className="mt-1 text-sm text-slate-500 dark:text-neutral-400">
-          Select the slot that works best for you.
-          {timeZone && <> Times are in your time zone, {zoneLabel(timeZone)}.</>}
+          Selecione o horário que for melhor para você.
+          {timeZone && <> Os horários estão no seu fuso horário, {zoneLabel(timeZone)}.</>}
         </p>
 
         {notice && (
@@ -203,17 +203,17 @@ export default function SlotPicker({ data, token, apiBase }: Props) {
                 )}
                 {!isActive && isPast && !slot.selected && (
                   <span className="text-xs font-medium text-slate-400 dark:text-neutral-500 shrink-0">
-                    Passed
+                    Passou
                   </span>
                 )}
                 {!isActive && !isPast && !slot.selected && isTaken && (
                   <span className="shrink-0 inline-flex items-center rounded-full bg-amber-50 dark:bg-amber-950/30 px-2.5 py-0.5 text-[11px] font-semibold text-amber-600 dark:text-amber-400">
-                    Unavailable
+                    Indisponível
                   </span>
                 )}
                 {slot.selected && (
                   <span className="text-xs font-medium text-[var(--theme-color)] shrink-0">
-                    Selected
+                    Selecionado
                   </span>
                 )}
               </button>
@@ -229,12 +229,12 @@ export default function SlotPicker({ data, token, apiBase }: Props) {
             className="inline-flex w-full items-center justify-center gap-2 rounded-full bg-theme hover:bg-theme-hover text-white px-6 h-11 font-medium text-sm transition-colors cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
           >
             {confirming && <Spinner className="size-3.5" />}
-            {confirming ? "Confirming" : "Confirm this time"}
+            {confirming ? "Confirmando" : "Confirmar este horário"}
           </button>
         </div>
 
         <p className="text-center text-xs text-slate-400 dark:text-neutral-500 mt-8">
-          {data.candidateName} · Powered by OpenATS
+          {data.candidateName} · Desenvolvido com OpenATS
         </p>
       </div>
     </div>

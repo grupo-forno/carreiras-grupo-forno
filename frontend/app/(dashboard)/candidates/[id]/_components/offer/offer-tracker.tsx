@@ -83,8 +83,8 @@ export function OfferTracker({ offer }: { offer: Offer }) {
               {step.date
                 ? formatDate(step.date)
                 : step.state === "current"
-                  ? "In progress"
-                  : "Pending"}
+                  ? "Em andamento"
+                  : "Pendente"}
             </p>
           </li>
         );

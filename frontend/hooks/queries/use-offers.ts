@@ -214,7 +214,7 @@ export async function fetchPublicOffer(
     const message =
       "error" in payload && payload.error
         ? payload.error
-        : "Failed to fetch offer";
+        : "Não foi possível carregar a proposta";
     throw new Error(message);
   }
 
@@ -233,7 +233,7 @@ export async function acceptPublicOffer(token: string): Promise<void> {
 
   const payload = (await response.json()) as { error?: string };
   if (!response.ok) {
-    throw new Error(payload.error ?? "Failed to accept offer");
+    throw new Error(payload.error ?? "Não foi possível aceitar a proposta");
   }
 }
 
@@ -244,6 +244,6 @@ export async function declinePublicOffer(token: string): Promise<void> {
 
   const payload = (await response.json()) as { error?: string };
   if (!response.ok) {
-    throw new Error(payload.error ?? "Failed to decline offer");
+    throw new Error(payload.error ?? "Não foi possível recusar a proposta");
   }
 }

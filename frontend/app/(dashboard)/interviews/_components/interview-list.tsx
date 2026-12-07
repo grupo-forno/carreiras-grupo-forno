@@ -16,9 +16,9 @@ interface InterviewListProps {
 
 function dayTitle(key: string, todayKey: string, tomorrowKey: string) {
   const date = new Date(`${key}T00:00:00`);
-  const long = date.toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric", year: "numeric" });
-  if (key === todayKey) return { title: "Today", detail: long };
-  if (key === tomorrowKey) return { title: "Tomorrow", detail: long };
+  const long = date.toLocaleDateString("pt-BR", { weekday: "long", month: "long", day: "numeric", year: "numeric" });
+  if (key === todayKey) return { title: "Hoje", detail: long };
+  if (key === tomorrowKey) return { title: "Amanhã", detail: long };
   return { title: long, detail: null };
 }
 
@@ -33,7 +33,7 @@ export function InterviewList({ interviews, onFeedback, onEdit }: InterviewListP
   const groups = [
     ...[...byDay.keys()].sort().map((key) => ({ key, ...dayTitle(key, todayKey, tomorrowKey), items: byDay.get(key)! })),
     ...(waiting.length > 0
-      ? [{ key: "waiting", title: "Waiting for a time", detail: "The candidate has not picked a time yet", items: waiting }]
+      ? [{ key: "waiting", title: "Aguardando horário", detail: "O candidato ainda não escolheu um horário", items: waiting }]
       : []),
   ];
 
@@ -51,7 +51,7 @@ export function InterviewList({ interviews, onFeedback, onEdit }: InterviewListP
             </h2>
             {group.detail && <span className="text-sm text-slate-600 dark:text-neutral-400">{group.detail}</span>}
             <span className="ml-auto text-sm text-slate-600 dark:text-neutral-400">
-              {group.items.length} interview{group.items.length === 1 ? "" : "s"}
+              {group.items.length} {group.items.length === 1 ? "entrevista" : "entrevistas"}
             </span>
           </header>
 
@@ -63,7 +63,7 @@ export function InterviewList({ interviews, onFeedback, onEdit }: InterviewListP
               return (
                 <li key={iv.id} className="flex flex-wrap items-center gap-x-5 gap-y-3 px-4 py-3">
                   <p className="w-40 shrink-0 text-sm font-semibold tabular-nums text-slate-900 dark:text-neutral-100">
-                    {iv.scheduledAt ? fmtTimeRange(iv.scheduledAt, iv.durationMinutes) : "No time yet"}
+                    {iv.scheduledAt ? fmtTimeRange(iv.scheduledAt, iv.durationMinutes) : "Sem horário ainda"}
                   </p>
 
                   <div className="min-w-0 flex-1 basis-64">
@@ -89,7 +89,7 @@ export function InterviewList({ interviews, onFeedback, onEdit }: InterviewListP
                         className="size-4 text-slate-500 dark:text-neutral-400"
                         strokeWidth={1.75}
                       />
-                      {onsite ? "On-site" : "Virtual"}
+                      {onsite ? "Presencial" : "Online"}
                     </span>
                     {outcome && (
                       <span className={`rounded-md px-2 py-0.5 text-xs font-semibold ${outcome.badge}`}>{outcome.label}</span>
@@ -101,7 +101,7 @@ export function InterviewList({ interviews, onFeedback, onEdit }: InterviewListP
                         rel="noreferrer"
                         className="font-medium text-theme underline underline-offset-4 dark:text-primary"
                       >
-                        Join meeting
+                        Entrar na reunião
                       </a>
                     )}
                   </div>

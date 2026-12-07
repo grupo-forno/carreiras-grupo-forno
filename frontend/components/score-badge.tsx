@@ -43,18 +43,18 @@ export function ScoreBadge({
   const hasFlag = !!knockedOut || assessmentPassed === false || !!assessmentExpired;
   if (hideWhenUnscored && unscored && (hideFlags || !hasFlag)) return null;
   const flags = [
-    knockedOut ? "Does not meet requirements" : null,
-    assessmentPassed === false ? "Failed assessment" : null,
-    assessmentExpired ? "Assessment expired" : null,
+    knockedOut ? "Não atende aos requisitos" : null,
+    assessmentPassed === false ? "Reprovado na avaliação" : null,
+    assessmentExpired ? "Avaliação expirada" : null,
   ].filter((f): f is string => f !== null);
 
   return (
     <span
       className={cn("inline-flex items-center gap-1.5", className)}
-      title={[parts ?? "Not scored yet", ...flags].join(" · ")}
+      title={[parts ?? "Ainda sem pontuação", ...flags].join(" · ")}
     >
       <span
-        aria-label={total === null || total === undefined ? "Not scored yet" : `Score ${formatScore(total)} out of 100`}
+        aria-label={total === null || total === undefined ? "Ainda sem pontuação" : `Pontuação ${formatScore(total)} de 100`}
         className={cn(
           "inline-flex items-center justify-center rounded-md font-semibold tabular-nums",
           full ? "h-6 min-w-10 px-2 text-sm" : "h-6 min-w-8 px-1.5 text-xs",
@@ -78,7 +78,7 @@ export function ScoreBadge({
             full ? "px-2 py-0.5 text-xs" : "px-1.5 py-px text-[10px]",
           )}
         >
-          {full ? "Does not meet requirements" : "Knockout"}
+          {full ? "Não atende aos requisitos" : "Eliminatória"}
         </span>
       )}
       {!hideFlags && assessmentPassed === false && (
@@ -88,7 +88,7 @@ export function ScoreBadge({
             full ? "px-2 py-0.5 text-xs" : "px-1.5 py-px text-[10px]",
           )}
         >
-          {full ? "Failed assessment" : "Failed test"}
+          {full ? "Reprovado na avaliação" : "Reprovado no teste"}
         </span>
       )}
       {!hideFlags && assessmentExpired && (
@@ -98,7 +98,7 @@ export function ScoreBadge({
             full ? "px-2 py-0.5 text-xs" : "px-1.5 py-px text-[10px]",
           )}
         >
-          {full ? "Assessment expired" : "Test expired"}
+          {full ? "Avaliação expirada" : "Teste expirado"}
         </span>
       )}
     </span>

@@ -62,14 +62,14 @@ export function TemplatesTable({
       <div className="overflow-hidden rounded-md border border-slate-300 bg-white shadow-none dark:border-neutral-700 dark:bg-neutral-900">
         <BulkSelectionBar
           selectedCount={selection.selectedCount}
-          label="template"
+          label="modelo"
           onClear={selection.clearSelection}
           onDeleteSelected={isManager ? () => setBulkDeleteOpen(true) : undefined}
           isDeleting={isDeletingSelected}
         />
         <BulkDeleteDialog
           isOpen={bulkDeleteOpen}
-          label="template"
+          label="modelo"
           count={selection.selectedCount}
           isPending={isDeletingSelected}
           onClose={() => setBulkDeleteOpen(false)}
@@ -86,19 +86,19 @@ export function TemplatesTable({
                 onCheckedChange={selection.toggleVisible}
               />
               <TableHead className="h-11 px-6 font-semibold text-slate-900 dark:text-neutral-100 text-[15px]">
-                Template Name
+                Nome do modelo
               </TableHead>
               <TableHead className="h-11 px-6 font-semibold text-slate-900 dark:text-neutral-100 text-[15px]">
-                Type
+                Tipo
               </TableHead>
               <TableHead className="h-11 px-6 font-semibold text-slate-900 dark:text-neutral-100 text-[15px]">
-                Created By
+                Criado por
               </TableHead>
               <TableHead className="h-11 px-6 font-semibold text-slate-900 dark:text-neutral-100 text-[15px]">
-                Last Edited
+                Última edição
               </TableHead>
               <TableHead className="h-11 px-6 w-40 text-right font-semibold text-slate-900 dark:text-neutral-100 text-[15px]">
-                Actions
+                Ações
               </TableHead>
             </TableRow>
           </TableHeader>
@@ -112,7 +112,7 @@ export function TemplatesTable({
             ) : templates.length === 0 ? (
               <TableRow>
                 <TableCell colSpan={6} className="h-32 text-center text-slate-400 text-sm">
-                  No templates found.
+                  Nenhum modelo encontrado.
                 </TableCell>
               </TableRow>
             ) : (
@@ -133,7 +133,7 @@ export function TemplatesTable({
 
         <TableFooter
           isLoading={isLoading}
-          label="template"
+          label="modelo"
           pagination={pagination}
           count={templates.length}
           onPageChange={onPageChange}

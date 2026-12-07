@@ -30,13 +30,13 @@ export function SubmissionFields({ fields, values, onChange, disabled }: Submiss
         return (
           <div key={field.id}>
             <Label htmlFor={id} className="mb-1.5 block text-sm font-medium text-slate-800 dark:text-neutral-200">
-              {field.label || "Untitled field"}
+              {field.label || "Campo sem título"}
               {field.required ? (
                 <span className="ml-0.5 text-red-600" aria-hidden="true">
                   *
                 </span>
               ) : (
-                <span className="ml-1.5 font-normal text-slate-400">(optional)</span>
+                <span className="ml-1.5 font-normal text-slate-400">(opcional)</span>
               )}
             </Label>
             {field.type === "long_text" ? (

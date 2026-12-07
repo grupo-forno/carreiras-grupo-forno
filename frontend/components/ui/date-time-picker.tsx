@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import { format, parseISO } from "date-fns";
+import { ptBR } from "date-fns/locale";
 import { HugeiconsIcon } from "@hugeicons/react";
 import { Calendar02Icon } from "@hugeicons/core-free-icons";
 
@@ -83,7 +84,7 @@ function TimeColumn<T extends number | string>({
 export function DateTimePicker({
   value,
   onChange,
-  placeholder = "Select date & time",
+  placeholder = "Selecionar data e hora",
   disabled = false,
   className,
 }: DateTimePickerProps) {
@@ -148,7 +149,7 @@ export function DateTimePicker({
               : "text-slate-400 dark:text-neutral-500",
           )}
         >
-          {current ? format(current, "MMM d, yyyy · h:mm a") : placeholder}
+          {current ? format(current, "dd/MM/yyyy · HH:mm", { locale: ptBR }) : placeholder}
         </span>
       </PopoverTrigger>
       {!disabled && (
@@ -156,6 +157,7 @@ export function DateTimePicker({
           <div className="flex">
             <Calendar
               mode="single"
+              locale={ptBR}
               selected={current ?? undefined}
               onSelect={handleSelectDate}
             />

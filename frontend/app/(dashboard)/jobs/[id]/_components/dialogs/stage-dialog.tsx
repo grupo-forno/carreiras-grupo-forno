@@ -26,9 +26,9 @@ export interface StageValues {
 const NAME_MAX = 100;
 
 export const STAGE_TYPES: { value: StageType; label: string; description: string; dot: string }[] = [
-  { value: "screening", label: "Screening", description: "Reviewing applications and early checks", dot: "bg-amber-500" },
-  { value: "interview", label: "Interview", description: "Meeting and assessing the candidate", dot: "bg-blue-500" },
-  { value: "offer", label: "Offer", description: "Making and agreeing the offer", dot: "bg-green-500" },
+  { value: "screening", label: "Triagem", description: "Análise das candidaturas e verificações iniciais", dot: "bg-amber-500" },
+  { value: "interview", label: "Entrevista", description: "Conversa e avaliação do candidato", dot: "bg-blue-500" },
+  { value: "offer", label: "Proposta", description: "Envio e acerto da proposta", dot: "bg-green-500" },
 ];
 
 interface StageDialogProps {
@@ -47,9 +47,9 @@ function StageForm({ stage, isPending, onSubmit, onClose }: Omit<StageDialogProp
 
   const trimmed = name.trim();
   const nameError = !trimmed
-    ? "Enter a name for the stage."
+    ? "Informe um nome para a etapa."
     : trimmed.length > NAME_MAX
-      ? `Keep the name under ${NAME_MAX} characters.`
+      ? `Use um nome com no máximo ${NAME_MAX} caracteres.`
       : null;
 
   return (
@@ -64,30 +64,30 @@ function StageForm({ stage, isPending, onSubmit, onClose }: Omit<StageDialogProp
     >
       <DialogHeader className="px-6 pt-6">
         <DialogTitle className="text-lg font-semibold text-slate-900 dark:text-neutral-100">
-          {stage ? "Edit stage" : "Add a stage"}
+          {stage ? "Editar etapa" : "Adicionar etapa"}
         </DialogTitle>
         <DialogDescription className="text-sm text-slate-600 dark:text-neutral-400">
           {stage
-            ? "Candidates already in this stage stay in it."
-            : "The new stage goes at the end of the pipeline. You can drag it into place afterwards."}
+            ? "Os candidatos que já estão nesta etapa continuam nela."
+            : "A nova etapa vai para o final do funil de seleção. Depois você pode arrastá-la para a posição desejada."}
         </DialogDescription>
       </DialogHeader>
 
       <div className="space-y-5 px-6 py-5">
-        <FormField label="Stage name" htmlFor="stage-name" required error={showErrors ? nameError : null}>
+        <FormField label="Nome da etapa" htmlFor="stage-name" required error={showErrors ? nameError : null}>
           <Input
             id="stage-name"
             autoFocus
             value={name}
             onChange={(e) => setName(e.target.value)}
-            placeholder="e.g. Technical interview"
+            placeholder="ex.: Entrevista com o gerente"
             className={inputCls}
           />
         </FormField>
 
         <div className="space-y-2">
           <p id="stage-type-label" className="text-sm font-medium text-slate-800 dark:text-neutral-200">
-            Type
+            Tipo
           </p>
           <RadioGroup
             aria-labelledby="stage-type-label"
@@ -109,13 +109,13 @@ function StageForm({ stage, isPending, onSubmit, onClose }: Omit<StageDialogProp
               </label>
             ))}
           </RadioGroup>
-          <p className="text-[13px] text-slate-500 dark:text-neutral-400">The type sets the colour of the stage.</p>
+          <p className="text-[13px] text-slate-500 dark:text-neutral-400">O tipo define a cor da etapa.</p>
         </div>
       </div>
 
       <DialogFooter className="border-t border-slate-300 bg-slate-50 px-6 py-4 dark:border-neutral-700 dark:bg-neutral-950/50">
         <Button type="button" variant="cancel" onClick={onClose} disabled={isPending} className="h-9 px-4 text-sm">
-          Cancel
+          Cancelar
         </Button>
         <Button
           type="submit"
@@ -123,7 +123,7 @@ function StageForm({ stage, isPending, onSubmit, onClose }: Omit<StageDialogProp
           className="h-9 gap-2 border-none bg-theme px-4 text-sm font-semibold text-white hover:bg-theme-hover"
         >
           {isPending && <Spinner className="size-3.5" />}
-          {isPending ? "Saving" : stage ? "Save changes" : "Add stage"}
+          {isPending ? "Salvando" : stage ? "Salvar alterações" : "Adicionar etapa"}
         </Button>
       </DialogFooter>
     </form>

@@ -50,7 +50,7 @@ describe("jobMetadata", () => {
 
     const meta = jobMetadata(job, company);
 
-    expect(meta.title).toBe("Backend Engineer at Acme");
+    expect(meta.title).toBe("Backend Engineer na Acme");
     expect(meta.openGraph?.url).toBe("https://jobs.acme.test/careers/7");
     expect(meta.alternates?.canonical).toBe("https://jobs.acme.test/careers/7");
   });
@@ -59,13 +59,13 @@ describe("jobMetadata", () => {
     const meta = jobMetadata({ ...job, description: null }, null);
 
     expect(meta.title).toBe("Backend Engineer");
-    expect(meta.description).toBe("Apply for Backend Engineer.");
+    expect(meta.description).toBe("Candidate-se: Backend Engineer.");
   });
 });
 
 describe("careersMetadata", () => {
   it("names the company", () => {
-    expect(careersMetadata(company).title).toBe("Careers at Acme");
+    expect(careersMetadata(company).title).toBe("Trabalhe na Acme");
   });
 });
 

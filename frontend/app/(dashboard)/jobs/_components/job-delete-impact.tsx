@@ -2,21 +2,21 @@
 
 import { useJobDeleteSummary } from "@/hooks/queries/use-jobs";
 
-const plural = (count: number, word: string) =>
-  `${count} ${word}${count === 1 ? "" : "s"}`;
+const plural = (count: number, one: string, many: string) =>
+  `${count} ${count === 1 ? one : many}`;
 
 /** Says what else goes with the jobs: deleting one deletes its candidates and offers */
 export function JobDeleteImpact({ ids, enabled }: { ids: number[]; enabled: boolean }) {
   const { data, isPending, isError } = useJobDeleteSummary(ids, enabled);
 
-  let text = "All of their candidates, CVs and offers will be deleted too.";
-  if (!isError && isPending) text = "Counting what will be deleted with it…";
+  let text = "Todos os candidatos, currículos e propostas dela também serão excluídos.";
+  if (!isError && isPending) text = "Contando o que será excluído junto com ela…";
   if (data) {
     const { candidates, offers } = data.data;
     text =
       candidates === 0 && offers === 0
-        ? "No candidates or offers will be deleted with it."
-        : `This also deletes ${plural(candidates, "candidate")}, with their CVs and history, and ${plural(offers, "offer")}.`;
+        ? "Nenhum candidato ou proposta será excluído junto com ela."
+        : `Isso também exclui ${plural(candidates, "candidato", "candidatos")}, com currículos e histórico, e ${plural(offers, "proposta", "propostas")}.`;
   }
 
   return (

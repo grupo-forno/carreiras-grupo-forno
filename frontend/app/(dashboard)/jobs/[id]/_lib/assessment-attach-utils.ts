@@ -9,7 +9,7 @@ export function describeAssessment(
   if (assessment.timeLimit > 0) parts.push(`${assessment.timeLimit} min`);
   if (assessment.questionCount !== undefined) {
     parts.push(
-      `${assessment.questionCount} ${assessment.questionCount === 1 ? "question" : "questions"}`,
+      `${assessment.questionCount} ${assessment.questionCount === 1 ? "pergunta" : "perguntas"}`,
     );
   }
   return parts.join(" · ");

@@ -9,7 +9,7 @@ import logger from "../../utils/logger";
 export const uploadLogo = async (req: Request, res: Response) => {
   try {
     if (!req.file) {
-      res.status(400).json({ error: "No file provided" });
+      res.status(400).json({ error: "Nenhum arquivo enviado" });
       return;
     }
 
@@ -40,7 +40,7 @@ export const uploadLogo = async (req: Request, res: Response) => {
     });
   } catch (error) {
     logger.error("Upload error:" + error);
-    res.status(500).json({ error: "Failed to upload file to storage" });
+    res.status(500).json({ error: "Não foi possível enviar o arquivo para o armazenamento" });
   }
 };
 
@@ -52,7 +52,7 @@ export const uploadLogo = async (req: Request, res: Response) => {
 export const uploadPublicResume = async (req: Request, res: Response) => {
   try {
     if (!req.file) {
-      res.status(400).json({ error: "No file provided" });
+      res.status(400).json({ error: "Nenhum arquivo enviado" });
       return;
     }
 
@@ -72,6 +72,6 @@ export const uploadPublicResume = async (req: Request, res: Response) => {
     });
   } catch (error) {
     logger.error("Upload error:" + error);
-    res.status(500).json({ error: "Failed to upload file to storage" });
+    res.status(500).json({ error: "Não foi possível enviar o arquivo para o armazenamento" });
   }
 };

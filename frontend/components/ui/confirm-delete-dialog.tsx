@@ -20,7 +20,7 @@ type ConfirmDeleteDialogProps = {
   title: string;
   description: React.ReactNode;
   isPending?: boolean;
-  /** Button label, e.g. "Delete" */
+  /** Button label, e.g. "Excluir" */
   confirmLabel?: string;
   pendingLabel?: string;
   /** Custom confirm button colours */
@@ -48,7 +48,7 @@ export function ConfirmDeleteDialog({
   title,
   description,
   isPending = false,
-  confirmLabel = "Delete",
+  confirmLabel = "Excluir",
   pendingLabel,
   confirmClassName,
   children,
@@ -73,7 +73,7 @@ export function ConfirmDeleteDialog({
             disabled={isPending}
             className="h-9 px-4 text-sm leading-none"
           >
-            Cancel
+            Cancelar
           </AlertDialogCancel>
           <AlertDialogAction
             onClick={(e) => {
@@ -87,7 +87,7 @@ export function ConfirmDeleteDialog({
             )}
           >
             {isPending && <Spinner className="size-3.5" />}
-            {isPending ? (pendingLabel ?? `${confirmLabel.replace(/e$/, "")}ing`) : confirmLabel}
+            {isPending ? (pendingLabel ?? "Aguarde...") : confirmLabel}
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>

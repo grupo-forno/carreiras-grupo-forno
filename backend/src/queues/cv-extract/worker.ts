@@ -27,7 +27,7 @@ export function startCvExtractWorker(): Worker<CvExtractJobData> {
       }
 
       const file = await r2Service.getResume(resumeKey);
-      if (!file) throw new UnrecoverableError("The CV file could not be found in storage");
+      if (!file) throw new UnrecoverableError("O arquivo do currículo não foi encontrado no armazenamento");
 
       try {
         // On its own thread with a time limit, so one file cannot hold up every other CV.

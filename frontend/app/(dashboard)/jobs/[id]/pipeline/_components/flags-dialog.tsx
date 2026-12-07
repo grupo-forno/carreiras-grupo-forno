@@ -26,7 +26,7 @@ export function FlagsDialog({ candidate, name, open, onOpenChange, onOpenProfile
   const flags = candidateFlags(candidate);
   const parts =
     candidate.scoredParts !== undefined && candidate.weightedParts
-      ? ` · ${candidate.scoredParts} of ${candidate.weightedParts} parts scored`
+      ? ` · ${candidate.scoredParts} de ${candidate.weightedParts} partes pontuadas`
       : "";
 
   return (
@@ -34,11 +34,11 @@ export function FlagsDialog({ candidate, name, open, onOpenChange, onOpenProfile
       <DialogContent className="max-w-[calc(100%-2rem)] gap-0 overflow-hidden rounded-xl border-slate-200 bg-white p-0 sm:max-w-[460px] dark:border-neutral-800 dark:bg-neutral-900">
         <DialogHeader className="px-6 pt-6">
           <DialogTitle className="text-lg font-semibold text-slate-900 dark:text-neutral-100">
-            Flags for {name}
+            Alertas de {name}
           </DialogTitle>
           <DialogDescription className="text-sm text-slate-600 dark:text-neutral-400">
-            Score {formatScore(candidate.totalScore)}
-            {parts}. Flags are warnings for you to review. They never change the score.
+            Pontuação {formatScore(candidate.totalScore)}
+            {parts}. Os alertas são avisos para você revisar. Eles nunca alteram a pontuação.
           </DialogDescription>
         </DialogHeader>
 
@@ -62,7 +62,7 @@ export function FlagsDialog({ candidate, name, open, onOpenChange, onOpenProfile
 
         <DialogFooter className="border-t border-slate-300 bg-slate-50 px-6 py-4 dark:border-neutral-700 dark:bg-neutral-950/50">
           <Button type="button" variant="cancel" onClick={() => onOpenChange(false)} className="h-9 px-4 text-sm">
-            Close
+            Fechar
           </Button>
           <Button
             type="button"
@@ -72,7 +72,7 @@ export function FlagsDialog({ candidate, name, open, onOpenChange, onOpenProfile
             }}
             className="h-9 border-none bg-theme px-4 text-sm font-semibold text-white hover:bg-theme-hover"
           >
-            Open profile
+            Abrir perfil
           </Button>
         </DialogFooter>
       </DialogContent>

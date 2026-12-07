@@ -64,7 +64,7 @@ export function QuizScreen({
       disabled={submitting}
       className={`h-10 cursor-pointer rounded-md border-none bg-theme px-5 text-sm font-semibold text-white shadow-none hover:bg-theme-hover ${extra}`}
     >
-      {submitting ? "Submitting" : "Submit assessment"}
+      {submitting ? "Enviando" : "Enviar avaliação"}
     </Button>
   );
 
@@ -79,8 +79,8 @@ export function QuizScreen({
             <p className="truncate text-[15px] text-slate-500 dark:text-neutral-400">
               {[
                 // e.g. "Software Engineer at Acme"
-                [attempt.jobTitle, attempt.company?.name].filter(Boolean).join(" at "),
-                `${answered} of ${total} answered`,
+                [attempt.jobTitle, attempt.company?.name].filter(Boolean).join(" na "),
+                `${answered} de ${total} respondidas`,
               ]
                 .filter(Boolean)
                 .join(" · ")}
@@ -88,7 +88,7 @@ export function QuizScreen({
           </div>
           <div
             role="timer"
-            aria-label="Time left"
+            aria-label="Tempo restante"
             className={`flex shrink-0 items-center gap-2.5 rounded-md border px-4 py-2 ${
               lowTime
                 ? "border-red-300 bg-red-50 text-red-700 dark:border-red-900/60 dark:bg-red-950/30 dark:text-red-400"
@@ -102,7 +102,7 @@ export function QuizScreen({
         {/* Progress bar */}
         <div
           role="progressbar"
-          aria-label="Questions answered"
+          aria-label="Questões respondidas"
           aria-valuemin={0}
           aria-valuemax={total}
           aria-valuenow={answered}
@@ -117,7 +117,7 @@ export function QuizScreen({
 
       {/* Announce once when time is low */}
       <p aria-live="assertive" className="sr-only">
-        {lowTime && timeLeft > 0 ? "Less than two minutes left." : ""}
+        {lowTime && timeLeft > 0 ? "Faltam menos de dois minutos." : ""}
       </p>
 
       <div className="mx-auto flex w-full max-w-6xl flex-1 flex-col gap-8 px-4 py-8 sm:px-6 lg:flex-row lg:gap-12">
@@ -135,8 +135,8 @@ export function QuizScreen({
 
             {saveFailed && (
               <p role="alert" className="mt-5 rounded-md border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-800 dark:border-amber-900/60 dark:bg-amber-950/30 dark:text-amber-300">
-                We could not save your last answer. Check your connection. It will be sent again when you move to
-                another question or submit.
+                Não conseguimos salvar sua última resposta. Verifique sua conexão. Ela será enviada de novo quando você mudar para
+                outra questão ou enviar a avaliação.
               </p>
             )}
             {submitError && (
@@ -154,7 +154,7 @@ export function QuizScreen({
                 className="h-10 cursor-pointer gap-1.5 rounded-md pl-3 pr-4 text-sm"
               >
                 <ChevronLeft className="size-4" strokeWidth={2} />
-                Previous
+                Anterior
               </Button>
               {isLast ? (
                 submitButton()
@@ -165,7 +165,7 @@ export function QuizScreen({
                   disabled={submitting}
                   className="h-10 cursor-pointer gap-1.5 rounded-md border-none bg-theme pl-5 pr-4 text-sm font-semibold text-white shadow-none hover:bg-theme-hover"
                 >
-                  Next
+                  Próxima
                   <ChevronRight className="size-4" strokeWidth={2} />
                 </Button>
               )}
@@ -203,14 +203,14 @@ export function QuizScreen({
 
       <ConfirmDeleteDialog
         open={confirmOpen}
-        title="Submit your assessment?"
+        title="Enviar sua avaliação?"
         description={
           unanswered > 0
-            ? `You have not answered ${unanswered} of ${total} question${total === 1 ? "" : "s"}. After you submit, you cannot change anything.`
-            : "You have answered every question. After you submit, you cannot change anything."
+            ? `Você não respondeu ${unanswered} de ${total} ${total === 1 ? "questão" : "questões"}. Depois de enviar, não será possível alterar nada.`
+            : "Você respondeu todas as questões. Depois de enviar, não será possível alterar nada."
         }
-        confirmLabel="Submit"
-        pendingLabel="Submitting"
+        confirmLabel="Enviar"
+        pendingLabel="Enviando"
         confirmClassName="bg-theme hover:bg-theme-hover"
         isPending={submitting}
         onClose={() => setConfirmOpen(false)}

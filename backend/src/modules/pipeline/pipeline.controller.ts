@@ -9,11 +9,11 @@ import { getErrorCode, getErrorMessage} from "../../utils/error.utils";
 const stageTypeEnum = z.enum(["screening", "interview", "offer"]);
 
 const createStageSchema = z.object({
-  name: z.string().min(1, "Stage name is required").max(100),
+  name: z.string().min(1, "Informe o nome da etapa").max(100),
   position: z
     .number()
     .int()
-    .positive("Position must be a positive number")
+    .positive("A posição deve ser um número positivo")
     .optional(),
   stageType: stageTypeEnum.optional().default("screening"),
 });
@@ -36,7 +36,7 @@ const reorderStagesSchema = z.object({
 async function getJobOrFail(res: Response, jobId: number) {
   const job = await jobService.getById(jobId);
   if (!job) {
-    res.status(404).json({ error: "Job not found" });
+    res.status(404).json({ error: "Vaga não encontrada" });
     return null;
   }
   return job;
@@ -46,7 +46,7 @@ export const getPipeline = async (req: Request, res: Response) => {
   try {
     const jobId = parseInt((req.params.jobId ?? "").toString());
     if (isNaN(jobId)) {
-      res.status(400).json({ error: "Invalid job ID" });
+      res.status(400).json({ error: "ID de vaga inválido" });
       return;
     }
 
@@ -59,7 +59,7 @@ export const getPipeline = async (req: Request, res: Response) => {
     logger.error(
       `Failed to fetch pipeline for job id=${req.params.jobId}: ${getErrorMessage(error)}`,
     );
-    res.status(500).json({ error: "Failed to fetch pipeline stages" });
+    res.status(500).json({ error: "Não foi possível carregar as etapas do funil" });
   }
 };
 
@@ -67,7 +67,7 @@ export const createStage = async (req: Request, res: Response) => {
   try {
     const jobId = parseInt((req.params.jobId ?? "").toString());
     if (isNaN(jobId)) {
-      res.status(400).json({ error: "Invalid job ID" });
+      res.status(400).json({ error: "ID de vaga inválido" });
       return;
     }
 
@@ -77,7 +77,7 @@ export const createStage = async (req: Request, res: Response) => {
     const parsed = createStageSchema.safeParse(req.body);
     if (!parsed.success) {
       res.status(400).json({
-        error: "Validation failed",
+        error: "Dados inválidos",
         details: parsed.error.flatten().fieldErrors,
       });
       return;
@@ -95,11 +95,11 @@ export const createStage = async (req: Request, res: Response) => {
     if (getErrorCode(error) === "23505") {
       res
         .status(409)
-        .json({ error: "A stage already exists at that position" });
+        .json({ error: "Já existe uma etapa nessa posição" });
       return;
     }
     res.status(500).json({
-      error: "Failed to create stage",
+      error: "Não foi possível criar a etapa",
       message: getErrorMessage(error) || "Unknown server error",
     });
   }
@@ -110,7 +110,7 @@ export const updateStage = async (req: Request, res: Response) => {
     const jobId = parseInt((req.params.jobId ?? "").toString());
     const stageId = parseInt((req.params.stageId ?? "").toString());
     if (isNaN(jobId) || isNaN(stageId)) {
-      res.status(400).json({ error: "Invalid job ID or stage ID" });
+      res.status(400).json({ error: "ID de vaga ou de etapa inválido" });
       return;
     }
 
@@ -120,7 +120,7 @@ export const updateStage = async (req: Request, res: Response) => {
     const parsed = updateStageSchema.safeParse(req.body);
     if (!parsed.success) {
       res.status(400).json({
-        error: "Validation failed",
+        error: "Dados inválidos",
         details: parsed.error.flatten().fieldErrors,
       });
       return;
@@ -129,7 +129,7 @@ export const updateStage = async (req: Request, res: Response) => {
     const cleanedData = clean(parsed.data);
     const result = await pipelineService.update(jobId, stageId, cleanedData);
     if (!result) {
-      res.status(404).json({ error: "Stage not found" });
+      res.status(404).json({ error: "Etapa não encontrada" });
       return;
     }
 
@@ -141,13 +141,13 @@ export const updateStage = async (req: Request, res: Response) => {
     if (getErrorCode(error) === "23505") {
       res
         .status(409)
-        .json({ error: "A stage already exists at that position" });
+        .json({ error: "Já existe uma etapa nessa posição" });
       return;
     }
     logger.error(
       `Failed to update pipeline stage id=${req.params.stageId} for job id=${req.params.jobId} - user ${req.user?.id}: ${getErrorMessage(error)}`,
     );
-    res.status(500).json({ error: "Failed to update stage" });
+    res.status(500).json({ error: "Não foi possível atualizar a etapa" });
   }
 };
 
@@ -155,7 +155,7 @@ export const reorderStages = async (req: Request, res: Response) => {
   try {
     const jobId = parseInt((req.params.jobId ?? "").toString());
     if (isNaN(jobId)) {
-      res.status(400).json({ error: "Invalid job ID" });
+      res.status(400).json({ error: "ID de vaga inválido" });
       return;
     }
 
@@ -165,7 +165,7 @@ export const reorderStages = async (req: Request, res: Response) => {
     const parsed = reorderStagesSchema.safeParse(req.body);
     if (!parsed.success) {
       res.status(400).json({
-        error: "Validation failed",
+        error: "Dados inválidos",
         details: parsed.error.flatten().fieldErrors,
       });
       return;
@@ -181,7 +181,7 @@ export const reorderStages = async (req: Request, res: Response) => {
       `Failed to reorder pipeline stages for job id=${req.params.jobId} - user ${req.user?.id}: ${getErrorMessage(error)}`,
     );
     res.status(500).json({
-      error: "Failed to reorder stages",
+      error: "Não foi possível reordenar as etapas",
       message: getErrorMessage(error) || "Unknown server error",
     });
   }
@@ -192,7 +192,7 @@ export const deleteStage = async (req: Request, res: Response) => {
     const jobId = parseInt((req.params.jobId ?? "").toString());
     const stageId = parseInt((req.params.stageId ?? "").toString());
     if (isNaN(jobId) || isNaN(stageId)) {
-      res.status(400).json({ error: "Invalid job ID or stage ID" });
+      res.status(400).json({ error: "ID de vaga ou de etapa inválido" });
       return;
     }
 
@@ -201,7 +201,7 @@ export const deleteStage = async (req: Request, res: Response) => {
 
     const stage = await pipelineService.getById(stageId);
     if (!stage || stage.jobId !== jobId) {
-      res.status(404).json({ error: "Stage not found" });
+      res.status(404).json({ error: "Etapa não encontrada" });
       return;
     }
 
@@ -210,7 +210,7 @@ export const deleteStage = async (req: Request, res: Response) => {
     );
     const result = await pipelineService.delete(jobId, stageId);
     if (!result) {
-      res.status(404).json({ error: "Stage not found" });
+      res.status(404).json({ error: "Etapa não encontrada" });
       return;
     }
 
@@ -229,6 +229,6 @@ export const deleteStage = async (req: Request, res: Response) => {
     logger.error(
       `Failed to delete pipeline stage id=${req.params.stageId} for job id=${req.params.jobId} - user ${req.user?.id}: ${getErrorMessage(error)}`,
     );
-    res.status(500).json({ error: "Failed to delete stage" });
+    res.status(500).json({ error: "Não foi possível excluir a etapa" });
   }
 };

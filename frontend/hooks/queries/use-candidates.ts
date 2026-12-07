@@ -296,7 +296,7 @@ export function useUpdateCandidateBasicDetails() {
       if (!res.ok) {
         throw new Error(
           (json as { error?: string } | null)?.error ??
-            "Failed to update candidate",
+            "Não foi possível atualizar o candidato",
         );
       }
 

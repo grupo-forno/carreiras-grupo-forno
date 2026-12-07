@@ -29,8 +29,8 @@ import { Spinner } from "@/components/ui/spinner";
 function InvalidLink() {
   return (
     <AuthShell
-      title="This link is no longer valid"
-      description="The link is invalid, has expired, or has already been used. Request a new one to continue."
+      title="Este link não é mais válido"
+      description="O link é inválido, expirou ou já foi usado. Solicite um novo para continuar."
     >
       <div className="flex flex-col items-start gap-6">
         <span className="flex size-12 items-center justify-center rounded-full bg-muted text-muted-foreground">
@@ -40,7 +40,7 @@ function InvalidLink() {
           href="/forgot-password"
           className={buttonVariants({ size: "lg", className: "w-full" })}
         >
-          Request a new link
+          Solicitar novo link
         </Link>
       </div>
     </AuthShell>
@@ -50,8 +50,8 @@ function InvalidLink() {
 function PasswordSaved() {
   return (
     <AuthShell
-      title="Password saved"
-      description="You can now sign in with your new password."
+      title="Senha salva"
+      description="Agora você já pode entrar com sua nova senha."
     >
       <div className="flex flex-col items-start gap-6">
         <span className="flex size-12 items-center justify-center rounded-full bg-muted text-foreground">
@@ -65,7 +65,7 @@ function PasswordSaved() {
           href="/login"
           className={buttonVariants({ size: "lg", className: "w-full" })}
         >
-          Sign in
+          Entrar
         </Link>
       </div>
     </AuthShell>
@@ -122,15 +122,15 @@ function ResetPasswordForm() {
 
   return (
     <AuthShell
-      title="Set your password"
-      description="Choose the password you will use to sign in to OpenATS."
+      title="Defina sua senha"
+      description="Escolha a senha que você vai usar para entrar no OpenATS."
     >
       <form onSubmit={handleSubmit}>
         <FieldGroup>
           <FormAlert message={error} />
 
           <Field>
-            <FieldLabel htmlFor="new-password">New password</FieldLabel>
+            <FieldLabel htmlFor="new-password">Nova senha</FieldLabel>
             <PasswordInput
               id="new-password"
               name="new-password"
@@ -150,7 +150,7 @@ function ResetPasswordForm() {
           </Field>
 
           <Field>
-            <FieldLabel htmlFor="confirm-password">Confirm password</FieldLabel>
+            <FieldLabel htmlFor="confirm-password">Confirmar senha</FieldLabel>
             <PasswordInput
               id="confirm-password"
               name="confirm-password"
@@ -169,7 +169,7 @@ function ResetPasswordForm() {
             disabled={submitting}
           >
             {submitting ? <Spinner /> : null}
-            Save password
+            Salvar senha
           </Button>
         </FieldGroup>
       </form>

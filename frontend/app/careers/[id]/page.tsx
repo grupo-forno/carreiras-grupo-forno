@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { CareersFooter, CareersNav } from "../_components/careers-jobs-list";
+import { safeWebsite } from "../_lib/careers-utils";
 import { JobApplicationForm } from "./_components/job-application-form";
 import { getCompanyInfo, getPublicJob, getPublicQuestions } from "../_lib/careers-api";
 import { jobMetadata, jobPostingData, serializeJsonLd } from "../_lib/job-seo";
@@ -34,7 +36,9 @@ export default async function JobApplicationPage({ params }: PageProps) {
           dangerouslySetInnerHTML={{ __html: serializeJsonLd(posting) }}
         />
       )}
+      <CareersNav website={safeWebsite(company?.website)} />
       <JobApplicationForm job={job} questions={questions} />
+      <CareersFooter brand={company ? { name: company.name, logoUrl: company.logoUrl, description: company.description, website: company.website } : null} />
     </>
   );
 }

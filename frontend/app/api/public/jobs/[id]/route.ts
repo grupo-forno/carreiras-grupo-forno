@@ -34,7 +34,7 @@ export async function GET(
   const { id } = await Promise.resolve(context.params);
   if (!id || !/^\d+$/.test(id)) {
     return NextResponse.json(
-      { error: "Invalid job id" },
+      { error: "ID da vaga inválido" },
       { status: 400, headers: publicApiCorsHeaders(request) },
     );
   }

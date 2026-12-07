@@ -35,37 +35,37 @@ export function interviewerBookedEmail(input: {
   const time = formatEmailTime(input.scheduledAt, input.timeZone);
   const zone = input.timeZone ?? "UTC";
   return {
-    subject: `Interview booked: ${input.candidateName}, ${date} at ${time}`,
+    subject: `Entrevista marcada: ${input.candidateName}, ${date} às ${time}`,
     html: renderEmailLayout({
       companyName: input.companyName,
-      heading: "You have an interview",
+      heading: "Você tem uma entrevista",
       subtitle: `${date} · ${time}`,
       bodyHtml: [
-        emailParagraph(`Hello ${escapeHtml(input.interviewerName)},`),
+        emailParagraph(`Olá, ${escapeHtml(input.interviewerName)}!`),
         emailParagraph(
-          `You are interviewing <strong>${escapeHtml(input.candidateName)}</strong>` +
-            (input.jobTitle ? ` for <strong>${escapeHtml(input.jobTitle)}</strong>` : "") +
+          `Você vai entrevistar <strong>${escapeHtml(input.candidateName)}</strong>` +
+            (input.jobTitle ? ` para a vaga de <strong>${escapeHtml(input.jobTitle)}</strong>` : "") +
             ".",
         ),
         emailDetails([
-          emailDetailRow("Interview", escapeHtml(input.eventName)),
-          emailDetailRow("Date", date),
-          emailDetailRow("Time", `${time} (${escapeHtml(zone)})`),
-          emailDetailRow("Duration", `${input.durationMinutes} minutes`),
-          emailDetailRow("Interview type", input.eventType === "onsite" ? "On-site" : "Virtual"),
-          ...(input.location ? [emailDetailRow("Location", escapeHtml(input.location))] : []),
+          emailDetailRow("Entrevista", escapeHtml(input.eventName)),
+          emailDetailRow("Data", date),
+          emailDetailRow("Horário", `${time} (${escapeHtml(zone)})`),
+          emailDetailRow("Duração", `${input.durationMinutes} minutos`),
+          emailDetailRow("Tipo de entrevista", input.eventType === "onsite" ? "Presencial" : "Online"),
+          ...(input.location ? [emailDetailRow("Local", escapeHtml(input.location))] : []),
           ...(input.meetingUrl
             ? [
                 emailDetailRow(
-                  "Meeting link",
+                  "Link da reunião",
                   `<a href="${escapeHtml(input.meetingUrl)}" style="color:#145962;word-break:break-all">${escapeHtml(input.meetingUrl)}</a>`,
                 ),
               ]
             : input.eventType === "onsite"
               ? []
-              : [emailDetailRow("Meeting link", "None yet. Add one on the candidate's page.")]),
+              : [emailDetailRow("Link da reunião", "Ainda não tem. Adicione na página do candidato.")]),
         ]),
-        emailButton(input.candidateUrl, "Open the candidate"),
+        emailButton(input.candidateUrl, "Abrir o candidato"),
         emailLinkFallback(input.candidateUrl),
       ].join(""),
     }),

@@ -28,17 +28,17 @@ describe("postedLabel", () => {
   const now = new Date("2026-09-09T15:00:00").getTime();
 
   it("speaks in days, then weeks, then a date", () => {
-    expect(postedLabel("2026-09-09T08:00:00", now)).toBe("Posted today");
-    expect(postedLabel("2026-09-08T22:00:00", now)).toBe("Posted yesterday");
-    expect(postedLabel("2026-09-04T10:00:00", now)).toBe("Posted 5 days ago");
-    expect(postedLabel("2026-09-02T10:00:00", now)).toBe("Posted 1 week ago");
-    expect(postedLabel("2026-08-20T10:00:00", now)).toBe("Posted 2 weeks ago");
-    expect(postedLabel("2026-06-01T10:00:00", now)).toBe("Posted Jun 1, 2026");
+    expect(postedLabel("2026-09-09T08:00:00", now)).toBe("Publicada hoje");
+    expect(postedLabel("2026-09-08T22:00:00", now)).toBe("Publicada ontem");
+    expect(postedLabel("2026-09-04T10:00:00", now)).toBe("Publicada há 5 dias");
+    expect(postedLabel("2026-09-02T10:00:00", now)).toBe("Publicada há 1 semana");
+    expect(postedLabel("2026-08-20T10:00:00", now)).toBe("Publicada há 2 semanas");
+    expect(postedLabel("2026-06-01T10:00:00", now)).toBe("Publicada em 01/06/2026");
   });
 
   it("is null for a date it cannot read, and never says a future date is old", () => {
     expect(postedLabel("garbage", now)).toBeNull();
-    expect(postedLabel("2026-09-20T10:00:00", now)).toBe("Posted today");
+    expect(postedLabel("2026-09-20T10:00:00", now)).toBe("Publicada hoje");
   });
 });
 
@@ -56,7 +56,7 @@ describe("filterJobs", () => {
     expect(ids(filterJobs(jobs, f({ search: "qa" })))).toEqual([1]);
     expect(ids(filterJobs(jobs, f({ search: "REMOTE" })))).toEqual([2]);
     expect(ids(filterJobs(jobs, f({ search: "design" })))).toEqual([2]);
-    expect(ids(filterJobs(jobs, f({ search: "internship" })))).toEqual([3]);
+    expect(ids(filterJobs(jobs, f({ search: "estágio" })))).toEqual([3]);
   });
 
   it("narrows by department, job type and location", () => {

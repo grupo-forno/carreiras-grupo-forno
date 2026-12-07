@@ -16,12 +16,12 @@ export default function DashboardError({
 
   return (
     <div className="flex flex-col items-center justify-center h-full min-h-[400px] gap-4">
-      <h2 className="text-lg font-semibold">Something went wrong</h2>
+      <h2 className="text-lg font-semibold">Algo deu errado</h2>
       <p className="text-sm text-muted-foreground max-w-sm text-center">
-        An unexpected error occurred. Try again or reload the page.
+        Ocorreu um erro inesperado. Tente novamente ou recarregue a página.
       </p>
       <Button onClick={reset} variant="outline">
-        Try again
+        Tentar novamente
       </Button>
     </div>
   );

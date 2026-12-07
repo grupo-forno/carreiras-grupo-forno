@@ -245,19 +245,19 @@ function HiringPipeline() {
         {board.isError ? (
           <div className="flex h-full flex-col items-center justify-center gap-3 px-6 text-center">
             <p className="text-[15px] font-semibold text-slate-900 dark:text-neutral-100">
-              The pipeline could not be loaded
+              Não foi possível carregar o funil de seleção
             </p>
             <p className="text-sm text-slate-500 dark:text-neutral-400">
-              Check your connection and try again.
+              Verifique sua conexão e tente novamente.
             </p>
             <Button variant="cancel" className="h-9 px-4 text-sm" onClick={() => board.refetch()}>
-              Try again
+              Tentar novamente
             </Button>
           </div>
         ) : !isLoadingStages && stages.length === 0 ? (
           <div className="flex h-full items-center justify-center px-6">
             <p className="text-sm text-slate-500 dark:text-neutral-400">
-              This job has no pipeline stages yet. Add some under Hiring Process.
+              Esta vaga ainda não tem etapas no funil de seleção. Adicione etapas em Processo seletivo.
             </p>
           </div>
         ) : (

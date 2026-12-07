@@ -14,7 +14,7 @@ export async function getAllowedOrigins(_req: Request, res: Response) {
     res.status(200).json({ data: { origins } });
   } catch (error) {
     logger.error(`Failed to load allowed origins: ${getErrorMessage(error)}`);
-    res.status(500).json({ error: "Failed to load allowed origins" });
+    res.status(500).json({ error: "Não foi possível carregar as origens permitidas" });
   }
 }
 
@@ -24,7 +24,7 @@ export async function putAllowedOrigins(req: Request, res: Response) {
     if (!parsed.success) {
       logger.warn(`Allowed origins update validation failed - user ${req.user?.id}: ${JSON.stringify(parsed.error.flatten())}`);
       res.status(400).json({
-        error: "Validation failed",
+        error: "Dados inválidos",
         details: parsed.error.flatten(),
       });
       return;
@@ -37,6 +37,6 @@ export async function putAllowedOrigins(req: Request, res: Response) {
     res.status(200).json({ data: { origins } });
   } catch (error) {
     logger.error(`Failed to update allowed origins - user ${req.user?.id}: ${getErrorMessage(error)}`);
-    res.status(500).json({ error: "Failed to update allowed origins" });
+    res.status(500).json({ error: "Não foi possível atualizar as origens permitidas" });
   }
 }

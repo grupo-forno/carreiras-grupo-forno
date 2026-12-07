@@ -21,7 +21,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { OFFER_STATUS_STYLES } from "./constants";
+import { CANDIDATE_STATUS_LABELS, OFFER_STATUS_LABELS, OFFER_STATUS_STYLES } from "./constants";
 import { formatDate } from "@/lib/format";
 import { useIsManager } from "@/hooks/use-role";
 import type { useMoveCandidateStage } from "@/hooks/queries/use-candidates";
@@ -75,7 +75,7 @@ export function CandidateHeader({
     label: stage.name,
   }));
   const selectedStageName =
-    selectedStage?.name ?? candidate.stageName ?? "Select stage";
+    selectedStage?.name ?? candidate.stageName ?? "Selecionar etapa";
 
   return (
     <div className="shrink-0 border-b border-slate-200 bg-white dark:border-neutral-800 dark:bg-neutral-950">
@@ -87,7 +87,7 @@ export function CandidateHeader({
             </h1>
             <div className="mt-1 flex flex-wrap items-center gap-2 text-sm font-medium text-slate-500 dark:text-neutral-400">
               <span className="truncate">
-                {candidate.jobTitle ?? "Unknown position"}
+                {candidate.jobTitle ?? "Vaga desconhecida"}
               </span>
               <Badge
                 className={`rounded-md border-none px-2.5 py-0.5 text-xs font-bold uppercase tracking-wider shadow-none ${
@@ -102,13 +102,13 @@ export function CandidateHeader({
                           : "bg-slate-100 text-slate-500 dark:bg-neutral-800 dark:text-neutral-400"
                 }`}
               >
-                {candidate.status}
+                {CANDIDATE_STATUS_LABELS[candidate.status] ?? candidate.status}
               </Badge>
               <button
                 type="button"
                 onClick={onViewScores}
                 disabled={!onViewScores}
-                title="See the score breakdown"
+                title="Ver o detalhamento da pontuação"
                 className="cursor-pointer rounded-md disabled:cursor-default"
               >
                 <ScoreBadge
@@ -125,7 +125,7 @@ export function CandidateHeader({
                 <Badge
                   className={`${offerStyle?.bg} ${offerStyle?.text} rounded-md border-none px-2.5 py-0.5 text-xs font-bold uppercase tracking-wider shadow-none`}
                 >
-                  Offer {offer.status}
+                  Proposta: {OFFER_STATUS_LABELS[offer.status] ?? offer.status}
                 </Badge>
               )}
             </div>
@@ -146,14 +146,14 @@ export function CandidateHeader({
                   icon={CallIcon}
                   className="size-5 shrink-0 text-theme dark:text-primary"
                 />
-                <span>{candidate.phone ?? "No phone"}</span>
+                <span>{candidate.phone ?? "Sem telefone"}</span>
               </div>
               <div className="inline-flex items-center gap-2 font-medium">
                 <HugeiconsIcon
                   icon={Clock01Icon}
                   className="size-5 shrink-0 text-theme dark:text-primary"
                 />
-                <span>Applied {formatDate(candidate.appliedAt)}</span>
+                <span>Candidatura em {formatDate(candidate.appliedAt)}</span>
               </div>
             </div>
           </div>
@@ -166,7 +166,7 @@ export function CandidateHeader({
               className="h-9 gap-2 px-3.5 text-sm"
             >
               <HugeiconsIcon icon={File01Icon} className="size-4" strokeWidth={1.75} />
-              View CV
+              Ver currículo
             </Button>
 
             <Select
@@ -178,7 +178,7 @@ export function CandidateHeader({
               }
             >
               <SelectTrigger
-                aria-label="Pipeline stage"
+                aria-label="Etapa do funil de seleção"
                 className="h-9! rounded-md border border-slate-300 bg-transparent px-3 text-sm font-medium text-slate-700 shadow-none hover:bg-slate-50 focus:ring-0 dark:border-neutral-600 dark:text-neutral-200 dark:hover:bg-neutral-800"
               >
                 <SelectValue>{selectedStageName}</SelectValue>
@@ -201,7 +201,7 @@ export function CandidateHeader({
                   onClick={onCancelStageChange}
                   className="h-9 px-3.5 text-sm"
                 >
-                  Cancel
+                  Cancelar
                 </Button>
                 <Button
                   type="button"
@@ -210,7 +210,7 @@ export function CandidateHeader({
                   className="h-9 gap-2 border-none bg-theme px-3.5 text-sm font-semibold text-white hover:bg-theme-hover"
                 >
                   {moveStageMutation.isPending && <Spinner className="size-3.5" />}
-                  {moveStageMutation.isPending ? "Saving" : "Save"}
+                  {moveStageMutation.isPending ? "Salvando" : "Salvar"}
                 </Button>
               </>
             )}
@@ -223,7 +223,7 @@ export function CandidateHeader({
                   className="h-9 gap-2 px-3.5 text-sm"
                 >
                   <HugeiconsIcon icon={Edit02Icon} className="size-4" strokeWidth={1.75} />
-                  Edit
+                  Editar
                 </Button>
                 <RowDeleteButton onClick={onDelete} className="h-9 px-3.5" />
               </>
@@ -232,8 +232,8 @@ export function CandidateHeader({
             <span aria-hidden className="mx-1 hidden h-6 w-px bg-slate-300 lg:block dark:bg-neutral-700" />
             <Button
               variant="ghost"
-              aria-label="Close"
-              title="Close"
+              aria-label="Fechar"
+              title="Fechar"
               onClick={onClose}
               className="size-9 rounded-full p-0 text-slate-500 hover:bg-slate-100 hover:text-slate-900 dark:text-neutral-400 dark:hover:bg-neutral-800 dark:hover:text-neutral-100"
             >

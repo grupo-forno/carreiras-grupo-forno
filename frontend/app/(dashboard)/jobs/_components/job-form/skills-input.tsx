@@ -23,7 +23,7 @@ export function SkillsInput({
   return (
     <div className="space-y-2.5">
       <Label className="text-sm font-semibold text-slate-700 dark:text-neutral-300">
-        Skills
+        Habilidades
       </Label>
       <div className="min-h-10 p-1.5 flex flex-wrap gap-2 border border-slate-300 dark:border-neutral-600 rounded-lg bg-gray-100 dark:bg-neutral-800 transition-[border-color] duration-300 ease-in-out focus-within:border-theme dark:focus-within:border-theme">
         {skills.map((skill) => (
@@ -46,7 +46,7 @@ export function SkillsInput({
           value={skillInput}
           onChange={(e) => onSkillInputChange(e.target.value)}
           onKeyDown={onAddSkill}
-          placeholder={skills.length === 0 ? "Type and press enter..." : ""}
+          placeholder={skills.length === 0 ? "Digite e pressione Enter..." : ""}
           className="flex-1 min-w-30 bg-transparent border-none outline-none text-sm px-1 placeholder:text-slate-300 dark:placeholder:text-neutral-600 text-slate-900 dark:text-neutral-100"
         />
       </div>

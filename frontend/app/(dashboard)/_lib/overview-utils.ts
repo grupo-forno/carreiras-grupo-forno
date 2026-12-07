@@ -4,9 +4,9 @@ export type Period = "7d" | "30d" | "90d";
 export type Tone = "good" | "bad" | "neutral";
 
 export const PERIODS: { value: Period; label: string; days: number }[] = [
-  { value: "7d", label: "Last 7 days", days: 7 },
-  { value: "30d", label: "Last 30 days", days: 30 },
-  { value: "90d", label: "Last 90 days", days: 90 },
+  { value: "7d", label: "Últimos 7 dias", days: 7 },
+  { value: "30d", label: "Últimos 30 dias", days: 30 },
+  { value: "90d", label: "Últimos 90 dias", days: 90 },
 ];
 
 export const periodOf = (value: Period) => PERIODS.find((p) => p.value === value) ?? PERIODS[0];
@@ -29,19 +29,19 @@ export interface Kpi {
 }
 
 /** Drop a trailing ".0" */
-const trim = (n: number) => (Number.isInteger(n) ? String(n) : n.toFixed(1));
+const trim = (n: number) => (Number.isInteger(n) ? String(n) : n.toFixed(1).replace(".", ","));
 
-/** e.g. "+12.5%" or "No change" */
+/** e.g. "+12,5%" or "Sem alteração" */
 export function percentDelta(pct: number | null): Delta | null {
   if (pct === null) return null;
-  if (pct === 0) return { text: "No change", tone: "neutral" };
+  if (pct === 0) return { text: "Sem alteração", tone: "neutral" };
   return { text: `${pct > 0 ? "+" : "-"}${trim(Math.abs(pct))}%`, tone: pct > 0 ? "good" : "bad" };
 }
 
 /** Percentage points */
 export function pointsDelta(points: number | null): Delta | null {
   if (points === null) return null;
-  if (points === 0) return { text: "No change", tone: "neutral" };
+  if (points === 0) return { text: "Sem alteração", tone: "neutral" };
   return {
     text: `${points > 0 ? "+" : "-"}${trim(Math.abs(points))} pts`,
     tone: points > 0 ? "good" : "bad",
@@ -51,10 +51,10 @@ export function pointsDelta(points: number | null): Delta | null {
 /** Fewer days is better */
 export function fasterDelta(days: number | null): Delta | null {
   if (days === null) return null;
-  if (days === 0) return { text: "No change", tone: "neutral" };
+  if (days === 0) return { text: "Sem alteração", tone: "neutral" };
   const n = trim(Math.abs(days));
-  const unit = Math.abs(days) === 1 ? "day" : "days";
-  return days > 0 ? { text: `${n} ${unit} faster`, tone: "good" } : { text: `${n} ${unit} slower`, tone: "bad" };
+  const unit = Math.abs(days) === 1 ? "dia" : "dias";
+  return days > 0 ? { text: `${n} ${unit} mais rápido`, tone: "good" } : { text: `${n} ${unit} mais lento`, tone: "bad" };
 }
 
 const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
@@ -64,62 +64,62 @@ export function buildKpis(summary: AnalyticsReport["summary"]): Kpi[] {
   return [
     {
       key: "applications",
-      label: "New applications",
+      label: "Novas candidaturas",
       value: String(s.newCandidates),
       delta: percentDelta(s.totalCandidatesDeltaPct),
-      hint: `${plural(s.totalCandidates, "candidate", "candidates")} in total`,
+      hint: `${plural(s.totalCandidates, "candidato", "candidatos")} no total`,
     },
     {
       key: "positions",
-      label: "Open positions",
+      label: "Vagas abertas",
       value: String(s.openPositions),
       delta: null,
-      hint: "Jobs that are open right now",
+      hint: "Vagas abertas neste momento",
     },
     {
       key: "timeToHire",
-      label: "Time to hire",
+      label: "Tempo para contratar",
       value: s.avgTimeToHireDays === null ? "—" : trim(s.avgTimeToHireDays),
-      unit: s.avgTimeToHireDays === null ? undefined : s.avgTimeToHireDays === 1 ? "day" : "days",
+      unit: s.avgTimeToHireDays === null ? undefined : s.avgTimeToHireDays === 1 ? "dia" : "dias",
       delta: fasterDelta(s.avgTimeToHireDeltaDays),
       hint:
         s.avgTimeToHireDays === null
-          ? "No offer was accepted in this period"
-          : "From applying to an accepted offer",
+          ? "Nenhuma proposta foi aceita neste período"
+          : "Da candidatura até a proposta aceita",
     },
     {
       key: "offerRate",
-      label: "Offer acceptance",
+      label: "Aceitação de propostas",
       value: s.offerAcceptanceRate === null ? "—" : `${trim(s.offerAcceptanceRate)}%`,
       delta: pointsDelta(s.offerAcceptanceRateDeltaPct),
       hint:
         s.offersSent === 0
-          ? "No offer was sent in this period"
-          : `${plural(s.offersSent, "offer", "offers")} sent in this period`,
+          ? "Nenhuma proposta foi enviada neste período"
+          : `${plural(s.offersSent, "proposta enviada", "propostas enviadas")} neste período`,
     },
   ];
 }
 
-/** e.g. "today", "23 days" */
+/** e.g. "hoje", "23 dias" */
 export function ageLabel(days: number): string {
-  if (days <= 0) return "today";
-  return plural(days, "day", "days");
+  if (days <= 0) return "hoje";
+  return plural(days, "dia", "dias");
 }
 
 const sameDay = (a: Date, b: Date) =>
   a.getFullYear() === b.getFullYear() && a.getMonth() === b.getMonth() && a.getDate() === b.getDate();
 
-/** e.g. "Today, 2:30 PM" in the viewer's time zone */
+/** e.g. "Hoje, 14:30" in the viewer's time zone */
 export function interviewWhen(iso: string, now: number): string {
   const date = new Date(iso);
   if (Number.isNaN(date.getTime())) return "";
-  const time = date.toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" });
+  const time = date.toLocaleTimeString("pt-BR", { hour: "2-digit", minute: "2-digit" });
   const today = new Date(now);
   const tomorrow = new Date(now);
   tomorrow.setDate(today.getDate() + 1);
-  if (sameDay(date, today)) return `Today, ${time}`;
-  if (sameDay(date, tomorrow)) return `Tomorrow, ${time}`;
-  const day = date.toLocaleDateString(undefined, { weekday: "short", day: "numeric", month: "short" });
+  if (sameDay(date, today)) return `Hoje, ${time}`;
+  if (sameDay(date, tomorrow)) return `Amanhã, ${time}`;
+  const day = date.toLocaleDateString("pt-BR", { weekday: "short", day: "numeric", month: "short" });
   return `${day}, ${time}`;
 }
 

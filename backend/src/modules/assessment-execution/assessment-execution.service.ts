@@ -60,7 +60,7 @@ export type InviteCandidateResult = {
 /** The attempt was already submitted (or never started), so it cannot be completed now. */
 export class AttemptNotInProgressError extends Error {
   constructor() {
-    super("Attempt is not in 'started' status");
+    super("A tentativa não está em andamento");
     this.name = "AttemptNotInProgressError";
   }
 }
@@ -147,7 +147,7 @@ export const assessmentExecutionService = {
           kind: "assessment_invite",
           ...email,
         });
-        if (!result.sent) throw new Error(result.error ?? "The invitation email could not be sent");
+        if (!result.sent) throw new Error(result.error ?? "Não foi possível enviar o e-mail do convite");
         didSendInvite = true;
       }
     }
@@ -457,7 +457,7 @@ export const assessmentExecutionService = {
       .select()
       .from(candidateAssessmentAttempts)
       .where(eq(candidateAssessmentAttempts.id, attemptId));
-    if (!attempt) throw new Error("Attempt not found");
+    if (!attempt) throw new Error("Tentativa não encontrada");
 
     const questions = await tx
       .select({ id: assessmentQuestions.id, points: assessmentQuestions.points })
@@ -593,9 +593,9 @@ export const assessmentExecutionService = {
         .select()
         .from(candidateAssessmentAttempts)
         .where(eq(candidateAssessmentAttempts.id, attemptId));
-      if (!attempt) throw new GradingError("Attempt not found", 404);
+      if (!attempt) throw new GradingError("Tentativa não encontrada", 404);
       if (attempt.status !== "completed") {
-        throw new GradingError("Only a completed attempt can be graded", 400);
+        throw new GradingError("Só é possível avaliar uma tentativa concluída", 400);
       }
 
       const [question] = await tx
@@ -607,12 +607,12 @@ export const assessmentExecutionService = {
             eq(assessmentQuestions.assessmentId, attempt.assessmentId),
           ),
         );
-      if (!question) throw new GradingError("Question not found", 404);
+      if (!question) throw new GradingError("Pergunta não encontrada", 404);
       if (!isWrittenType(question.questionType)) {
-        throw new GradingError("Only written answers are graded by hand", 400);
+        throw new GradingError("Só respostas escritas são corrigidas manualmente", 400);
       }
       if (points < 0 || points > Number(question.points)) {
-        throw new GradingError(`Points must be between 0 and ${Number(question.points)}`, 400);
+        throw new GradingError(`A pontuação deve ficar entre 0 e ${Number(question.points)}`, 400);
       }
 
       const updated = await tx
@@ -625,7 +625,7 @@ export const assessmentExecutionService = {
           ),
         )
         .returning({ id: candidateAssessmentAnswers.id });
-      if (updated.length === 0) throw new GradingError("There is no answer to grade", 404);
+      if (updated.length === 0) throw new GradingError("Não há resposta para avaliar", 404);
 
       return assessmentExecutionService.finalizeIfGraded(tx, attemptId);
     });

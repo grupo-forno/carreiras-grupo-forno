@@ -51,7 +51,7 @@ export function ButtonView({ node, updateAttributes, deleteNode, editor, getPos,
         <span
           data-drag-handle=""
           contentEditable={false}
-          title="Drag to move"
+          title="Arraste para mover"
           className="-ml-7 mt-2 flex size-5 cursor-grab items-center justify-center rounded text-slate-400 opacity-0 transition-opacity group-hover/button:opacity-100 hover:text-slate-600 active:cursor-grabbing dark:text-neutral-500"
         >
           <HugeiconsIcon icon={DragDropVerticalIcon} className="size-4" />
@@ -63,7 +63,7 @@ export function ButtonView({ node, updateAttributes, deleteNode, editor, getPos,
             render={
               <button
                 type="button"
-                title={editable ? "Edit the button" : undefined}
+                title={editable ? "Editar o botão" : undefined}
                 className={`cursor-pointer rounded-md outline-offset-4 ${
                   selected || open ? "outline-2 outline-theme/60" : "hover:outline-2 hover:outline-slate-300"
                 }`}
@@ -72,20 +72,20 @@ export function ButtonView({ node, updateAttributes, deleteNode, editor, getPos,
           >
             {/* Drawn like the real email button in email-layout.ts */}
             <span className="pointer-events-none inline-block rounded-md bg-[#145962] px-[22px] py-3 text-[15px] leading-tight font-semibold text-white">
-              {label || "Button text"}
+              {label || "Texto do botão"}
             </span>
           </PopoverTrigger>
           <PopoverContent className="w-80 p-3" align="start">
             <div className="space-y-3">
               <div className="space-y-1.5">
                 <Label htmlFor="email-button-label" className="text-xs font-medium text-slate-600 dark:text-neutral-400">
-                  Button text
+                  Texto do botão
                 </Label>
                 <Input
                   id="email-button-label"
                   value={label}
                   maxLength={60}
-                  placeholder="e.g. View your offer"
+                  placeholder="Ex.: Ver sua proposta"
                   onChange={(e) => updateAttributes({ label: e.target.value })}
                   className="h-8 text-sm"
                 />
@@ -97,7 +97,7 @@ export function ButtonView({ node, updateAttributes, deleteNode, editor, getPos,
                 <Input
                   id="email-button-link"
                   value={href}
-                  placeholder="https://… or a link variable"
+                  placeholder="https://… ou uma variável de link"
                   onChange={(e) => updateAttributes({ href: e.target.value.trim() })}
                   className="h-8 text-sm"
                 />
@@ -117,16 +117,16 @@ export function ButtonView({ node, updateAttributes, deleteNode, editor, getPos,
                 )}
                 {href && !linkOk && (
                   <p className="text-xs text-red-600 dark:text-red-400">
-                    Use a full address starting with https://, or a link variable.
+                    Use um endereço completo começando com https://, ou uma variável de link.
                   </p>
                 )}
               </div>
               <div className="flex items-center justify-between gap-2 border-t border-slate-200 pt-3 dark:border-neutral-800">
                 <div className="flex gap-1">
-                  <Button type="button" variant="cancel" size="icon" className="size-8" title="Move up" aria-label="Move up" onClick={() => move(-1)}>
+                  <Button type="button" variant="cancel" size="icon" className="size-8" title="Mover para cima" aria-label="Mover para cima" onClick={() => move(-1)}>
                     <HugeiconsIcon icon={ArrowUp01Icon} className="size-4" />
                   </Button>
-                  <Button type="button" variant="cancel" size="icon" className="size-8" title="Move down" aria-label="Move down" onClick={() => move(1)}>
+                  <Button type="button" variant="cancel" size="icon" className="size-8" title="Mover para baixo" aria-label="Mover para baixo" onClick={() => move(1)}>
                     <HugeiconsIcon icon={ArrowDown01Icon} className="size-4" />
                   </Button>
                   <Button
@@ -134,8 +134,8 @@ export function ButtonView({ node, updateAttributes, deleteNode, editor, getPos,
                     variant="cancel"
                     size="icon"
                     className="size-8 hover:border-red-300 hover:text-red-600"
-                    title="Remove the button"
-                    aria-label="Remove the button"
+                    title="Remover o botão"
+                    aria-label="Remover o botão"
                     onClick={() => deleteNode()}
                   >
                     <HugeiconsIcon icon={Delete02Icon} className="size-4" />
@@ -146,7 +146,7 @@ export function ButtonView({ node, updateAttributes, deleteNode, editor, getPos,
                   className="h-8 bg-theme px-3 text-sm text-white hover:bg-theme-hover"
                   onClick={() => setOpen(false)}
                 >
-                  Done
+                  Concluir
                 </Button>
               </div>
             </div>
@@ -158,7 +158,7 @@ export function ButtonView({ node, updateAttributes, deleteNode, editor, getPos,
           }`}
         >
           <HugeiconsIcon icon={linkOk ? Link01Icon : Alert02Icon} className="size-3.5 shrink-0" />
-          <span className="max-w-80 truncate">{linkOk ? href : "No link yet. Click the button to add one."}</span>
+          <span className="max-w-80 truncate">{linkOk ? href : "Ainda sem link. Clique no botão para adicionar um."}</span>
         </p>
       </div>
     </NodeViewWrapper>

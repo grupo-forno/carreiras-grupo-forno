@@ -39,53 +39,53 @@ function notice(
   hasResume: boolean,
   workerMissing: boolean,
 ): string | null {
-  if (!hasResume) return "This candidate has no CV.";
+  if (!hasResume) return "Este candidato não tem currículo.";
   // Worker is not running, so say that
   if (workerMissing && (!cvText || cvText.status === "pending")) {
-    return "Waiting for the background worker, which is not running. This CV will be read, and will appear in CV search, once an administrator starts it.";
+    return "Aguardando o processo em segundo plano, que não está em execução. Este currículo será lido e aparecerá na busca de currículos assim que um administrador iniciá-lo.";
   }
-  if (!cvText) return "The text of this CV has not been read yet.";
-  if (cvText.status === "pending") return "Reading the CV. This usually takes a few seconds.";
+  if (!cvText) return "O texto deste currículo ainda não foi lido.";
+  if (cvText.status === "pending") return "Lendo o currículo. Isso costuma levar alguns segundos.";
   if (cvText.status === "empty") {
-    return "No text could be read from this CV. It may be a scan or a photo, so this candidate will not appear in CV search.";
+    return "Não foi possível ler nenhum texto deste currículo. Pode ser um documento escaneado ou uma foto, então este candidato não aparecerá na busca de currículos.";
   }
   if (cvText.status === "failed") {
-    return "This CV could not be read, so this candidate will not appear in CV search.";
+    return "Não foi possível ler este currículo, então este candidato não aparecerá na busca de currículos.";
   }
   return null;
 }
 
 const SECTION_TITLES: Record<string, string> = {
-  header: "Top of the CV",
-  summary: "Summary",
-  experience: "Experience",
-  education: "Education",
-  skills: "Skills",
-  certifications: "Certifications",
-  projects: "Projects",
-  languages: "Languages",
-  references: "References",
-  other: "Other",
+  header: "Topo do currículo",
+  summary: "Resumo",
+  experience: "Experiência",
+  education: "Formação",
+  skills: "Habilidades",
+  certifications: "Certificações",
+  projects: "Projetos",
+  languages: "Idiomas",
+  references: "Referências",
+  other: "Outros",
 };
 
 /** Section heading from the CV, or our default */
 const sectionTitle = (section: { key: string; heading: string | null }) =>
-  section.heading ?? SECTION_TITLES[section.key] ?? "Other";
+  section.heading ?? SECTION_TITLES[section.key] ?? "Outros";
 
 const EDUCATION_LABELS: Record<string, string> = {
-  secondary: "Secondary school",
-  diploma: "Diploma",
-  bachelor: "Bachelor's degree",
-  master: "Master's degree",
-  doctorate: "Doctorate",
+  secondary: "Ensino médio",
+  diploma: "Curso técnico",
+  bachelor: "Graduação",
+  master: "Mestrado",
+  doctorate: "Doutorado",
 };
 
-/** e.g. "About 5 years" */
+/** e.g. "Cerca de 5 anos" */
 export function experienceLabel(years: number | null | undefined): string {
-  if (years === null || years === undefined) return "Not found";
-  if (years < 1) return "Under 1 year";
+  if (years === null || years === undefined) return "Não encontrado";
+  if (years < 1) return "Menos de 1 ano";
   const rounded = Math.round(years);
-  return `About ${rounded} ${rounded === 1 ? "year" : "years"}`;
+  return `Cerca de ${rounded} ${rounded === 1 ? "ano" : "anos"}`;
 }
 
 const chipBase = "inline-flex max-w-full items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[13px] font-medium";
@@ -233,10 +233,10 @@ export function CvTextSection({
       <div className="mb-6 flex flex-wrap items-start justify-between gap-x-6 gap-y-3">
         <div>
           <h3 className="text-sm font-bold text-slate-900 dark:text-neutral-100">
-            CV Summary
+            Resumo do currículo
           </h3>
           <p className="mt-0.5 text-sm text-slate-500 dark:text-neutral-400">
-            Read from the CV file. This is what candidate search looks through.
+            Lido do arquivo do currículo. É nele que a busca de candidatos procura.
           </p>
         </div>
         {!message && (
@@ -247,8 +247,8 @@ export function CvTextSection({
                 className="pointer-events-none absolute left-3 top-1/2 z-10 size-3.5 -translate-y-1/2 text-slate-400 dark:text-neutral-500"
               />
               <Input
-                aria-label="Find in this CV"
-                placeholder="Find in this CV"
+                aria-label="Buscar neste currículo"
+                placeholder="Buscar neste currículo"
                 value={query}
                 onChange={(e) => {
                   current.current = -1;
@@ -264,8 +264,8 @@ export function CvTextSection({
             {pattern && (
               <p className="text-xs text-slate-500 dark:text-neutral-400" role="status">
                 {matches === 0
-                  ? "No matches"
-                  : `${matches} ${matches === 1 ? "match" : "matches"}. Press Enter for the next one.`}
+                  ? "Nenhum resultado"
+                  : `${matches} ${matches === 1 ? "resultado" : "resultados"}. Pressione Enter para ir ao próximo.`}
               </p>
             )}
           </div>
@@ -279,14 +279,14 @@ export function CvTextSection({
       ) : (
         <>
           <dl className="mb-2 grid gap-3 sm:grid-cols-2">
-            <Estimate label="Experience" value={experienceLabel(cvText?.experienceYears)} />
+            <Estimate label="Experiência" value={experienceLabel(cvText?.experienceYears)} />
             <Estimate
-              label="Highest education"
-              value={(cvText?.educationLevel && EDUCATION_LABELS[cvText.educationLevel]) || "Not found"}
+              label="Maior nível de formação"
+              value={(cvText?.educationLevel && EDUCATION_LABELS[cvText.educationLevel]) || "Não encontrado"}
             />
           </dl>
           <p className="mb-5 text-xs text-slate-500 dark:text-neutral-400">
-            Estimated from the dates and qualifications written in the CV. Check the CV before relying on them. They are not part of the score.
+            Estimado a partir das datas e qualificações escritas no currículo. Confira o currículo antes de confiar nesses dados. Eles não fazem parte da pontuação.
           </p>
 
           <SearchContext.Provider value={pattern}>

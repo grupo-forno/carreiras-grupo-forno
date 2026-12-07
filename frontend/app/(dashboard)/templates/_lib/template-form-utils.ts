@@ -21,13 +21,13 @@ export function validateTemplateForm(input: {
 }): TemplateFormErrors {
   const errors: TemplateFormErrors = {};
   const name = input.name.trim();
-  if (!name) errors.name = "Enter a name.";
-  else if (name.length > TEMPLATE_NAME_MAX) errors.name = `Keep the name under ${TEMPLATE_NAME_MAX} characters.`;
+  if (!name) errors.name = "Informe um nome.";
+  else if (name.length > TEMPLATE_NAME_MAX) errors.name = `Use um nome com até ${TEMPLATE_NAME_MAX} caracteres.`;
 
   if (input.type === "email") {
     const subject = input.subject.trim();
-    if (!subject) errors.subject = "Enter a subject.";
-    else if (subject.length > SUBJECT_MAX) errors.subject = `Keep the subject under ${SUBJECT_MAX} characters.`;
+    if (!subject) errors.subject = "Informe um assunto.";
+    else if (subject.length > SUBJECT_MAX) errors.subject = `Use um assunto com até ${SUBJECT_MAX} caracteres.`;
   }
   return errors;
 }

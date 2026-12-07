@@ -55,9 +55,9 @@ export function CustomQuestionsTabView({
       {
         onSuccess: () => {
           setIsAdding(false);
-          toast.success("Question added");
+          toast.success("Pergunta adicionada");
         },
-        onError: (error) => toast.error(error.message || "Failed to add the question"),
+        onError: (error) => toast.error(error.message || "Não foi possível adicionar a pergunta"),
       },
     );
 
@@ -67,9 +67,9 @@ export function CustomQuestionsTabView({
       {
         onSuccess: () => {
           setEditingId(null);
-          toast.success("Question saved");
+          toast.success("Pergunta salva");
         },
-        onError: (error) => toast.error(error.message || "Failed to save the question"),
+        onError: (error) => toast.error(error.message || "Não foi possível salvar a pergunta"),
       },
     );
 
@@ -78,9 +78,9 @@ export function CustomQuestionsTabView({
     deleteQuestionMutation.mutate(deleteTarget.id, {
       onSuccess: () => {
         setDeleteTarget(null);
-        toast.success("Question deleted");
+        toast.success("Pergunta excluída");
       },
-      onError: (error) => toast.error(error.message || "Failed to delete the question"),
+      onError: (error) => toast.error(error.message || "Não foi possível excluir a pergunta"),
     });
   };
 
@@ -100,11 +100,11 @@ export function CustomQuestionsTabView({
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h2 className="text-lg font-semibold text-slate-900 dark:text-neutral-100">
-            Application questions
+            Perguntas da candidatura
           </h2>
           <p className="mt-0.5 text-sm text-slate-500 dark:text-neutral-400">
-            Candidates answer these when they apply for this role.
-            {questions.length > 0 && ` ${questions.length} in total.`}
+            Os candidatos respondem a estas perguntas ao se candidatarem a esta vaga.
+            {questions.length > 0 && ` ${questions.length} no total.`}
           </p>
         </div>
         {isManager && questions.length > 0 && (
@@ -114,7 +114,7 @@ export function CustomQuestionsTabView({
             className="h-9 shrink-0 cursor-pointer gap-2 border-none bg-theme px-4 text-sm font-semibold text-white shadow-none hover:bg-theme-hover"
           >
             <HugeiconsIcon icon={PlusSignIcon} className="size-4" strokeWidth={2.5} />
-            Add question
+            Adicionar pergunta
           </Button>
         )}
       </div>
@@ -135,11 +135,11 @@ export function CustomQuestionsTabView({
         {questions.length === 0 && (
           <div className="rounded-lg border border-dashed border-slate-300 bg-white px-6 py-12 text-center dark:border-neutral-700 dark:bg-neutral-900">
             <p className="text-[15px] font-semibold text-slate-900 dark:text-neutral-100">
-              No application questions yet
+              Nenhuma pergunta da candidatura ainda
             </p>
             <p className="mx-auto mt-1 max-w-sm text-sm text-slate-500 dark:text-neutral-400">
-              Ask for the details that matter for this role, like a portfolio link or
-              notice period.
+              Pergunte o que importa para esta vaga, como a disponibilidade de horário ou
+              a experiência anterior.
             </p>
             {isManager && (
               <Button
@@ -148,7 +148,7 @@ export function CustomQuestionsTabView({
                 className="mt-4 h-9 cursor-pointer gap-2 border-none bg-theme px-4 text-sm font-semibold text-white shadow-none hover:bg-theme-hover"
               >
                 <HugeiconsIcon icon={PlusSignIcon} className="size-4" strokeWidth={2.5} />
-                Add question
+                Adicionar pergunta
               </Button>
             )}
           </div>
@@ -189,11 +189,11 @@ export function CustomQuestionsTabView({
 
       <ConfirmDeleteDialog
         open={deleteTarget !== null}
-        title="Delete this question?"
+        title="Excluir esta pergunta?"
         description={
           <>
-            <ConfirmDeleteName>{deleteTarget?.title}</ConfirmDeleteName> will no longer be
-            asked on the application form. Answers candidates already gave are kept.
+            <ConfirmDeleteName>{deleteTarget?.title}</ConfirmDeleteName> não será mais
+            perguntada no formulário de candidatura. As respostas que os candidatos já deram serão mantidas.
           </>
         }
         isPending={deleteQuestionMutation.isPending}

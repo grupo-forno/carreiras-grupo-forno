@@ -23,19 +23,19 @@ export function DeclineOfferDialog({
       <AlertDialogContent className="max-w-sm rounded-md border-slate-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 shadow-lg">
         <AlertDialogHeader>
           <AlertDialogTitle className="text-base font-semibold text-slate-900 dark:text-neutral-100">
-            Decline this offer?
+            Recusar esta proposta?
           </AlertDialogTitle>
           <AlertDialogDescription className="text-sm text-slate-500 dark:text-neutral-400 leading-relaxed">
-            The hiring team will be notified. This cannot be undone.
+            A equipe de contratação será avisada. Esta ação não pode ser desfeita.
           </AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter className="gap-2">
-          <AlertDialogCancel className="h-8 px-4 text-sm">Cancel</AlertDialogCancel>
+          <AlertDialogCancel className="h-8 px-4 text-sm">Cancelar</AlertDialogCancel>
           <AlertDialogAction
             onClick={onConfirm}
             className="h-8 rounded-md border-none bg-red-600 px-4 text-sm font-semibold leading-none text-white shadow-none hover:bg-red-500 cursor-pointer"
           >
-            Decline offer
+            Recusar proposta
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>

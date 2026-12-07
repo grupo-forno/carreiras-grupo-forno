@@ -50,7 +50,7 @@ export function FormField({
     <div className="space-y-1.5">
       <label htmlFor={htmlFor} className="block text-sm font-medium text-slate-800 dark:text-neutral-200">
         {label}
-        {optional && <span className="ml-1.5 font-normal text-slate-500 dark:text-neutral-500">Optional</span>}
+        {optional && <span className="ml-1.5 font-normal text-slate-500 dark:text-neutral-500">Opcional</span>}
       </label>
       {control}
       {error ? (

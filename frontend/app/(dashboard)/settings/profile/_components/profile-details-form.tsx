@@ -33,7 +33,7 @@ export function ProfileDetailsForm({
     setSaveError(null);
   };
 
-  const firstNameError = values.firstName.trim() ? null : "Enter your first name.";
+  const firstNameError = values.firstName.trim() ? null : "Informe o seu nome.";
   const isDirty =
     values.firstName.trim() !== saved.firstName.trim() || values.lastName.trim() !== saved.lastName.trim();
 
@@ -54,17 +54,17 @@ export function ProfileDetailsForm({
         data?: { firstName: string; lastName: string };
         error?: string;
       };
-      if (!res.ok || !body.data) throw new Error(body.error ?? "Could not save your details.");
+      if (!res.ok || !body.data) throw new Error(body.error ?? "Não foi possível salvar seus dados.");
 
       setSaved(body.data);
       setValues(body.data);
       setShowErrors(false);
-      toast.success("Your details were saved.");
+      toast.success("Seus dados foram salvos.");
       // Name is also shown in the header
       await queryClient.invalidateQueries({ queryKey: ["me"] });
       router.refresh();
     } catch (error) {
-      const message = error instanceof Error ? error.message : "Could not save your details.";
+      const message = error instanceof Error ? error.message : "Não foi possível salvar seus dados.";
       setSaveError(message);
       toast.error(message);
     } finally {
@@ -79,17 +79,17 @@ export function ProfileDetailsForm({
     >
       <div className="border-b border-slate-300 px-6 py-5 dark:border-neutral-700">
         <h2 id="profile-details-heading" className="text-base font-semibold text-slate-900 dark:text-neutral-100">
-          Personal details
+          Dados pessoais
         </h2>
         <p className="mt-0.5 text-sm text-slate-500 dark:text-neutral-400">
-          Your name as your team sees it, on candidates, interviews and messages.
+          Seu nome como a sua equipe o vê, em candidatos, entrevistas e mensagens.
         </p>
       </div>
 
       <form onSubmit={handleSubmit} noValidate>
         <div className="grid gap-5 px-6 py-6 sm:grid-cols-2">
           <FormField
-            label="First name"
+            label="Nome"
             htmlFor="profile-first-name"
             required
             error={showErrors ? firstNameError : null}
@@ -103,7 +103,7 @@ export function ProfileDetailsForm({
               className={inputCls}
             />
           </FormField>
-          <FormField label="Last name" htmlFor="profile-last-name">
+          <FormField label="Sobrenome" htmlFor="profile-last-name">
             <Input
               id="profile-last-name"
               autoComplete="family-name"
@@ -114,9 +114,9 @@ export function ProfileDetailsForm({
             />
           </FormField>
           <FormField
-            label="Email"
+            label="E-mail"
             htmlFor="profile-email"
-            hint="You sign in with this address. A super admin can change it in Settings > User management."
+            hint="Você entra com este endereço. Um administrador pode alterá-lo em Configurações > Usuários."
             className="sm:col-span-2"
           >
             <Input
@@ -148,7 +148,7 @@ export function ProfileDetailsForm({
             disabled={!isDirty || saving}
             className="h-9 px-4 text-sm"
           >
-            Discard
+            Descartar
           </Button>
           <Button
             type="submit"
@@ -156,7 +156,7 @@ export function ProfileDetailsForm({
             className="h-9 gap-2 border-none bg-theme px-4 text-sm font-semibold text-white hover:bg-theme-hover"
           >
             {saving && <Spinner className="size-3.5" />}
-            {saving ? "Saving" : "Save changes"}
+            {saving ? "Salvando…" : "Salvar alterações"}
           </Button>
         </footer>
       </form>

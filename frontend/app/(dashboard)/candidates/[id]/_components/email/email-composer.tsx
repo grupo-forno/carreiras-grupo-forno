@@ -93,7 +93,7 @@ export function EmailComposer({ candidate }: { candidate: CandidateDetail }) {
       { subject: subject.trim(), body: body.trim(), replyTo: chosenReply },
       {
         onSuccess: () => {
-          toast.success(`Email sent to ${candidate.firstName}`);
+          toast.success(`E-mail enviado para ${candidate.firstName}`);
           setSubject("");
           setBody("");
           setShowErrors(false);
@@ -103,7 +103,7 @@ export function EmailComposer({ candidate }: { candidate: CandidateDetail }) {
           setEditingReply(false);
         },
         onError: (error) => {
-          toast.error(error.message || "We couldn't send the email. Please try again.");
+          toast.error(error.message || "Não foi possível enviar o e-mail. Tente novamente.");
           setConfirmOpen(false);
         },
       },
@@ -113,13 +113,13 @@ export function EmailComposer({ candidate }: { candidate: CandidateDetail }) {
     <section className="overflow-hidden rounded-md border border-slate-300 bg-white dark:border-neutral-700 dark:bg-neutral-900">
       <header className="border-b border-slate-300 px-5 py-4 dark:border-neutral-700">
         <h4 className="text-[15px] font-semibold text-slate-900 dark:text-neutral-100">
-          New message
+          Nova mensagem
         </h4>
       </header>
 
       <div className="space-y-4 px-5 py-5">
         <div className="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-md border border-slate-300 bg-slate-50 px-4 py-2.5 text-[15px] dark:border-neutral-700 dark:bg-neutral-950/40">
-          <span className="text-sm font-medium text-slate-500 dark:text-neutral-400">To</span>
+          <span className="text-sm font-medium text-slate-500 dark:text-neutral-400">Para</span>
           <span className="font-medium text-slate-900 dark:text-neutral-100">{fullName}</span>
           <span className="text-slate-600 dark:text-neutral-400">{candidate.email}</span>
         </div>
@@ -127,10 +127,10 @@ export function EmailComposer({ candidate }: { candidate: CandidateDetail }) {
           <div className="-mt-2 px-1">
             {editingReply ? (
               <FormField
-                label="Send replies to"
+                label="Enviar respostas para"
                 htmlFor="email-reply-to"
                 error={showErrors ? errors.replyTo : null}
-                hint="Leave it empty to use your own address. Replies don't appear in OpenATS."
+                hint="Deixe em branco para usar seu próprio endereço. As respostas não aparecem no OpenATS."
               >
                 <div className="flex gap-2">
                   <Input
@@ -150,23 +150,23 @@ export function EmailComposer({ candidate }: { candidate: CandidateDetail }) {
                     }}
                     className="h-10 shrink-0 px-4 text-sm"
                   >
-                    Use my address
+                    Usar meu endereço
                   </Button>
                 </div>
               </FormField>
             ) : (
               <p className="text-sm text-slate-500 dark:text-neutral-400">
-                Replies go to{" "}
+                As respostas vão para{" "}
                 <span className="font-medium text-slate-700 dark:text-neutral-300">
                   {effectiveReply}
                 </span>
-                . They won&apos;t appear in OpenATS.{" "}
+                . Elas não aparecem no OpenATS.{" "}
                 <button
                   type="button"
                   onClick={() => setEditingReply(true)}
                   className="cursor-pointer font-medium text-slate-700 underline underline-offset-4 hover:text-slate-900 dark:text-neutral-300 dark:hover:text-neutral-100"
                 >
-                  Change
+                  Alterar
                 </button>
               </p>
             )}
@@ -175,9 +175,9 @@ export function EmailComposer({ candidate }: { candidate: CandidateDetail }) {
 
         {emailTemplates.length > 0 && (
           <FormField
-            label="Start from a template"
+            label="Começar a partir de um modelo"
             htmlFor="email-template"
-            hint="Fills in the subject and message for you to edit. Headings and buttons become plain text."
+            hint="Preenche o assunto e a mensagem para você editar. Títulos e botões viram texto simples."
           >
             <Select
               items={templateItems}
@@ -192,7 +192,7 @@ export function EmailComposer({ candidate }: { candidate: CandidateDetail }) {
                 id="email-template"
                 className="h-10! w-full cursor-pointer rounded-md border border-slate-300 bg-gray-100 px-3 text-sm text-slate-900 shadow-none focus-visible:ring-0 dark:border-neutral-600 dark:bg-neutral-800 dark:text-neutral-100"
               >
-                <SelectValue placeholder="Choose a template" />
+                <SelectValue placeholder="Escolha um modelo" />
               </SelectTrigger>
               <SelectContent>
                 {templateItems.map((t) => (
@@ -206,7 +206,7 @@ export function EmailComposer({ candidate }: { candidate: CandidateDetail }) {
         )}
 
         <FormField
-          label="Subject"
+          label="Assunto"
           htmlFor="email-subject"
           required
           error={showErrors ? errors.subject : null}
@@ -216,23 +216,23 @@ export function EmailComposer({ candidate }: { candidate: CandidateDetail }) {
             id="email-subject"
             value={subject}
             onChange={(e) => setSubject(e.target.value)}
-            placeholder="e.g. Next steps for the Software Engineer role"
+            placeholder="ex.: Próximos passos para a vaga de Atendente"
             className={inputCls}
           />
         </FormField>
 
         <FormField
-          label="Message"
+          label="Mensagem"
           htmlFor="email-body"
           required
           error={showErrors ? errors.body : null}
-          hint={`Plain text. A blank line starts a new paragraph. ${body.trim().length.toLocaleString("en-US")}/${BODY_MAX.toLocaleString("en-US")}`}
+          hint={`Texto simples. Uma linha em branco inicia um novo parágrafo. ${body.trim().length.toLocaleString("pt-BR")}/${BODY_MAX.toLocaleString("pt-BR")}`}
         >
           <Textarea
             id="email-body"
             value={body}
             onChange={(e) => setBody(e.target.value)}
-            placeholder="Write your message"
+            placeholder="Escreva sua mensagem"
             rows={10}
             className="min-h-60 resize-y border-slate-300 bg-gray-100 text-[15px] leading-relaxed shadow-none dark:border-neutral-600 dark:bg-neutral-800"
           />
@@ -247,7 +247,7 @@ export function EmailComposer({ candidate }: { candidate: CandidateDetail }) {
           disabled={!hasContent}
           className="h-9 px-4 text-sm"
         >
-          Preview
+          Pré-visualizar
         </Button>
         <div className="flex items-center gap-2">
           <Button
@@ -260,7 +260,7 @@ export function EmailComposer({ candidate }: { candidate: CandidateDetail }) {
             }}
             className="h-9 px-4 text-sm"
           >
-            Clear
+            Limpar
           </Button>
           <Button
             onClick={handleSend}
@@ -268,7 +268,7 @@ export function EmailComposer({ candidate }: { candidate: CandidateDetail }) {
             className="h-9 gap-2 border-none bg-theme px-4 text-sm font-semibold text-white hover:bg-theme-hover"
           >
             <HugeiconsIcon icon={MailSend01Icon} className="size-4" strokeWidth={1.75} />
-            Send email
+            Enviar e-mail
           </Button>
         </div>
       </footer>
@@ -285,10 +285,10 @@ export function EmailComposer({ candidate }: { candidate: CandidateDetail }) {
 
       <ConfirmDeleteDialog
         open={pendingTemplateId !== null}
-        title="Replace your message?"
-        description="The subject and message you have written will be replaced by the template."
-        confirmLabel="Replace"
-        pendingLabel="Replacing"
+        title="Substituir sua mensagem?"
+        description="O assunto e a mensagem que você escreveu serão substituídos pelo modelo."
+        confirmLabel="Substituir"
+        pendingLabel="Substituindo"
         confirmClassName="bg-theme hover:bg-theme-hover"
         onClose={() => setPendingTemplateId(null)}
         onConfirm={() => pendingTemplateId && applyTemplate(pendingTemplateId)}
@@ -296,16 +296,16 @@ export function EmailComposer({ candidate }: { candidate: CandidateDetail }) {
 
       <ConfirmDeleteDialog
         open={confirmOpen}
-        title="Send this email?"
+        title="Enviar este e-mail?"
         description={
           <>
-            <ConfirmDeleteName>{fullName}</ConfirmDeleteName> will receive it at{" "}
-            {candidate.email}. You can&apos;t unsend it.
-            {effectiveReply && <> Replies will go to {effectiveReply}.</>}
+            <ConfirmDeleteName>{fullName}</ConfirmDeleteName> receberá o e-mail em{" "}
+            {candidate.email}. Não é possível desfazer o envio.
+            {effectiveReply && <> As respostas irão para {effectiveReply}.</>}
           </>
         }
-        confirmLabel="Send email"
-        pendingLabel="Sending"
+        confirmLabel="Enviar e-mail"
+        pendingLabel="Enviando"
         confirmClassName="bg-theme hover:bg-theme-hover"
         isPending={send.isPending}
         onClose={() => setConfirmOpen(false)}

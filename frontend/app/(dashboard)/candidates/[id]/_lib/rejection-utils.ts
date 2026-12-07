@@ -1,7 +1,7 @@
 import type { CandidateRejection, Template } from "@/types";
 
 /** "Other" needs a note */
-export const NOTE_REQUIRED_REASON = "Other";
+export const NOTE_REQUIRED_REASON = "Outro";
 export const INTERNAL_NOTE_MAX = 2000;
 
 export interface RejectionFormInput {
@@ -19,12 +19,12 @@ export interface RejectionFormErrors {
 
 export function validateRejection(input: RejectionFormInput): RejectionFormErrors {
   const errors: RejectionFormErrors = {};
-  if (!input.reason) errors.reason = "Choose a reason.";
+  if (!input.reason) errors.reason = "Escolha um motivo.";
   if (input.reason === NOTE_REQUIRED_REASON && !input.note.trim()) {
-    errors.note = "Add a note so your team knows what happened.";
+    errors.note = "Adicione uma observação para que sua equipe saiba o que aconteceu.";
   }
   if (input.sendEmail && !input.templateId) {
-    errors.template = "Choose the email to send.";
+    errors.template = "Escolha o e-mail a enviar.";
   }
   return errors;
 }
@@ -32,7 +32,7 @@ export function validateRejection(input: RejectionFormInput): RejectionFormError
 /** Pick the rejection template by default */
 export function pickRejectionTemplate(templates: Template[]): Template | null {
   return (
-    templates.find((t) => /reject|regret|unsuccessful|not moving forward|decline/i.test(t.name)) ??
+    templates.find((t) => /reject|regret|unsuccessful|not moving forward|decline|reprov|lament|infelizmente|recus/i.test(t.name)) ??
     null
   );
 }
@@ -54,11 +54,11 @@ export function describeRejectionEmail(
   if (rejection.emailStatus === "sent") {
     return {
       tone: "sent",
-      label: templateName ? `Sent using “${templateName}”` : "Sent to the candidate",
+      label: templateName ? `Enviado com o modelo “${templateName}”` : "Enviado ao candidato",
     };
   }
   if (rejection.emailStatus === "draft") {
-    return { tone: "draft", label: "Saved as a draft, not sent" };
+    return { tone: "draft", label: "Salvo como rascunho, não enviado" };
   }
-  return { tone: "none", label: "No email was sent" };
+  return { tone: "none", label: "Nenhum e-mail foi enviado" };
 }

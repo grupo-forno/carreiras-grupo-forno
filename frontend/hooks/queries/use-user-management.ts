@@ -21,7 +21,7 @@ export function useManagedUsers() {
       try {
         return await fetchUsers();
       } catch (e) {
-        toast.error(e instanceof Error ? e.message : "Failed to fetch users");
+        toast.error(e instanceof Error ? e.message : "Não foi possível carregar os usuários");
         throw e;
       }
     },

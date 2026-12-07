@@ -34,7 +34,7 @@ export function EditUserDialog({ user, onClose }: { user: User | null; onClose: 
       <DialogContent className="max-w-lg rounded-xl border-slate-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 shadow-xl">
         <DialogHeader>
           <DialogTitle className="text-base font-semibold text-slate-900 dark:text-neutral-100">
-            Edit user
+            Editar usuário
           </DialogTitle>
         </DialogHeader>
 
@@ -49,10 +49,10 @@ export function EditUserDialog({ user, onClose }: { user: User | null; onClose: 
                 { id: user.id, data },
                 {
                   onSuccess: () => {
-                    toast.success("User updated");
+                    toast.success("Usuário atualizado");
                     onClose();
                   },
-                  onError: (e) => toast.error(e.message || "Failed to update user"),
+                  onError: (e) => toast.error(e.message || "Não foi possível atualizar o usuário"),
                 },
               )
             }
@@ -84,7 +84,7 @@ function EditUserForm({
     <>
       <div className="grid grid-cols-2 gap-4">
         <div>
-          <Label className={labelCls}>First name</Label>
+          <Label className={labelCls}>Nome</Label>
           <Input
             value={form.firstName ?? ""}
             onChange={(e) => setForm((f) => ({ ...f, firstName: e.target.value }))}
@@ -92,7 +92,7 @@ function EditUserForm({
           />
         </div>
         <div>
-          <Label className={labelCls}>Last name</Label>
+          <Label className={labelCls}>Sobrenome</Label>
           <Input
             value={form.lastName ?? ""}
             onChange={(e) => setForm((f) => ({ ...f, lastName: e.target.value }))}
@@ -100,7 +100,7 @@ function EditUserForm({
           />
         </div>
         <div className="col-span-2">
-          <Label className={labelCls}>Email</Label>
+          <Label className={labelCls}>E-mail</Label>
           <Input
             type="email"
             value={form.email ?? ""}
@@ -109,10 +109,10 @@ function EditUserForm({
           />
         </div>
         <div className="col-span-2">
-          <Label className={labelCls}>Role</Label>
+          <Label className={labelCls}>Função</Label>
           <Select value={role} onValueChange={(v) => setForm((f) => ({ ...f, role: v as Role }))}>
             <SelectTrigger className="w-full h-10! rounded-lg bg-white dark:bg-neutral-900 border-slate-200 dark:border-neutral-800 shadow-none px-3! py-0! focus-visible:ring-2 focus-visible:ring-theme focus-visible:border-theme">
-              <SelectValue placeholder="Select role">
+              <SelectValue placeholder="Selecione a função">
                 {ROLES.find((r) => r.value === role)?.label ?? null}
               </SelectValue>
             </SelectTrigger>
@@ -132,7 +132,7 @@ function EditUserForm({
           disabled={isPending}
           className="h-9 px-5 rounded-lg border cursor-pointer border-slate-200 dark:border-neutral-800 bg-white dark:bg-neutral-900 text-slate-600 dark:text-neutral-400 text-sm font-medium hover:bg-slate-50 dark:hover:bg-neutral-800"
         >
-          Cancel
+          Cancelar
         </DialogClose>
         <Button
           onClick={() => onSave(form)}
@@ -140,7 +140,7 @@ function EditUserForm({
           className="h-9 px-5 cursor-pointer rounded-lg text-white text-sm font-semibold shadow-none border-none"
           style={{ backgroundColor: "var(--theme-color)" }}
         >
-          {isPending ? "Saving…" : "Save"}
+          {isPending ? "Salvando…" : "Salvar"}
         </Button>
       </DialogFooter>
     </>

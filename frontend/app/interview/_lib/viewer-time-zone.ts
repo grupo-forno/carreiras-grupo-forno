@@ -18,7 +18,7 @@ export function useViewerTimeZone(): string | null {
 /** e.g. "Asia/Colombo (GMT+5:30)": the zone's name and its offset on the given day. */
 export function zoneLabel(timeZone: string, at: Date = new Date()): string {
   try {
-    const offset = new Intl.DateTimeFormat("en-US", { timeZone, timeZoneName: "shortOffset" })
+    const offset = new Intl.DateTimeFormat("pt-BR", { timeZone, timeZoneName: "shortOffset" })
       .formatToParts(at)
       .find((part) => part.type === "timeZoneName")?.value;
     const name = timeZone.replace(/_/g, " ");

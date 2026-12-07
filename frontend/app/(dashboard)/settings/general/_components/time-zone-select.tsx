@@ -9,7 +9,7 @@ const readable = (zone: string) => zone.replace(/_/g, " ");
 /** e.g. "GMT+5:30" */
 function offsetOf(zone: string): string {
   try {
-    const parts = new Intl.DateTimeFormat("en-US", { timeZone: zone, timeZoneName: "shortOffset" }).formatToParts(
+    const parts = new Intl.DateTimeFormat("pt-BR", { timeZone: zone, timeZoneName: "shortOffset" }).formatToParts(
       new Date(),
     );
     return parts.find((part) => part.type === "timeZoneName")?.value ?? "";
@@ -67,8 +67,8 @@ export function TimeZoneSelect({
       onChange={onChange}
       options={timeZones}
       describe={describeZone}
-      searchPlaceholder="Search by city, region or offset"
-      emptyText="No time zone matches that."
+      searchPlaceholder="Buscar por cidade, região ou fuso"
+      emptyText="Nenhum fuso horário corresponde à busca."
       className={className}
     />
   );

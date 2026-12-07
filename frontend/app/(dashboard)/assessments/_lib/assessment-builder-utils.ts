@@ -81,7 +81,7 @@ const API_TYPE: Record<QuestionType, ApiQuestionType> = {
 export function questionToApi(q: Question, idx: number): NewAssessmentQuestion {
   const written = isWrittenType(q.type);
   return {
-    title: q.title || `Question ${idx + 1}`,
+    title: q.title || `Pergunta ${idx + 1}`,
     description: q.description || null,
     questionType: API_TYPE[q.type],
     points: clampPoints(q.points),
@@ -89,7 +89,7 @@ export function questionToApi(q: Question, idx: number): NewAssessmentQuestion {
     options: written
       ? undefined
       : q.options.map((opt, oIdx) => ({
-          label: opt.text || `Option ${oIdx + 1}`,
+          label: opt.text || `Opção ${oIdx + 1}`,
           isCorrect: opt.isCorrect,
           position: oIdx + 1,
         })),
@@ -117,7 +117,8 @@ export function questionFromApi(db: ApiQuestion): Question {
   if (db.questionType === "short_answer") type = "short";
   else if (db.questionType === "long_answer") type = "long";
   else if (db.questionType === "checkbox" || correctCount > 1) type = "multiple";
-  else if (options.length === 2 && options[0]?.label === "True" && options[1]?.label === "False") {
+  else if (options.length === 2 && (options[0]?.label === "True" || options[0]?.label === "Verdadeiro") &&
+    (options[1]?.label === "False" || options[1]?.label === "Falso")) {
     type = "true_false";
   }
 
@@ -149,10 +150,10 @@ export function questionsFingerprint(questions: Question[]): string {
 
 /** Has a title and something to grade against */
 export function questionProblem(question: Question): string | null {
-  if (!question.title.trim()) return "Add the question";
+  if (!question.title.trim()) return "Adicione a pergunta";
   if (isWrittenType(question.type)) return null;
   if (!question.options.some((o) => o.isCorrect)) {
-    return question.type === "multiple" ? "Mark the correct answers" : "Mark the correct answer";
+    return question.type === "multiple" ? "Marque as respostas corretas" : "Marque a resposta correta";
   }
   return null;
 }
@@ -162,7 +163,7 @@ export function firstQuestionProblem(questions: Question[]): string | null {
   // Same rule as the sidebar, so what it flags also blocks saving
   for (const [i, q] of questions.entries()) {
     const problem = questionProblem(q);
-    if (problem) return `Question ${i + 1}: ${problem.toLowerCase()}.`;
+    if (problem) return `Pergunta ${i + 1}: ${problem.toLowerCase()}.`;
   }
   return null;
 }

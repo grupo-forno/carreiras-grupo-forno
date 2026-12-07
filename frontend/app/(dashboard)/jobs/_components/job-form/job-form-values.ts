@@ -32,7 +32,7 @@ export const EMPTY_JOB_FORM_VALUES: JobFormValues = {
   description: "",
   isSalaryInfoIncluded: true,
   salaryType: "range",
-  currency: "USD",
+  currency: "BRL",
   payFrequency: "yearly",
   salaryMin: "",
   salaryMax: "",

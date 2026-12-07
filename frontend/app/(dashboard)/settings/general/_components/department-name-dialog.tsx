@@ -44,13 +44,13 @@ function NameForm({
         if (canSubmit && !isPending) onSubmit(trimmed);
       }}
     >
-      <FormField label="Department name" htmlFor="department-name">
+      <FormField label="Nome da filial" htmlFor="department-name">
         <Input
           id="department-name"
           autoFocus
           value={name}
           onChange={(e) => setName(e.target.value)}
-          placeholder="e.g. Engineering"
+          placeholder="Ex.: Pizzaria Centro"
           className={inputCls}
         />
       </FormField>
@@ -62,7 +62,7 @@ function NameForm({
           disabled={isPending}
           className="h-9 px-4 text-sm"
         >
-          Cancel
+          Cancelar
         </Button>
         <Button
           type="submit"

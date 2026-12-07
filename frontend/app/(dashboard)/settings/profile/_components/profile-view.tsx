@@ -43,16 +43,16 @@ export function ProfileView({
         <div className="max-w-6xl space-y-6">
           <header>
             <h1 className="text-2xl font-medium leading-none text-slate-900 dark:text-neutral-100">
-              My Profile
+              Meu perfil
             </h1>
             <p className="mt-2 text-sm text-slate-500 dark:text-neutral-400">
-              Your details, and how you sign in to OpenATS.
+              Seus dados e como você entra no OpenATS.
             </p>
           </header>
 
           <div className="grid items-start gap-6 lg:grid-cols-[320px_minmax(0,1fr)]">
             <section
-              aria-label="Your account"
+              aria-label="Sua conta"
               className="overflow-hidden rounded-lg border border-slate-300 bg-white lg:sticky lg:top-0 dark:border-neutral-700 dark:bg-neutral-900"
             >
               <div className="flex flex-col items-center px-6 pb-6 pt-8 text-center">
@@ -81,7 +81,7 @@ export function ProfileView({
                   </p>
                 )}
                 {roles.length > 0 && (
-                  <ul aria-label="Roles" className="mt-3 flex flex-wrap justify-center gap-2">
+                  <ul aria-label="Funções" className="mt-3 flex flex-wrap justify-center gap-2">
                     {roles.map((role) => (
                       <li
                         key={role}
@@ -96,15 +96,15 @@ export function ProfileView({
 
               {(memberSince || isActive !== null) && (
                 <dl className="divide-y divide-slate-200 border-t border-slate-300 px-6 dark:divide-neutral-800 dark:border-neutral-700">
-                  {memberSince && <Fact label="Member since">{memberSince}</Fact>}
+                  {memberSince && <Fact label="Membro desde">{memberSince}</Fact>}
                   {isActive !== null && (
-                    <Fact label="Account status">
+                    <Fact label="Situação da conta">
                       <span className="inline-flex items-center gap-2">
                         <span
                           aria-hidden
                           className={`size-2 rounded-full ${isActive ? "bg-emerald-500" : "bg-slate-400"}`}
                         />
-                        {isActive ? "Active" : "Deactivated"}
+                        {isActive ? "Ativa" : "Desativada"}
                       </span>
                     </Fact>
                   )}
@@ -112,8 +112,8 @@ export function ProfileView({
               )}
 
               <p className="border-t border-slate-300 bg-slate-50 px-6 py-3.5 text-xs leading-relaxed text-slate-600 dark:border-neutral-700 dark:bg-neutral-950/50 dark:text-neutral-400">
-                Your role and email are managed by your administrator. A super admin can change them in
-                Settings &gt; User management.
+                Sua função e seu e-mail são gerenciados pelo seu administrador. Um administrador pode alterá-los em
+                Configurações &gt; Usuários.
               </p>
             </section>
 

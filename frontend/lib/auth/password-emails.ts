@@ -4,7 +4,7 @@ import nodemailer, { type Transporter } from "nodemailer";
 
 // Must match `resetPasswordTokenExpiresIn` in options.ts.
 export const PASSWORD_LINK_EXPIRES_IN_SECONDS = 60 * 60 * 24;
-const EXPIRY_TEXT = "24 hours";
+const EXPIRY_TEXT = "24 horas";
 
 export type PasswordLinkKind = "invite" | "reset";
 
@@ -75,7 +75,7 @@ function emailCard(opts: {
     opts.bodyHtml,
     "</div>",
     "</div>",
-    '<p style="text-align:center;font-size:12px;color:#94a3b8;margin:16px 0 0">Powered by OpenATS</p>',
+    '<p style="text-align:center;font-size:12px;color:#94a3b8;margin:16px 0 0">Desenvolvido com OpenATS</p>',
     "</div>",
   ].join("");
 }
@@ -88,7 +88,7 @@ function fallbackLink(url: string): string {
   const safe = escapeHtml(url);
   return [
     '<p style="margin:20px 0 0;font-size:12px;line-height:1.6;color:#94a3b8">',
-    "If the button does not work, copy this link into your browser:<br>",
+    "Se o botão não funcionar, copie este link no navegador:<br>",
     `<a href="${safe}" style="color:#64748b;word-break:break-all">${safe}</a>`,
     "</p>",
   ].join("");
@@ -99,23 +99,23 @@ export function buildPasswordEmail(
   opts: { name?: string | null; url: string },
 ): { subject: string; html: string } {
   const greeting = paragraph(
-    opts.name?.trim() ? `Hi ${escapeHtml(opts.name.trim())},` : "Hi,",
+    opts.name?.trim() ? `Olá, ${escapeHtml(opts.name.trim())}!` : "Olá!",
   );
 
   if (kind === "invite") {
     return {
-      subject: "Set your password for OpenATS",
+      subject: "Crie sua senha de acesso ao sistema de recrutamento",
       html: emailCard({
-        heading: "Set your password",
-        subtitle: "You have been invited to OpenATS",
+        heading: "Crie sua senha",
+        subtitle: "Você foi convidado para o sistema de recrutamento",
         bodyHtml: [
           greeting,
           paragraph(
-            "An account has been created for you on OpenATS. Choose a password to finish setting it up.",
+            "Uma conta foi criada para você no sistema de recrutamento. Escolha uma senha para concluir o cadastro.",
           ),
-          emailButton(opts.url, "Set your password"),
+          emailButton(opts.url, "Criar senha"),
           paragraph(
-            `This link expires in ${EXPIRY_TEXT} and can be used once. If it has expired, use "Forgot password?" on the sign-in page to get a new one.`,
+            `Este link vale por ${EXPIRY_TEXT} e só pode ser usado uma vez. Se expirar, use "Esqueceu a senha?" na página de login para receber outro.`,
           ),
           fallbackLink(opts.url),
         ].join(""),
@@ -124,17 +124,17 @@ export function buildPasswordEmail(
   }
 
   return {
-    subject: "Reset your OpenATS password",
+    subject: "Redefina sua senha do sistema de recrutamento",
     html: emailCard({
-      heading: "Reset your password",
+      heading: "Redefina sua senha",
       bodyHtml: [
         greeting,
         paragraph(
-          "We received a request to reset the password for your OpenATS account.",
+          "Recebemos um pedido para redefinir a senha da sua conta no sistema de recrutamento.",
         ),
-        emailButton(opts.url, "Reset your password"),
+        emailButton(opts.url, "Redefinir senha"),
         paragraph(
-          `This link expires in ${EXPIRY_TEXT} and can be used once. If you did not ask for this, you can ignore this email and your password will stay the same.`,
+          `Este link vale por ${EXPIRY_TEXT} e só pode ser usado uma vez. Se você não fez esse pedido, ignore este e-mail; sua senha continua a mesma.`,
         ),
         fallbackLink(opts.url),
       ].join(""),

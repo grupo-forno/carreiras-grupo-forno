@@ -17,18 +17,18 @@ type ListRow = {
 };
 
 const EMPLOYMENT_LABELS: Record<Job["employmentType"], string> = {
-  full_time: "Full time",
-  part_time: "Part time",
-  contract: "Contract",
-  internship: "Internship",
-  freelance: "Freelance",
+  full_time: "Tempo integral",
+  part_time: "Meio período",
+  contract: "Contrato",
+  internship: "Estágio",
+  freelance: "Freelancer",
 };
 
 function formatPosted(iso: string) {
   const date = new Date(iso);
   return Number.isNaN(date.getTime())
     ? iso
-    : date.toLocaleDateString(undefined, { year: "numeric", month: "short", day: "numeric" });
+    : date.toLocaleDateString("pt-BR", { year: "numeric", month: "short", day: "numeric" });
 }
 
 /** Raw public API data */
@@ -46,7 +46,7 @@ export default function CareersPreviewPage() {
         if (!res.ok) throw new Error(body.error ?? `HTTP ${res.status}`);
         if (!cancelled) setJobs(Array.isArray(body.data) ? (body.data as ListRow[]) : []);
       } catch (e) {
-        if (!cancelled) setError(e instanceof Error ? e.message : "Failed to load");
+        if (!cancelled) setError(e instanceof Error ? e.message : "Falha ao carregar");
       } finally {
         if (!cancelled) setLoading(false);
       }
@@ -66,13 +66,13 @@ export default function CareersPreviewPage() {
               className="mb-3 inline-flex items-center gap-1.5 text-sm font-medium text-slate-600 hover:text-slate-900 dark:text-neutral-400 dark:hover:text-neutral-100"
             >
               <HugeiconsIcon icon={ArrowLeft01Icon} className="size-4" strokeWidth={2} />
-              Careers page settings
+              Configurações da página de vagas
             </Link>
             <h1 className="text-2xl font-medium leading-none text-slate-900 dark:text-neutral-100">
-              Public job data
+              Dados públicos das vagas
             </h1>
             <p className="mt-2 text-sm text-slate-500 dark:text-neutral-400">
-              The published jobs your careers page and the API return, exactly as the public sees them.
+              As vagas publicadas que a sua página de vagas e a API retornam, exatamente como o público as vê.
             </p>
           </header>
 
@@ -89,7 +89,7 @@ export default function CareersPreviewPage() {
               </p>
             ) : jobs.length === 0 ? (
               <p className="px-5 py-10 text-center text-sm text-slate-600 dark:text-neutral-400">
-                No published jobs yet. Publish a job and it will appear here.
+                Nenhuma vaga publicada ainda. Publique uma vaga e ela aparecerá aqui.
               </p>
             ) : (
               <ul className="divide-y divide-slate-300 dark:divide-neutral-700">
@@ -108,7 +108,7 @@ export default function CareersPreviewPage() {
                         </span>
                       )}
                       <span>{job.departmentName}</span>
-                      <span>Posted {formatPosted(job.createdAt)}</span>
+                      <span>Publicada em {formatPosted(job.createdAt)}</span>
                     </p>
                   </li>
                 ))}

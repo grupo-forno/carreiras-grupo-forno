@@ -23,25 +23,25 @@ export const EMPTY_FILTERS: BoardFilters = {
 };
 
 export const STATUS_OPTIONS: { value: StatusFilter; label: string }[] = [
-  { value: "any", label: "Any status" },
-  { value: "active", label: "Active" },
-  { value: "offered", label: "Offer made" },
-  { value: "hired", label: "Hired" },
-  { value: "withdrawn", label: "Withdrawn" },
+  { value: "any", label: "Qualquer status" },
+  { value: "active", label: "Ativo" },
+  { value: "offered", label: "Proposta enviada" },
+  { value: "hired", label: "Contratado" },
+  { value: "withdrawn", label: "Desistiu" },
 ];
 
 export const APPLIED_OPTIONS: { value: AppliedFilter; label: string }[] = [
-  { value: "any", label: "Applied any time" },
-  { value: "7d", label: "Last 7 days" },
-  { value: "30d", label: "Last 30 days" },
-  { value: "over30d", label: "Over 30 days ago" },
+  { value: "any", label: "Candidatura em qualquer data" },
+  { value: "7d", label: "Últimos 7 dias" },
+  { value: "30d", label: "Últimos 30 dias" },
+  { value: "over30d", label: "Há mais de 30 dias" },
 ];
 
 export const IN_STAGE_OPTIONS: { value: StageTimeFilter; label: string }[] = [
-  { value: "any", label: "Any time in stage" },
-  { value: "3", label: "3+ days in stage" },
-  { value: "7", label: "7+ days in stage" },
-  { value: "14", label: "14+ days in stage" },
+  { value: "any", label: "Qualquer tempo na etapa" },
+  { value: "3", label: "3 dias ou mais na etapa" },
+  { value: "7", label: "7 dias ou mais na etapa" },
+  { value: "14", label: "14 dias ou mais na etapa" },
 ];
 
 const DAY = 86_400_000;

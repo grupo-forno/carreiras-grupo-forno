@@ -101,7 +101,14 @@ export function QuestionForm({ mode, initial, isPending, onSubmit, onCancel }: Q
   const handleType = (next: QuestionType) => {
     setType(next);
     // Add rows when switching to a choice type
-    if (isChoiceType(next)) setOptions((prev) => padOptions(prev));
+    // Single choice with nothing typed yet: start as a Sim/Não question where "Não" eliminates
+    if (next === "radio" && options.every((o) => !o.label.trim())) {
+      setOptions([
+        { label: "Sim", points: 0, isKnockout: false },
+        { label: "Não", points: 0, isKnockout: true },
+      ]);
+      setScored(true);
+    } else if (isChoiceType(next)) setOptions((prev) => padOptions(prev));
   };
 
   const submit = () => {
@@ -133,34 +140,34 @@ export function QuestionForm({ mode, initial, isPending, onSubmit, onCancel }: Q
       <div className="space-y-4 px-5 py-5">
         <DialogHeader>
           <DialogTitle className="text-lg font-semibold text-slate-900 dark:text-neutral-100">
-            {mode === "add" ? "New question" : "Edit question"}
+            {mode === "add" ? "Nova pergunta" : "Editar pergunta"}
           </DialogTitle>
           <DialogDescription className="text-sm text-slate-600 dark:text-neutral-400">
             {mode === "add"
-              ? "Choose how candidates answer, then write the question they will see."
-              : "Changes apply to the application form straight away."}
+              ? "Escolha como os candidatos respondem e escreva a pergunta que eles verão."
+              : "As alterações valem para o formulário de candidatura imediatamente."}
           </DialogDescription>
         </DialogHeader>
 
         <FormField
-          label="Question"
+          label="Pergunta"
           htmlFor="question-title"
           required
           error={showErrors ? errors.title : null}
-          hint={`The candidate sees this when applying. ${title.trim().length}/${TITLE_MAX}`}
+          hint={`O candidato vê isto ao se candidatar. ${title.trim().length}/${TITLE_MAX}`}
         >
           <Input
             id="question-title"
             autoFocus
             value={title}
             onChange={(e) => setTitle(e.target.value)}
-            placeholder="e.g. What is your GitHub profile?"
+            placeholder="ex.: Você tem experiência com forno a lenha?"
             className={inputCls}
           />
         </FormField>
 
         <div className="grid items-start gap-4 sm:grid-cols-2">
-          <FormField label="Answer type" htmlFor="question-type" hint={typeHint}>
+          <FormField label="Tipo de resposta" htmlFor="question-type" hint={typeHint}>
             <Select
               items={typeItems}
               value={type}
@@ -181,7 +188,7 @@ export function QuestionForm({ mode, initial, isPending, onSubmit, onCancel }: Q
 
           <div className="space-y-1.5">
             <span className="block text-sm font-medium text-slate-800 dark:text-neutral-200">
-              Rules
+              Regras
             </span>
             <div className="flex h-10 items-center gap-2.5 rounded-md border border-slate-300 px-3 dark:border-neutral-600">
               <Checkbox
@@ -194,7 +201,7 @@ export function QuestionForm({ mode, initial, isPending, onSubmit, onCancel }: Q
                 htmlFor="question-required"
                 className="cursor-pointer text-sm font-normal text-slate-800 dark:text-neutral-200"
               >
-                Candidates must answer this
+                Resposta obrigatória
               </Label>
             </div>
           </div>
@@ -202,18 +209,18 @@ export function QuestionForm({ mode, initial, isPending, onSubmit, onCancel }: Q
 
         {!isChoice && (
           <p className="text-xs text-slate-500 dark:text-neutral-400">
-            To give points or a knockout, switch the answer type to Single choice or Multiple choice.
-            Typed answers are saved for you to read and can&apos;t be scored.
+            Para dar pontos ou marcar uma resposta como eliminatória, mude o tipo de resposta para Escolha única ou Múltipla escolha.
+            As respostas digitadas ficam salvas para você ler e não podem ser pontuadas.
           </p>
         )}
 
         {isChoice && (
           <fieldset className="space-y-2">
             <legend className="text-sm font-medium text-slate-800 dark:text-neutral-200">
-              Options <span className="ml-0.5 text-red-600">*</span>
+              Opções <span className="ml-0.5 text-red-600">*</span>
             </legend>
             <p className="text-xs text-slate-500 dark:text-neutral-400">
-              What candidates choose from. Add at least {MIN_OPTIONS}.
+              As opções que os candidatos podem escolher. Adicione pelo menos {MIN_OPTIONS}.
             </p>
 
             <div className="flex items-start gap-3 rounded-md border border-slate-300 px-3.5 py-3 dark:border-neutral-600">
@@ -221,7 +228,7 @@ export function QuestionForm({ mode, initial, isPending, onSubmit, onCancel }: Q
                 id="question-scored"
                 checked={scored}
                 onCheckedChange={setScored}
-                aria-label="Score this question"
+                aria-label="Pontuar esta pergunta"
                 className="mt-0.5"
               />
               <div className="min-w-0">
@@ -229,14 +236,14 @@ export function QuestionForm({ mode, initial, isPending, onSubmit, onCancel }: Q
                   htmlFor="question-scored"
                   className="cursor-pointer text-sm font-medium text-slate-900 dark:text-neutral-100"
                 >
-                  Score this question
+                  Pontuar esta pergunta
                 </Label>
                 <p className="mt-0.5 text-xs text-slate-500 dark:text-neutral-400">
                   {scored
                     ? type === "checkbox"
-                      ? "Give each option points. Use negative points for a wrong tick, so ticking everything is not full marks. Or mark it as a knockout to flag candidates who pick it."
-                      : "Give each option points, or mark it as a knockout to flag candidates who pick it."
-                    : "Off: the answer is saved and shown on the candidate, but adds nothing to their score."}
+                      ? "Dê pontos a cada opção. Use pontos negativos para uma marcação errada, para que marcar tudo não valha nota máxima. Ou marque a opção como eliminatória para sinalizar os candidatos que a escolherem."
+                      : "Dê pontos a cada opção ou marque-a como eliminatória para sinalizar os candidatos que a escolherem."
+                    : "Desativado: a resposta é salva e exibida no candidato, mas não soma pontos à pontuação."}
                 </p>
               </div>
             </div>
@@ -248,7 +255,7 @@ export function QuestionForm({ mode, initial, isPending, onSubmit, onCancel }: Q
                   <li key={i}>
                     <div className="flex flex-wrap items-center gap-2">
                       <Input
-                        aria-label={`Option ${i + 1}`}
+                        aria-label={`Opção ${i + 1}`}
                         ref={(el) => {
                           optionInputs.current[i] = el;
                         }}
@@ -262,7 +269,7 @@ export function QuestionForm({ mode, initial, isPending, onSubmit, onCancel }: Q
                             if (option.label.trim()) addOption(i);
                           }
                         }}
-                        placeholder={`Option ${i + 1}`}
+                        placeholder={`Opção ${i + 1}`}
                         className={`${inputCls} min-w-48 flex-1`}
                       />
                       {scored && (
@@ -272,8 +279,8 @@ export function QuestionForm({ mode, initial, isPending, onSubmit, onCancel }: Q
                         inputMode="numeric"
                         min={type === "checkbox" ? -POINTS_MAX : 0}
                         max={POINTS_MAX}
-                        aria-label={`Points for option ${i + 1}`}
-                        title="Points"
+                        aria-label={`Pontos da opção ${i + 1}`}
+                        title="Pontos"
                         value={option.points}
                         onChange={(e) => patchOption(i, { points: Number(e.target.value) })}
                         className={`${inputCls} w-20 shrink-0`}
@@ -290,7 +297,7 @@ export function QuestionForm({ mode, initial, isPending, onSubmit, onCancel }: Q
                           htmlFor={`option-knockout-${i}`}
                           className="cursor-pointer text-sm font-normal text-slate-800 dark:text-neutral-200"
                         >
-                          Knockout
+                          Eliminatória
                         </Label>
                       </div>
                         </>
@@ -298,8 +305,8 @@ export function QuestionForm({ mode, initial, isPending, onSubmit, onCancel }: Q
                       <Button
                         type="button"
                         variant="ghost"
-                        aria-label={`Remove option ${i + 1}`}
-                        title="Remove"
+                        aria-label={`Remover opção ${i + 1}`}
+                        title="Remover"
                         disabled={options.length <= MIN_OPTIONS}
                         onClick={() => removeOption(i)}
                         className="size-9 shrink-0 rounded-md p-0 text-slate-500 hover:bg-red-50 hover:text-red-700 dark:text-neutral-400 dark:hover:bg-red-950/40 dark:hover:text-red-400"
@@ -319,7 +326,7 @@ export function QuestionForm({ mode, initial, isPending, onSubmit, onCancel }: Q
 
             {scored && !isScored(options) && (
               <p className="text-xs text-slate-500 dark:text-neutral-400">
-                No points yet, so this question will not count toward the candidate&apos;s score.
+                Ainda não há pontos, então esta pergunta não contará para a pontuação do candidato.
               </p>
             )}
 
@@ -336,7 +343,7 @@ export function QuestionForm({ mode, initial, isPending, onSubmit, onCancel }: Q
               className="h-9 gap-2 border-dashed px-3.5 text-sm"
             >
               <HugeiconsIcon icon={PlusSignIcon} className="size-4" strokeWidth={2} />
-              Add option
+              Adicionar opção
             </Button>
           </fieldset>
         )}
@@ -350,7 +357,7 @@ export function QuestionForm({ mode, initial, isPending, onSubmit, onCancel }: Q
           disabled={isPending}
           className="h-9 px-4 text-sm"
         >
-          Cancel
+          Cancelar
         </Button>
         <Button
           type="submit"
@@ -360,11 +367,11 @@ export function QuestionForm({ mode, initial, isPending, onSubmit, onCancel }: Q
           {isPending && <Spinner className="size-3.5" />}
           {isPending
             ? mode === "add"
-              ? "Adding"
-              : "Saving"
+              ? "Adicionando"
+              : "Salvando"
             : mode === "add"
-              ? "Add question"
-              : "Save changes"}
+              ? "Adicionar pergunta"
+              : "Salvar alterações"}
         </Button>
       </div>
     </form>

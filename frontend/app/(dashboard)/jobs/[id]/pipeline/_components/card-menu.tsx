@@ -37,20 +37,20 @@ export function CardMenu({
   return (
     <DropdownMenu>
       <DropdownMenuTrigger
-        aria-label={`Actions for ${fullName(candidate)}`}
+        aria-label={`Ações para ${fullName(candidate)}`}
         onClick={(e) => e.stopPropagation()}
         className="flex size-7 shrink-0 cursor-pointer items-center justify-center rounded-md text-slate-500 outline-none transition-colors hover:bg-slate-100 hover:text-slate-900 focus-visible:bg-slate-100 data-popup-open:bg-slate-100 dark:text-neutral-400 dark:hover:bg-neutral-800 dark:hover:text-neutral-100 dark:focus-visible:bg-neutral-800 dark:data-popup-open:bg-neutral-800"
       >
         <HugeiconsIcon icon={MoreVerticalIcon} className="size-4" strokeWidth={2} />
       </DropdownMenuTrigger>
       <DropdownMenuContent align="end" className="w-52">
-        <DropdownMenuItem onClick={() => onOpen(candidate.id)}>Open profile</DropdownMenuItem>
+        <DropdownMenuItem onClick={() => onOpen(candidate.id)}>Abrir perfil</DropdownMenuItem>
         <DropdownMenuItem onClick={() => onToggleSelect(candidate.id)}>
-          {isSelected ? "Deselect" : "Select"}
+          {isSelected ? "Desmarcar" : "Selecionar"}
         </DropdownMenuItem>
         <DropdownMenuSeparator />
         <DropdownMenuGroup>
-          <DropdownMenuLabel>Move to</DropdownMenuLabel>
+          <DropdownMenuLabel>Mover para</DropdownMenuLabel>
           {stages.map((stage) => (
             <DropdownMenuItem
               key={stage.id}

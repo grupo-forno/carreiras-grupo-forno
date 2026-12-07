@@ -29,17 +29,17 @@ export function chosenReplyTo(replyTo: string, ownEmail: string | undefined) {
 export function validateEmail({ subject, body, replyTo = "" }: EmailDraft): EmailErrors {
   const errors: EmailErrors = {};
   if (replyTo.trim() && !isValidReplyAddress(replyTo)) {
-    errors.replyTo = "Enter a single email address, like hr@yourcompany.com.";
+    errors.replyTo = "Informe um único endereço de e-mail, como rh@suaempresa.com.br.";
   }
-  if (!subject.trim()) errors.subject = "Add a subject.";
+  if (!subject.trim()) errors.subject = "Adicione um assunto.";
   else if (subject.trim().length > SUBJECT_MAX) {
-    errors.subject = `Keep the subject under ${SUBJECT_MAX} characters.`;
+    errors.subject = `Mantenha o assunto com menos de ${SUBJECT_MAX} caracteres.`;
   } else if (unfilledVariables(subject).length > 0) {
     errors.subject = unfilledMessage(unfilledVariables(subject));
   }
-  if (!body.trim()) errors.body = "Write a message.";
+  if (!body.trim()) errors.body = "Escreva uma mensagem.";
   else if (body.trim().length > BODY_MAX) {
-    errors.body = `Keep the message under ${BODY_MAX.toLocaleString("en-US")} characters.`;
+    errors.body = `Mantenha a mensagem com menos de ${BODY_MAX.toLocaleString("pt-BR")} caracteres.`;
   } else if (unfilledVariables(body).length > 0) {
     errors.body = unfilledMessage(unfilledVariables(body));
   }
@@ -54,7 +54,7 @@ export function unfilledVariables(text: string): string[] {
 }
 
 function unfilledMessage(names: string[]) {
-  return `Replace ${names.join(", ")} with real text before sending.`;
+  return `Substitua ${names.join(", ")} por texto real antes de enviar.`;
 }
 
 /** Fill template variables for this candidate */
