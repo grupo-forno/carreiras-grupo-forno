@@ -28,7 +28,8 @@ function CareersSettings() {
   const updateOrigins = useUpdateSettingsAllowedOrigins();
 
   const urls = useMemo(
-    () => careersUrls(process.env.NEXT_PUBLIC_APP_URL?.trim() || "http://localhost:3000"),
+    // The address this page is open on: NEXT_PUBLIC_* is fixed at build time, so it was localhost in Docker
+    () => careersUrls(typeof window !== "undefined" ? window.location.origin : ""),
     [],
   );
 
