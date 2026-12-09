@@ -10,7 +10,7 @@
  */
 
 /** Keep in sync with --theme-color in frontend/app/globals.css. */
-export const EMAIL_BRAND_COLOR = "#145962";
+export const EMAIL_BRAND_COLOR = "#e06e2b";
 
 const FONT =
   "-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif";
@@ -18,7 +18,32 @@ const TEXT = "font-size:15px;line-height:1.65;color:#374151";
 const INK = "#111827";
 const MUTED = "#6b7280";
 const RULE = "#e5e7eb";
-const PAGE = "#f4f5f7";
+const PAGE = "#f5f2ee";
+
+/**
+ * Where the logos in emails are fetched from: the website's own /assets/email folder. Email
+ * clients load images from the web, so this must be the public address, never localhost in prod.
+ */
+function assetUrl(file: string): string {
+  const base = (process.env.FRONTEND_URL ?? "http://localhost:3000").replace(/\/$/, "");
+  return `${base}/assets/email/${file}`;
+}
+
+/** The group's brands, small and quiet under every email. Sizes keep each file's aspect ratio. */
+function brandFooter(): string {
+  const base = (process.env.FRONTEND_URL ?? "http://localhost:3000").replace(/\/$/, "");
+  const logo = (file: string, alt: string, width: number, height: number) =>
+    `<img src="${assetUrl(file)}" alt="${alt}" width="${width}" height="${height}" style="display:inline-block;border:0;outline:none;vertical-align:middle;height:${height}px;width:${width}px">`;
+  return [
+    `<tr><td style="padding:28px 4px 0;text-align:center">`,
+    `<div style="font-size:11px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:#9ca3af;margin:0 0 12px">Empresas do Grupo Forno</div>`,
+    logo("forno-paulista.png", "Forno Paulista", 55, 56),
+    `<span style="display:inline-block;width:28px"></span>`,
+    logo("forno-trattoria.png", "Forno Trattoria", 95, 56),
+    `<div style="margin:16px 0 0;font-size:12px;color:#9ca3af"><a href="${base}/careers" style="color:#9ca3af;text-decoration:underline">Ver vagas abertas</a></div>`,
+    "</td></tr>",
+  ].join("");
+}
 
 /** For any value that came from a person or the database before it goes into email HTML. */
 export function escapeHtml(value: string): string {
@@ -58,7 +83,7 @@ export function emailDetails(rows: string[]): string {
 export function emailButton(href: string, label: string): string {
   return [
     '<div style="margin:24px 0 12px">',
-    `<a href="${escapeHtml(href)}" style="display:inline-block;background:${EMAIL_BRAND_COLOR};color:#ffffff;padding:12px 22px;border-radius:6px;font-size:15px;font-weight:600;line-height:1.2;text-decoration:none">${escapeHtml(label)}</a>`,
+    `<a href="${escapeHtml(href)}" style="display:inline-block;background:${EMAIL_BRAND_COLOR};color:#ffffff;padding:13px 26px;border-radius:999px;font-size:15px;font-weight:600;line-height:1.2;text-decoration:none">${escapeHtml(label)}</a>`,
     "</div>",
   ].join("");
 }
@@ -84,25 +109,27 @@ export function renderEmailLayout({ companyName, heading, subtitle, bodyHtml }: 
   return [
     `<div style="background:${PAGE};padding:40px 16px 32px;font-family:${FONT}">`,
     `<table role="presentation" align="center" style="width:100%;max-width:580px;margin:0 auto;border-collapse:collapse">`,
-    // Who it is from, above the card
+    // The group's logo above the card
     `<tr><td style="padding:0 4px 20px">`,
-    `<span style="font-size:17px;font-weight:700;letter-spacing:-0.01em;color:${INK}">${company}</span>`,
+    `<img src="${assetUrl("grupo-forno.png")}" alt="${company}" width="196" height="32" style="display:block;border:0;outline:none;height:32px;width:196px">`,
     "</td></tr>",
-    `<tr><td style="background:#ffffff;border:1px solid ${RULE};border-radius:12px;padding:36px 40px 28px">`,
+    // A thin brand-coloured bar on top of the card
+    `<tr><td style="background:${EMAIL_BRAND_COLOR};height:4px;line-height:4px;font-size:0;border-radius:12px 12px 0 0">&nbsp;</td></tr>`,
+    `<tr><td style="background:#ffffff;border:1px solid ${RULE};border-top:0;border-radius:0 0 12px 12px;padding:36px 40px 28px">`,
     heading
       ? [
           subtitle
-            ? `<div style="margin:0 0 8px;font-size:13px;font-weight:600;line-height:1.4;color:${EMAIL_BRAND_COLOR}">${escapeHtml(subtitle)}</div>`
+            ? `<div style="margin:0 0 8px;font-size:12px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;line-height:1.4;color:${EMAIL_BRAND_COLOR}">${escapeHtml(subtitle)}</div>`
             : "",
-          `<h1 style="margin:0 0 24px;font-size:22px;font-weight:700;line-height:1.3;letter-spacing:-0.01em;color:${INK}">${escapeHtml(heading)}</h1>`,
+          `<h1 style="margin:0 0 24px;font-size:24px;font-weight:700;line-height:1.3;letter-spacing:-0.01em;color:${INK}">${escapeHtml(heading)}</h1>`,
         ].join("")
       : "",
     `<div style="${TEXT}">${bodyHtml}</div>`,
     "</td></tr>",
-    `<tr><td style="padding:20px 4px 0;font-size:12px;line-height:1.6;color:${MUTED}">`,
-    `Este e-mail foi enviado por ${company} sobre a sua candidatura.<br>`,
-    `<span style="color:#9ca3af">Enviado por Carreiras Grupo Forno</span>`,
+    `<tr><td style="padding:20px 4px 0;font-size:12px;line-height:1.6;color:${MUTED};text-align:center">`,
+    `Este e-mail foi enviado por ${company} sobre a sua candidatura.`,
     "</td></tr>",
+    brandFooter(),
     "</table>",
     "</div>",
   ].join("");

@@ -52,9 +52,14 @@ function escapeHtml(value: string): string {
 function emailButton(href: string, label: string): string {
   return [
     '<div style="text-align:center;margin:28px 0 8px">',
-    `<a href="${escapeHtml(href)}" style="display:inline-block;background:#0a0a0a;color:#ffffff;padding:12px 32px;border-radius:9999px;font-size:14px;font-weight:600;text-decoration:none">${label}</a>`,
+    `<a href="${escapeHtml(href)}" style="display:inline-block;background:#e06e2b;color:#ffffff;padding:13px 30px;border-radius:9999px;font-size:14px;font-weight:600;text-decoration:none">${label}</a>`,
     "</div>",
   ].join("");
+}
+
+/** The site's own address, where the email logos live. Read at run time (not NEXT_PUBLIC_*). */
+function siteUrl(): string {
+  return (process.env.BETTER_AUTH_URL ?? "http://localhost:3000").replace(/\/$/, "");
 }
 
 function emailCard(opts: {
@@ -62,20 +67,28 @@ function emailCard(opts: {
   subtitle?: string;
   bodyHtml: string;
 }): string {
+  const img = (file: string, alt: string, w: number, h: number, block = false) =>
+    `<img src="${siteUrl()}/assets/email/${file}" alt="${alt}" width="${w}" height="${h}" style="${block ? "display:block;" : "display:inline-block;vertical-align:middle;"}border:0;outline:none;width:${w}px;height:${h}px">`;
   return [
-    "<div style=\"background:#f1f5f9;padding:32px 16px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif\">",
-    '<div style="max-width:560px;margin:0 auto;background:#ffffff;border:1px solid #e2e8f0;border-radius:16px;overflow:hidden">',
-    '<div style="background:#0a0a0a;padding:28px 28px 24px">',
-    `<h1 style="margin:0;font-size:20px;font-weight:700;color:#ffffff;line-height:1.3">${opts.heading}</h1>`,
+    "<div style=\"background:#f5f2ee;padding:40px 16px 32px;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif\">",
+    '<div style="max-width:560px;margin:0 auto">',
+    `<div style="padding:0 4px 20px">${img("grupo-forno.png", "Grupo Forno", 196, 32, true)}</div>`,
+    '<div style="background:#e06e2b;height:4px;line-height:4px;font-size:0;border-radius:12px 12px 0 0">&nbsp;</div>',
+    '<div style="background:#ffffff;border:1px solid #e5e7eb;border-top:0;border-radius:0 0 12px 12px;padding:32px 36px 28px">',
+    `<h1 style="margin:0 0 ${opts.subtitle ? "6px" : "20px"};font-size:22px;font-weight:700;color:#111827;line-height:1.3">${opts.heading}</h1>`,
     opts.subtitle
-      ? `<p style="margin:6px 0 0;font-size:14px;color:#a3a3a3">${opts.subtitle}</p>`
+      ? `<p style="margin:0 0 20px;font-size:14px;color:#6b7280">${opts.subtitle}</p>`
       : "",
-    "</div>",
-    '<div style="padding:24px 28px 28px">',
     opts.bodyHtml,
     "</div>",
+    '<div style="padding:28px 4px 0;text-align:center">',
+    '<div style="font-size:11px;font-weight:600;letter-spacing:0.12em;text-transform:uppercase;color:#9ca3af;margin:0 0 12px">Empresas do Grupo Forno</div>',
+    img("forno-paulista.png", "Forno Paulista", 55, 56),
+    '<span style="display:inline-block;width:28px"></span>',
+    img("forno-trattoria.png", "Forno Trattoria", 95, 56),
+    '<p style="font-size:12px;color:#9ca3af;margin:16px 0 0">Carreiras Grupo Forno</p>',
     "</div>",
-    '<p style="text-align:center;font-size:12px;color:#94a3b8;margin:16px 0 0">Carreiras Grupo Forno</p>',
+    "</div>",
     "</div>",
   ].join("");
 }
