@@ -1,8 +1,10 @@
-import { desc, eq } from "drizzle-orm";
+import { and, desc, eq } from "drizzle-orm";
 import { db } from "../../db";
 import { candidates, emailMessages, users } from "../../db/schema";
 import { writtenEmail } from "../../shared/services/candidate-emails";
 import { getCompanyName, sendCandidateEmail } from "../../shared/services/candidate-mailer";
+import { mailService } from "../../shared/services/mail.service";
+import { getErrorMessage } from "../../utils/error.utils";
 
 const escapeHtml = (value: string) =>
   value
@@ -59,6 +61,12 @@ export function resolveReplyTo(
   return sender
     ? formatReplyTo(`${sender.firstName} ${sender.lastName}`, sender.email)
     : undefined;
+}
+
+export class EmailNotResendableError extends Error {
+  constructor() {
+    super("Este e-mail não está marcado como não entregue");
+  }
 }
 
 export class CandidateNotFoundError extends Error {
@@ -134,6 +142,39 @@ export const candidateEmailService = {
       .where(eq(emailMessages.id, saved.id));
 
     return withSenderName(row!);
+  },
+
+  /**
+   * Sends a failed email again, exactly as it was saved, and updates the same history row.
+   * The row is claimed first (failed -> sending), so a double click cannot send it twice.
+   */
+  async resend(candidateId: number, emailId: number) {
+    const [claimed] = await db
+      .update(emailMessages)
+      .set({ status: "sending" })
+      .where(
+        and(
+          eq(emailMessages.id, emailId),
+          eq(emailMessages.candidateId, candidateId),
+          eq(emailMessages.status, "failed"),
+        ),
+      )
+      .returning();
+    if (!claimed) throw new EmailNotResendableError();
+
+    // ponytail: replyTo is not stored, so a resent manual email replies to the From address
+    let error: string | null = null;
+    try {
+      await mailService.sendEmail({ to: claimed.recipientEmail, subject: claimed.subject, html: claimed.bodyHtml });
+    } catch (err) {
+      error = getErrorMessage(err);
+    }
+
+    await db
+      .update(emailMessages)
+      .set(error ? { status: "failed", errorMessage: error } : { status: "sent", errorMessage: null, sentAt: new Date() })
+      .where(eq(emailMessages.id, emailId));
+    if (error) throw new Error(error);
   },
 
   async listByCandidate(candidateId: number) {

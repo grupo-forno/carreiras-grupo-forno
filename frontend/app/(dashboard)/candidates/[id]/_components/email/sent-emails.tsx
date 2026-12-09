@@ -5,7 +5,9 @@ import { HugeiconsIcon } from "@hugeicons/react";
 import { Mail01Icon } from "@hugeicons/core-free-icons";
 import { Button } from "@/components/ui/button";
 import { Spinner } from "@/components/ui/spinner";
-import { useCandidateEmails } from "@/hooks/queries/use-candidate-emails";
+import { toast } from "sonner";
+import { useCandidateEmails, useResendCandidateEmail } from "@/hooks/queries/use-candidate-emails";
+import { useRole } from "@/hooks/use-role";
 import { formatDateTime, timeAgo } from "@/lib/format";
 import { htmlToPlainText } from "../../_lib/email-utils";
 import { SandboxedHtmlPreview } from "../sandboxed-html-preview";
@@ -30,6 +32,13 @@ function SentEmailCard({ email }: { email: CandidateEmail }) {
   const [open, setOpen] = useState(false);
   const kindLabel = KIND_LABELS[email.kind];
   const failed = email.status === "failed";
+  const { isManager } = useRole();
+  const resend = useResendCandidateEmail(email.candidateId);
+  const resendEmail = () =>
+    resend.mutate(email.id, {
+      onSuccess: () => toast.success("E-mail reenviado"),
+      onError: (err) => toast.error(err instanceof Error ? err.message : "Não foi possível reenviar"),
+    });
 
   return (
     <article className="rounded-md border border-slate-300 bg-white px-4 py-3 dark:border-neutral-700 dark:bg-neutral-900">
@@ -72,6 +81,12 @@ function SentEmailCard({ email }: { email: CandidateEmail }) {
       >
         Ler mensagem
       </button>
+      {failed && isManager && (
+        <Button size="sm" variant="outline" className="mt-2 ml-3" onClick={resendEmail} disabled={resend.isPending}>
+          {resend.isPending ? <Spinner /> : null}
+          Reenviar
+        </Button>
+      )}
 
       <EmailMessageDialog
         open={open}

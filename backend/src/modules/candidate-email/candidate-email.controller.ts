@@ -5,6 +5,7 @@ import { getErrorMessage } from "../../utils/error.utils";
 import { parseRoomId } from "../../shared/auth/job-access";
 import {
   CandidateNotFoundError,
+  EmailNotResendableError,
   candidateEmailService,
 } from "./candidate-email.service";
 
@@ -50,6 +51,28 @@ export const sendCandidateEmail = async (req: Request, res: Response) => {
       `Failed to email candidate ${candidateId} - user ${req.user.id}: ${getErrorMessage(error)}`,
     );
     res.status(502).json({ error: "Não foi possível enviar o e-mail. Tente novamente." });
+  }
+};
+
+export const resendCandidateEmail = async (req: Request, res: Response) => {
+  const candidateId = parseRoomId(req.params.candidateId);
+  const emailId = parseRoomId(req.params.emailId);
+  if (candidateId === null || emailId === null) {
+    res.status(400).json({ error: "ID inválido" });
+    return;
+  }
+
+  try {
+    await candidateEmailService.resend(candidateId, emailId);
+    logger.info(`Email ${emailId} resent to candidate ${candidateId} by user ${req.user.id}`);
+    res.status(200).json({ data: { id: emailId } });
+  } catch (error) {
+    if (error instanceof EmailNotResendableError) {
+      res.status(409).json({ error: error.message });
+      return;
+    }
+    logger.error(`Failed to resend email ${emailId} to candidate ${candidateId}: ${getErrorMessage(error)}`);
+    res.status(502).json({ error: "O e-mail ainda não foi entregue. Tente novamente mais tarde." });
   }
 };
 

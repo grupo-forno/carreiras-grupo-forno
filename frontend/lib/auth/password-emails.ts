@@ -156,6 +156,9 @@ function getTransport(): Transporter {
       // Without this, a server that does not offer STARTTLS would get the password and the email unencrypted
       requireTLS: mustStartTls(process.env.SMTP_HOST, secure),
       ...(user ? { auth: { user, pass: process.env.SMTP_PASSWORD ?? "" } } : {}),
+      // Greet the server as our mail domain, not the container's random hostname: Google's relay
+      // answers "421 Try again later (EHLO)" to a name it does not like
+      ...(process.env.MAIL_FROM?.includes("@") ? { name: process.env.MAIL_FROM.split("@")[1] } : {}),
       connectionTimeout: 10_000,
       greetingTimeout: 10_000,
       socketTimeout: 20_000,

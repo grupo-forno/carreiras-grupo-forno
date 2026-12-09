@@ -2,7 +2,7 @@ import { Router } from "express";
 import { requireCandidateView } from "../../middlewares/job-access.middleware";
 import { expensiveLimiter } from "../../middlewares/rate-limit.middleware";
 import { requireManager } from "../../middlewares/role.middleware";
-import { getCandidateEmails, sendCandidateEmail } from "./candidate-email.controller";
+import { getCandidateEmails, resendCandidateEmail, sendCandidateEmail } from "./candidate-email.controller";
 
 const router: Router = Router();
 
@@ -14,6 +14,13 @@ router.post(
   requireCandidateView(),
   expensiveLimiter,
   sendCandidateEmail,
+);
+router.post(
+  "/candidates/:candidateId/emails/:emailId/resend",
+  requireManager,
+  requireCandidateView(),
+  expensiveLimiter,
+  resendCandidateEmail,
 );
 
 export default router;

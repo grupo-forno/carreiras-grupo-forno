@@ -25,3 +25,14 @@ export function useSendCandidateEmail(candidateId: number) {
     },
   });
 }
+
+export function useResendCandidateEmail(candidateId: number) {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (emailId: number) =>
+      clientFetch(`/candidates/${candidateId}/emails/${emailId}/resend`, { method: "POST" }),
+    onSettled: () => {
+      queryClient.invalidateQueries({ queryKey: ["candidate-emails", candidateId] });
+    },
+  });
+}
