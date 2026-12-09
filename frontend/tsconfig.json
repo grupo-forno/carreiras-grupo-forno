@@ -31,5 +31,5 @@
     "**/*.mts",
     "app/(dashboard)/candidates/[id]/_components/constants.ts"
   ],
-  "exclude": ["node_modules"]
+  "exclude": ["node_modules", "tests"]
 }
