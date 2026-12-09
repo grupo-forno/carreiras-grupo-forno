@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { CareersFooter, CareersHeader, CareersJobsList, pageWidth } from "./_components/careers-jobs-list";
+import { CareersCompanies, CareersFooter, CareersHeader, CareersJobsList, pageWidth } from "./_components/careers-jobs-list";
 import { getCompanyInfo, getPublishedJobs } from "./_lib/careers-api";
 import { careersMetadata } from "./_lib/job-seo";
 
@@ -27,14 +27,15 @@ export default async function CareersIndexPage() {
         <>
           <CareersHeader brand={brand} />
           <div className={`${pageWidth} py-16 text-center`}>
-            <p className="text-[15px] font-semibold text-slate-900 dark:text-neutral-100">
+            <h2 id="vagas" className="scroll-mt-4 text-[15px] font-semibold text-slate-900 dark:text-neutral-100">
               Nenhuma vaga aberta no momento
-            </p>
+            </h2>
             <p className="mt-1 text-sm text-slate-500 dark:text-neutral-400">
               Novas vagas aparecem aqui assim que abrem. Volte em breve.
             </p>
           </div>
-          <CareersFooter brand={brand} />
+          <CareersCompanies />
+          <CareersFooter />
         </>
       ) : (
         <CareersJobsList jobs={jobs} brand={brand} />

@@ -7,8 +7,13 @@ export type CareerJobRow = {
   employmentType: Job["employmentType"];
   location: string | null;
   departmentName: string;
+  /** The hiring company, when the job has one recorded. Never guessed from title or city. */
+  company?: string | null;
   createdAt: string;
 };
+
+/** The companies people can be hired by, in the order the filter lists them */
+export const COMPANIES = ["Grupo Forno", "Forno Paulista", "Forno Trattoria"] as const;
 
 export const EMPLOYMENT_LABELS: Record<Job["employmentType"], string> = {
   full_time: "Tempo integral",
@@ -52,25 +57,13 @@ export const ALL = "all";
 
 export interface JobFilters {
   search: string;
-  department: string;
-  employmentType: string;
-  location: string;
+  company: string;
 }
 
-export const NO_FILTERS: JobFilters = {
-  search: "",
-  department: ALL,
-  employmentType: ALL,
-  location: ALL,
-};
+export const NO_FILTERS: JobFilters = { search: "", company: ALL };
 
 export function hasActiveFilters(filters: JobFilters) {
-  return (
-    filters.search.trim() !== "" ||
-    filters.department !== ALL ||
-    filters.employmentType !== ALL ||
-    filters.location !== ALL
-  );
+  return filters.search.trim() !== "" || filters.company !== ALL;
 }
 
 export function filterJobs(jobs: CareerJobRow[], filters: JobFilters) {
@@ -80,15 +73,17 @@ export function filterJobs(jobs: CareerJobRow[], filters: JobFilters) {
       !q ||
       job.title.toLowerCase().includes(q) ||
       (job.location ?? "").toLowerCase().includes(q) ||
-      job.departmentName.toLowerCase().includes(q) ||
+      (job.company ?? "").toLowerCase().includes(q) ||
       employmentLabel(job.employmentType).toLowerCase().includes(q);
-    return (
-      matchesSearch &&
-      (filters.department === ALL || job.departmentName === filters.department) &&
-      (filters.employmentType === ALL || job.employmentType === filters.employmentType) &&
-      (filters.location === ALL || job.location === filters.location)
-    );
+    return matchesSearch && (filters.company === ALL || job.company === filters.company);
   });
+}
+
+/** Newest role first */
+export function newestFirst(jobs: CareerJobRow[]) {
+  return [...jobs].sort(
+    (a, b) => new Date(b.createdAt).getTime() - new Date(a.createdAt).getTime() || b.id - a.id,
+  );
 }
 
 export interface DepartmentGroup {

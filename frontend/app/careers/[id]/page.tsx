@@ -38,7 +38,7 @@ export default async function JobApplicationPage({ params }: PageProps) {
       )}
       <CareersNav website={safeWebsite(company?.website)} />
       <JobApplicationForm job={job} questions={questions} />
-      <CareersFooter brand={company ? { name: company.name, logoUrl: company.logoUrl, description: company.description, website: company.website } : null} />
+      <CareersFooter />
     </>
   );
 }

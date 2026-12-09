@@ -3,11 +3,7 @@
 import { useMemo, useState } from "react";
 import Link from "next/link";
 import { HugeiconsIcon } from "@hugeicons/react";
-import {
-  ArrowRight01Icon,
-  ArrowUpRight01Icon,
-  Search01Icon,
-} from "@hugeicons/core-free-icons";
+import { ArrowUpRight01Icon, Search01Icon } from "@hugeicons/core-free-icons";
 
 import { Input } from "@/components/ui/input";
 import {
@@ -19,65 +15,51 @@ import {
 } from "@/components/ui/select";
 import {
   ALL,
+  COMPANIES,
   NO_FILTERS,
-  departmentNames,
   employmentLabel,
-  employmentTypesIn,
   filterJobs,
-  groupByDepartment,
   hasActiveFilters,
-  locationsIn,
+  newestFirst,
   postedLabel,
   safeWebsite,
-  shortDescription,
   type CareerJobRow,
   type JobFilters,
 } from "../_lib/careers-utils";
 
 // The search is the main control here, so a little taller than the dashboard filters
 const fieldCls =
-  "h-12! text-base! border border-slate-300 bg-white text-slate-900 shadow-none placeholder:text-slate-400 focus-visible:border-neutral-900 focus-visible:ring-0 dark:border-neutral-700 dark:bg-neutral-900 dark:text-neutral-100 dark:placeholder:text-neutral-500 dark:focus-visible:border-neutral-300";
+  "h-12! text-base! border border-slate-300 bg-white text-slate-900 shadow-none placeholder:text-slate-400 focus-visible:border-neutral-900 focus-visible:ring-0";
 
 /** The width everything on the page lines up to */
-export const pageWidth = "mx-auto w-full max-w-[1200px] px-6 sm:px-8";
+export const pageWidth = "mx-auto w-full max-w-[1200px] px-5 sm:px-8";
 
-function JobRow({
-  job,
-  now,
-  nested,
-}: {
-  job: CareerJobRow;
-  now: number;
-  // Under a department heading, so one level lower
-  nested: boolean;
-}) {
-  const Title = nested ? "h4" : "h3";
-
+function JobRow({ job, now }: { job: CareerJobRow; now: number }) {
+  // One link per card. On phones the grid is one column and `order` sets the reading order
+  // (title, company, place and type, date, "Ver vaga"); from sm up the left block holds
+  // title, company and date, then place, type and "Ver vaga" in their own columns.
   return (
     <li>
-      {/* Whole card is the link. Fixed columns, so roles can be compared down the page */}
       <Link
         href={`/careers/${job.id}`}
-        className="group grid gap-x-6 rounded-lg border border-slate-200 bg-white px-6 py-5 transition-colors duration-150 hover:border-theme focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-neutral-900 motion-reduce:transition-none sm:grid-cols-[minmax(0,1fr)_16rem_8rem_1.25rem] sm:items-center dark:border-neutral-800 dark:bg-neutral-900 dark:hover:border-neutral-500 dark:focus-visible:outline-neutral-100"
+        className="group grid grid-cols-1 gap-y-1 rounded-lg border border-slate-200 bg-white px-5 py-5 transition-colors duration-150 hover:border-theme focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-theme motion-reduce:transition-none sm:grid-cols-[minmax(0,1fr)_12rem_8.5rem_auto] sm:items-center sm:gap-x-6 sm:px-6"
       >
-        <div className="min-w-0">
-          <Title className="text-lg font-semibold leading-snug text-slate-900 transition-colors duration-150 group-hover:text-theme motion-reduce:transition-none dark:text-neutral-100 dark:group-hover:text-neutral-100">
+        <div className="contents sm:block sm:min-w-0">
+          <h3 className="order-1 text-lg font-semibold leading-snug text-slate-900 group-hover:text-theme">
             {job.title}
-          </Title>
-          <p className="mt-1 text-sm text-slate-500 dark:text-neutral-400">
-            {postedLabel(job.createdAt, now)}
-          </p>
+          </h3>
+          {job.company && (
+            <p className="order-2 text-[15px] font-medium text-slate-700 sm:mt-0.5">{job.company}</p>
+          )}
+          <p className="order-4 text-sm text-slate-500 sm:mt-1">{postedLabel(job.createdAt, now)}</p>
         </div>
-        <div className="mt-3 flex flex-wrap gap-x-3 gap-y-0.5 text-base text-slate-700 sm:contents dark:text-neutral-300">
+        <div className="order-3 mt-1 flex flex-wrap gap-x-4 gap-y-0.5 text-[15px] text-slate-700 sm:contents">
           <span className="min-w-0">{job.location}</span>
           <span>{employmentLabel(job.employmentType)}</span>
         </div>
-        <HugeiconsIcon
-          icon={ArrowRight01Icon}
-          aria-hidden
-          className="hidden size-5 text-slate-400 transition-colors duration-150 group-hover:text-theme motion-reduce:transition-none sm:block dark:text-neutral-500 dark:group-hover:text-neutral-200"
-          strokeWidth={1.75}
-        />
+        <span className="order-5 mt-2 text-[15px] font-semibold text-theme sm:mt-0 sm:whitespace-nowrap">
+          Ver vaga <span aria-hidden>→</span>
+        </span>
       </Link>
     </li>
   );
@@ -90,102 +72,137 @@ export type CareersBrand = {
   website: string | null;
 } | null;
 
-/** Plain text from Settings, any length; keep the line breaks it was written with. */
-function CompanyDescription({ text }: { text: string }) {
-  const [expanded, setExpanded] = useState(false);
-  const short = shortDescription(text);
-
-  return (
-    <p className="mt-3 max-w-5xl whitespace-pre-line text-[17px] leading-relaxed text-slate-600 dark:text-neutral-400">
-      {expanded || !short ? text : short}
-      {short && (
-        <>
-          {" "}
-          <button
-            type="button"
-            aria-expanded={expanded}
-            onClick={() => setExpanded((open) => !open)}
-            className="cursor-pointer font-medium text-slate-800 underline underline-offset-4 hover:text-slate-950 dark:text-neutral-200 dark:hover:text-white"
-          >
-            {expanded ? "Ver menos" : "Ver mais"}
-          </button>
-        </>
-      )}
-    </p>
-  );
-}
-
 /** Brand bar on top of every careers page */
 export function CareersNav({ website }: { website?: string | null }) {
   return (
-  <nav className="border-b border-slate-200 bg-white">
-    <div className={`${pageWidth} flex h-16 items-center justify-between`}>
-      <Link href="/careers" aria-label="Início">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/assets/grupo-forno-logo.jpg" alt="Grupo Forno" className="h-10 w-auto" />
-      </Link>
-      {website && (
-        <a
-          href={website}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-flex items-center gap-1 text-sm font-medium text-slate-600 hover:text-theme"
-        >
-          Visitar site
-          <HugeiconsIcon icon={ArrowUpRight01Icon} className="size-4" strokeWidth={1.75} />
-        </a>
-      )}
-    </div>
-  </nav>
+    <nav className="border-b border-slate-200 bg-white">
+      <div className={`${pageWidth} flex h-16 items-center justify-between gap-3`}>
+        <Link href="/careers" aria-label="Início" className="shrink-0">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img src="/assets/email/grupo-forno.png" alt="Grupo Forno" className="h-auto w-[150px] sm:h-8 sm:w-auto" />
+        </Link>
+        {website && (
+          <a
+            href={website}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-1 whitespace-nowrap text-[13px] font-medium text-slate-600 hover:text-theme sm:text-sm"
+          >
+            Site do Grupo Forno
+            <HugeiconsIcon icon={ArrowUpRight01Icon} className="size-3.5 sm:size-4" strokeWidth={1.75} />
+          </a>
+        )}
+      </div>
+    </nav>
   );
 }
 
-/** Who the company is and what the page is, edge to edge */
+/** Nav and the photo opening */
 export function CareersHeader({ brand }: { brand: CareersBrand }) {
-  const website = safeWebsite(brand?.website);
   return (
     <>
-      <CareersNav website={website} />
-      <header className="relative overflow-hidden border-b border-slate-200 bg-white">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          src="/assets/grupo-forno-icone.jpg"
-          alt=""
-          aria-hidden
-          className="pointer-events-none absolute -right-48 top-6 hidden h-[160%] w-auto opacity-10 mix-blend-multiply [clip-path:inset(0_0_42%_0)] md:block"
-        />
-        <div className={`${pageWidth} relative py-12 sm:py-16`}>
-          <p className="text-sm font-semibold uppercase tracking-[0.2em] text-theme">Trabalhe conosco</p>
-          <h1 className="mt-3 max-w-3xl text-4xl font-bold leading-tight tracking-tight text-slate-900 sm:text-5xl">
-            Venha fazer parte do <span className="text-theme">{brand?.name ?? "Grupo Forno"}</span>
+      <CareersNav website={safeWebsite(brand?.website)} />
+      <header className="relative isolate overflow-hidden bg-[#120606]">
+        {/* Phones: the photo as its own band, zoomed onto the faces so less ceiling shows */}
+        <div className="relative h-56 overflow-hidden min-[380px]:h-64 md:hidden">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/assets/careers/equipe.webp"
+            alt="Equipe do Grupo Forno"
+            className="size-full origin-[60%_60%] scale-[1.3] object-cover object-[60%_50%]"
+          />
+          <div className="absolute inset-x-0 bottom-0 h-14 bg-linear-to-t from-[#120606] to-transparent" />
+        </div>
+        {/* Wide screens: the photo fills the right part, darkened only where it meets the text */}
+        <div className="absolute inset-y-0 right-0 -z-10 hidden w-[66%] md:block lg:w-[62%]">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src="/assets/careers/equipe.webp"
+            alt="Equipe do Grupo Forno"
+            className="size-full object-cover object-[60%_35%]"
+          />
+          <div className="absolute inset-y-0 left-0 w-2/5 bg-linear-to-r from-[#120606] to-transparent" />
+        </div>
+        <div className={`${pageWidth} pb-8 pt-1 md:flex md:min-h-[500px] md:flex-col md:justify-center md:py-20`}>
+          <h1 className="max-w-md text-[34px] font-bold leading-tight tracking-tight text-white md:text-[44px] lg:text-[52px]">
+            Trabalhe no Grupo Forno
           </h1>
-          {brand?.description ? (
-            <CompanyDescription text={brand.description} />
-          ) : (
-            <p className="mt-4 max-w-2xl text-lg text-slate-600">
-              Confira as vagas abertas nas nossas filiais e candidate-se em poucos minutos, direto pelo celular.
-            </p>
-          )}
-          <a
-            href="#vagas"
-            className="mt-8 inline-flex h-12 items-center rounded-full bg-theme px-7 text-base font-semibold text-white hover:bg-theme-hover"
-          >
-            Ver vagas abertas
-          </a>
+          <p className="mt-3 max-w-sm text-base leading-relaxed text-white/85 md:mt-5 md:text-lg lg:max-w-md">
+            Confira as vagas do Grupo Forno, da Forno Paulista e da Forno Trattoria e candidate-se pelo celular.
+          </p>
+          <div className="mt-6 flex items-center gap-6 md:mt-8">
+            <a
+              href="#vagas"
+              className="inline-flex h-12 w-full items-center justify-center rounded-full bg-theme px-7 text-base font-semibold text-white hover:bg-theme-hover focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white md:w-auto"
+            >
+              Ver vagas abertas
+            </a>
+            <a
+              href="#empresas"
+              className="hidden text-base font-semibold text-white underline-offset-4 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white md:inline"
+            >
+              Conheça o grupo
+            </a>
+          </div>
         </div>
       </header>
     </>
   );
 }
 
+const GROUP: { name: string; note?: string; src: string }[] = [
+  { name: "Grupo Forno", note: "Holding", src: "/icon.png" },
+  { name: "Forno Paulista", src: "/assets/careers/forno-paulista.png" },
+  { name: "Forno Trattoria", src: "/assets/careers/forno-trattoria.png" },
+];
+
+/** Where people can work: the holding and its two brands */
+export function CareersCompanies() {
+  return (
+    <section id="empresas" className="relative scroll-mt-4 overflow-hidden border-t border-slate-200 bg-[#faf7f3]">
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src="/icon.png"
+        alt=""
+        aria-hidden
+        className="pointer-events-none absolute -bottom-10 -right-24 hidden h-[110%] w-auto opacity-[0.12] mix-blend-multiply md:block"
+      />
+      <div className={`${pageWidth} relative py-12 md:py-20`}>
+        <h2 className="text-2xl font-bold tracking-tight text-slate-900 md:text-3xl">Onde você pode trabalhar</h2>
+        <p className="mt-3 max-w-2xl text-base leading-relaxed text-slate-600 md:text-[17px]">
+          O Grupo Forno reúne a holding, a Forno Paulista e a Forno Trattoria. A empresa contratante é indicada em
+          cada vaga.
+        </p>
+        <ul className="mt-6 grid gap-3 md:mt-8 md:grid-cols-3 md:gap-5">
+          {GROUP.map((c) => (
+            <li
+              key={c.name}
+              className="flex items-center gap-4 rounded-xl border border-slate-200 bg-white px-4 py-3 md:flex-col md:justify-center md:gap-5 md:px-6 md:py-8"
+            >
+              <div className="flex h-12 w-20 shrink-0 items-center justify-center md:h-24 md:w-40">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={c.src} alt="" aria-hidden className="max-h-full max-w-full object-contain" />
+              </div>
+              <div className="md:text-center">
+                <p className="text-base font-semibold text-slate-900">{c.name}</p>
+                {c.note && <p className="text-sm text-slate-500">{c.note}</p>}
+              </div>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  );
+}
+
 /** Same footer under every careers page */
-export function CareersFooter({ brand }: { brand: CareersBrand }) {
+export function CareersFooter() {
   return (
     <footer className="border-t border-slate-200 bg-white">
-      <div className={`${pageWidth} flex flex-wrap items-center justify-between gap-4 py-8 text-sm text-slate-500`}>
+      <div className={`${pageWidth} flex flex-col items-center gap-4 py-8 text-sm text-slate-500 sm:flex-row sm:justify-between`}>
         {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src="/assets/grupo-forno-logo.jpg" alt="Grupo Forno" className="h-8 w-auto" />
-        <p>© {new Date().getFullYear()} {brand?.name ?? "Grupo Forno"}. Todos os direitos reservados.</p>
+        <img src="/assets/email/grupo-forno.png" alt="Grupo Forno" className="h-7 w-auto" />
+        <p>© {new Date().getFullYear()} Grupo Forno. Todos os direitos reservados.</p>
       </div>
     </footer>
   );
@@ -207,7 +224,7 @@ function FilterSelect({
   const items = [{ value: ALL, label: allLabel }, ...options];
   return (
     <Select items={items} value={value} onValueChange={(v) => onChange(v ?? ALL)}>
-      <SelectTrigger aria-label={label} className={`${fieldCls} w-full px-4 sm:w-52`}>
+      <SelectTrigger aria-label={label} className={`${fieldCls} w-full px-4 sm:w-60`}>
         <SelectValue placeholder={allLabel} />
       </SelectTrigger>
       <SelectContent>
@@ -221,49 +238,37 @@ function FilterSelect({
   );
 }
 
-export function CareersJobsList({
-  jobs,
-  brand,
-}: {
-  jobs: CareerJobRow[];
-  brand: CareersBrand;
-}) {
+const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
+
+export function CareersJobsList({ jobs, brand }: { jobs: CareerJobRow[]; brand: CareersBrand }) {
   const [filters, setFilters] = useState<JobFilters>(NO_FILTERS);
   const [now] = useState(() => Date.now());
   const set = <K extends keyof JobFilters>(key: K, value: JobFilters[K]) =>
     setFilters((prev) => ({ ...prev, [key]: value }));
 
-  const departments = useMemo(() => departmentNames(jobs), [jobs]);
-  const types = useMemo(() => employmentTypesIn(jobs), [jobs]);
-  const locations = useMemo(() => locationsIn(jobs), [jobs]);
-
-  const filtered = useMemo(() => filterJobs(jobs, filters), [jobs, filters]);
-  const groups = useMemo(() => groupByDepartment(filtered), [filtered]);
-
+  const filtered = useMemo(() => newestFirst(filterJobs(jobs, filters)), [jobs, filters]);
   const isFiltered = hasActiveFilters(filters);
-  // Only show dropdowns with real choices
-  const showDepartment = departments.length > 1;
-  const showType = types.length > 1;
-  const showLocation = locations.length > 1;
-  // Hide the department if there is only one
-  const showDepartmentHeadings = departments.length > 1;
 
   return (
     <div>
       <CareersHeader brand={brand} />
 
-      <main id="vagas" className={`${pageWidth} scroll-mt-4 pb-24 pt-10`}>
-        <div className="flex items-baseline gap-2">
-          <h2 className="text-2xl font-semibold text-slate-900 dark:text-neutral-100">Vagas abertas</h2>
-          <p aria-live="polite" className="text-sm text-slate-500 dark:text-neutral-400">
-            {isFiltered ? `${filtered.length} de ${jobs.length}` : jobs.length}
+      <main className={`${pageWidth} pb-16 pt-8 md:pb-24 md:pt-12`}>
+        <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+          <h2 id="vagas" className="scroll-mt-4 text-2xl font-semibold text-slate-900">
+            Vagas abertas
+          </h2>
+          <p aria-live="polite" className="text-[15px] text-slate-500">
+            {isFiltered
+              ? plural(filtered.length, "resultado", "resultados")
+              : plural(jobs.length, "vaga aberta", "vagas abertas")}
             {isFiltered && (
               <>
                 {" · "}
                 <button
                   type="button"
                   onClick={() => setFilters(NO_FILTERS)}
-                  className="cursor-pointer font-medium text-slate-800 underline underline-offset-4 hover:text-slate-950 dark:text-neutral-200 dark:hover:text-white"
+                  className="cursor-pointer font-medium text-slate-800 underline underline-offset-4 hover:text-slate-950"
                 >
                   Limpar filtros
                 </button>
@@ -272,77 +277,45 @@ export function CareersJobsList({
           </p>
         </div>
 
-        <div className="mt-5 flex flex-wrap items-center gap-3">
-          <div className="relative min-w-60 flex-1">
-            <HugeiconsIcon
-              icon={Search01Icon}
-              className="pointer-events-none absolute left-4 top-1/2 z-10 size-5 -translate-y-1/2 text-slate-400 dark:text-neutral-500"
-            />
-            <Input
-              aria-label="Buscar vagas"
-              placeholder="Buscar vagas"
-              value={filters.search}
-              onChange={(e) => set("search", e.target.value)}
-              className={`${fieldCls} pl-11`}
-            />
-          </div>
-
-          {showDepartment && (
+        {jobs.length > 1 && (
+          <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:items-center">
+            <div className="relative w-full sm:flex-1">
+              <HugeiconsIcon
+                icon={Search01Icon}
+                className="pointer-events-none absolute left-4 top-1/2 z-10 size-5 -translate-y-1/2 text-slate-400"
+              />
+              <Input
+                aria-label="Buscar vagas"
+                placeholder="Buscar vagas"
+                value={filters.search}
+                onChange={(e) => set("search", e.target.value)}
+                className={`${fieldCls} pl-11`}
+              />
+            </div>
             <FilterSelect
-              label="Filial"
-              allLabel="Todas as filiais"
-              options={departments.map((d) => ({ value: d, label: d }))}
-              value={filters.department}
-              onChange={(v) => set("department", v)}
+              label="Empresa"
+              allLabel="Todas as empresas"
+              options={COMPANIES.map((c) => ({ value: c, label: c }))}
+              value={filters.company}
+              onChange={(v) => set("company", v)}
             />
-          )}
-          {showType && (
-            <FilterSelect
-              label="Tipo de contrato"
-              allLabel="Todos os tipos"
-              options={types.map((t) => ({ value: t, label: employmentLabel(t) }))}
-              value={filters.employmentType}
-              onChange={(v) => set("employmentType", v)}
-            />
-          )}
-          {showLocation && (
-            <FilterSelect
-              label="Localização"
-              allLabel="Todas as localizações"
-              options={locations.map((l) => ({ value: l, label: l }))}
-              value={filters.location}
-              onChange={(v) => set("location", v)}
-            />
-          )}
-        </div>
-
-        {filtered.length === 0 ? (
-          <p className="mt-6 rounded-xl border border-dashed border-slate-300 px-6 py-12 text-center text-[15px] text-slate-500 dark:border-neutral-700 dark:text-neutral-400">
-            Nenhuma vaga encontrada para sua busca.
-          </p>
-        ) : (
-          <div className="mt-5 space-y-10">
-            {groups.map(({ department: name, jobs: deptJobs }) => (
-              <section key={name} aria-label={showDepartmentHeadings ? name : "Vagas abertas"}>
-                {showDepartmentHeadings && (
-                  <h3 className="mb-3 flex items-baseline gap-2 text-base font-semibold text-slate-900 dark:text-neutral-100">
-                    {name}
-                    <span className="font-normal text-slate-500 dark:text-neutral-400">
-                      {deptJobs.length}
-                    </span>
-                  </h3>
-                )}
-                <ul className="space-y-2">
-                  {deptJobs.map((job) => (
-                    <JobRow key={job.id} job={job} now={now} nested={showDepartmentHeadings} />
-                  ))}
-                </ul>
-              </section>
-            ))}
           </div>
         )}
+
+        {filtered.length === 0 ? (
+          <p className="mt-6 rounded-xl border border-dashed border-slate-300 px-6 py-12 text-center text-[15px] text-slate-500">
+            Nenhuma vaga encontrada
+          </p>
+        ) : (
+          <ul className="mt-5 space-y-3">
+            {filtered.map((job) => (
+              <JobRow key={job.id} job={job} now={now} />
+            ))}
+          </ul>
+        )}
       </main>
-      <CareersFooter brand={brand} />
+      <CareersCompanies />
+      <CareersFooter />
     </div>
   );
 }
