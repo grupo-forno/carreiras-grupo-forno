@@ -150,10 +150,11 @@ export function CareersHeader({ brand }: { brand: CareersBrand }) {
   );
 }
 
-const GROUP: { name: string; note?: string; src: string }[] = [
-  { name: "Grupo Forno", note: "Holding", src: "/icon.png" },
-  { name: "Forno Paulista", src: "/assets/careers/forno-paulista.png" },
-  { name: "Forno Trattoria", src: "/assets/careers/forno-trattoria.png" },
+const SITE = "https://www.grupofornopaulista.com";
+const GROUP: { name: string; note?: string; src: string; href: string }[] = [
+  { name: "Grupo Forno", note: "Holding", src: "/icon.png", href: `${SITE}/` },
+  { name: "Forno Paulista", src: "/assets/careers/forno-paulista.png", href: `${SITE}/fornopaulista` },
+  { name: "Forno Trattoria", src: "/assets/careers/forno-trattoria.png", href: `${SITE}/fornotrattoria` },
 ];
 
 /** Where people can work: the holding and its two brands */
@@ -175,18 +176,23 @@ export function CareersCompanies() {
         </p>
         <ul className="mt-6 grid gap-3 md:mt-8 md:grid-cols-3 md:gap-5">
           {GROUP.map((c) => (
-            <li
-              key={c.name}
-              className="flex items-center gap-4 rounded-xl border border-slate-200 bg-white px-4 py-3 md:flex-col md:justify-center md:gap-5 md:px-6 md:py-8"
-            >
+            <li key={c.name}>
+              <a
+                href={c.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${c.name}: site oficial (abre em nova aba)`}
+                className="group flex h-full items-center gap-4 rounded-xl border border-slate-200 bg-white px-4 py-3 transition-colors hover:border-theme focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-theme md:flex-col md:justify-center md:gap-5 md:px-6 md:py-8"
+              >
               <div className="flex h-12 w-20 shrink-0 items-center justify-center md:h-24 md:w-40">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={c.src} alt="" aria-hidden className="max-h-full max-w-full object-contain" />
               </div>
               <div className="md:text-center">
-                <p className="text-base font-semibold text-slate-900">{c.name}</p>
+                <p className="text-base font-semibold text-slate-900 group-hover:text-theme">{c.name}</p>
                 {c.note && <p className="text-sm text-slate-500">{c.note}</p>}
               </div>
+              </a>
             </li>
           ))}
         </ul>
