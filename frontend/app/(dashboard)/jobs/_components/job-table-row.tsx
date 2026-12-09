@@ -15,9 +15,26 @@ import type {
   CustomQuestion,
   JobAssessment,
 } from "@/types";
-import { EMPLOYMENT_TYPE_LABELS } from "@/lib/job-labels";
+import { EMPLOYMENT_TYPE_LABELS, STATUS_LABELS } from "@/lib/job-labels";
 import { formatDate } from "@/lib/format";
 import { useIsManager } from "@/hooks/use-role";
+
+/** Published stands out; everything not visible on the careers page is muted. */
+const STATUS_STYLES: Record<Job["status"], string> = {
+  published: "bg-emerald-50 text-emerald-700 ring-emerald-600/20",
+  draft: "bg-amber-50 text-amber-800 ring-amber-600/20",
+  inactive: "bg-slate-100 text-slate-600 ring-slate-500/20",
+  closed: "bg-slate-100 text-slate-600 ring-slate-500/20",
+  archived: "bg-slate-100 text-slate-500 ring-slate-500/20",
+};
+
+const STATUS_DOTS: Record<Job["status"], string> = {
+  published: "bg-emerald-500",
+  draft: "bg-amber-500",
+  inactive: "bg-slate-400",
+  closed: "bg-slate-400",
+  archived: "bg-slate-300",
+};
 
 interface JobTableRowProps {
   job: Job;
@@ -96,6 +113,15 @@ export function JobTableRow({
       <TableCell className="h-12 px-6 py-0">
         <span className="text-slate-900 dark:text-neutral-100 font-medium">
           {job.title}
+        </span>
+      </TableCell>
+      <TableCell className="h-12 px-6 py-0">
+        <span
+          title={job.status === "published" ? "Aparece na página de vagas" : "Não aparece na página de vagas"}
+          className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[13px] font-medium ring-1 ring-inset ${STATUS_STYLES[job.status]}`}
+        >
+          <span aria-hidden className={`size-1.5 rounded-full ${STATUS_DOTS[job.status]}`} />
+          {STATUS_LABELS[job.status]}
         </span>
       </TableCell>
       <TableCell className="h-12 px-6 py-0 text-slate-800 dark:text-neutral-200 font-normal">
